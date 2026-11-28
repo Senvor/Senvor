@@ -20,9 +20,22 @@
     doc.querySelectorAll("#connect .clinks a").forEach(function (a) { out.push({ t: a.textContent.trim(), k: "Profile", u: a.getAttribute("href") }); });
     return out;
   };
+  // Copy the email from the menu. Falls back to execCommand when the Clipboard API is missing or refuses
+  // (older browsers, non-secure pages), and tells the visitor it worked when the home page's toast is there.
+  function copyEmail() {
+    var mail = "senvor@lazydeveloper.org";
+    var tell = function (ok) { if (window.senvorToast) window.senvorToast(ok ? "Email copied" : "Couldn't copy, it's " + mail); };
+    var fb = function () {
+      var ta = document.createElement("textarea"); ta.value = mail; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); tell(ok);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(function () { tell(true); }, fb); else fb();
+  }
   var actions = [
     { t: "Toggle theme", k: "Action", f: function () { var b = $("theme"); if (b) b.click(); } },
-    { t: "Copy email", k: "Action", f: function () { try { navigator.clipboard.writeText("senvor@lazydeveloper.org"); } catch (e) {} } }
+    { t: "Copy email", k: "Action", f: copyEmail }
   ];
   if (home) items = collect(document).concat(actions);
   else {
