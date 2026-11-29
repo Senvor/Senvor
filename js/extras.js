@@ -35,3 +35,16 @@ topBtn.addEventListener("click", () => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
 });
+
+// Reading progress bar: a thin line at the top that fills as you scroll.
+const bar = document.createElement("div");
+bar.className = "read-progress";
+bar.setAttribute("aria-hidden", "true");
+document.body.appendChild(bar);
+const setProgress = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+};
+addEventListener("scroll", setProgress, { passive: true });
+addEventListener("resize", setProgress);
+setProgress();
