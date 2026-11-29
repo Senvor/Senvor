@@ -387,3 +387,6 @@ a,button{touch-action:manipulation}
 .to-top[hidden]{display:none}
 .to-top:hover{border-color:var(--soft)}
 .to-top:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Reading progress bar */
+.read-progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
