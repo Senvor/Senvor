@@ -48,3 +48,12 @@ const setProgress = () => {
 addEventListener("scroll", setProgress, { passive: true });
 addEventListener("resize", setProgress);
 setProgress();
+
+// Keyboard shortcut: press "t" to jump back to the top (ignored while typing or with modifiers).
+addEventListener("keydown", (e) => {
+  if (e.key !== "t" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const el = document.activeElement;
+  if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+});
