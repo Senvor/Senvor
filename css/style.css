@@ -6,19 +6,24 @@
   --bg:#0f0f0f; --card:#171717; --line:#2a2a2a; --ink:#ededed; --soft:#a1a1a1;
   /* spec --subtle is #6b6b6b (3.6:1 on --bg); nudged to #858585 so small text passes 4.5:1 */
   --subtle:#858585;
-  --amber:#ffb84d; --amber-text:#ffb84d; --sky:#6ec1ff; --green:#00bb7f;
+  /* gold accent: --gold = primary (fills, focus, progress), --gold-light = highlights/tints, --gold-deep = shade.
+     --gold-text is the gold used for text (AA 4.5:1+ on --bg and chips). --amber/--amber-text stay as aliases. */
+  --gold:#f0b840; --gold-light:#ffd77a; --gold-deep:#b8862b; --gold-text:#f0b840;
+  --amber:var(--gold); --amber-text:var(--gold-text); --sky:#6ec1ff; --green:#00bb7f;
   --hdr:rgba(15,15,15,.96); --shadow:0 6px 18px rgba(0,0,0,.45);
   --heat:var(--amber);
 }
 :root[data-theme="light"]{
-  /* light palette: Whitewash background, Olive Green ink and accents, Bougainvillea Pink highlights */
+  /* light palette: Whitewash background, Olive Green ink, gold highlights */
   color-scheme:light;
   --bg:#f6f3ec; --card:#eeeae0; --line:#d3cab5; --ink:#1f2a14; --soft:#4b5a36;
   --subtle:#636b52;
-  --amber:#e0338a; --amber-text:#b0125b; --sky:#556b2f; --green:#5a7a2e;
+  /* gold tuned for Whitewash: primary #b0820c is 3.1:1 (non-text: focus rings, progress, shadows); text uses the deep gold (6.4:1) */
+  --gold:#b0820c; --gold-light:#e9c46a; --gold-deep:#7a5000; --gold-text:#7a5000;
+  --amber:var(--gold); --amber-text:var(--gold-text); --sky:#556b2f; --green:#5a7a2e;
   --hdr:rgba(246,243,236,.96); --shadow:0 6px 18px rgba(31,42,20,.08);
-  /* the pink accent is too light for small heatmap cells on Whitewash, so the ramp uses the darker accent */
-  --heat:var(--amber-text);
+  /* small heatmap cells need the deeper gold on Whitewash to stay visible */
+  --heat:var(--gold-deep);
 }
 :root{
   /* old token names kept as aliases so older rules and the project pages keep working */
@@ -31,16 +36,21 @@
   /* spacing scale */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
   /* type scale (5 steps + hero) */
-  --t-xs:12px; --t-sm:14px; --t-md:16px; --t-lg:24px; --t-xl:32px;
+  /* golden-ratio display steps from a 16px base: 16 x 1.618 = 26, x 1.618^2 = 42, x 1.618^3 = 68.
+     12/14px stay as functional label/meta sizes. */
+  --phi:1.618;
+  --t-xs:12px; --t-sm:14px; --t-md:16px; --t-lg:26px; --t-xl:clamp(32px,4.2vw,42px); --t-2xl:clamp(48px,7vw,68px);
   --chip:color-mix(in srgb,var(--ink) 6%,var(--bg));
   /* radii: small chips/tiles, medium media, large cards; pills are 999px */
   --r-sm:6px; --r-md:8px; --r-lg:12px;
   --tap:44px;
 }
-/* Type roles: serif (--serif) = headings and the pull-quote; body (--body) = reading text and buttons;
+/* 60-30-10 colour: ~60% --bg (page), ~30% neutrals (--card/--chip surfaces and ink/soft text), ~10% gold.
+   Type roles: serif (--serif) = headings and the pull-quote; body (--body) = reading text and buttons;
    mono (--mono) = labels, numbers, metadata and canvas HUDs; pixel (--display) = the logo only.
-   Accent rule: amber (pink in light) marks interaction and emphasis only: section numbers, primary-button
-   and hover shadows, link hover, progress, heatmap. Everything else stays ink/soft/subtle. */
+   Gold rule: gold marks interaction and orientation only, used the same way everywhere: link underlines and
+   hover, section eyebrows, focus rings, the progress bar, active nav/tab states, primary-button and card-hover
+   shadows, and the heatmap. Everything else stays ink/soft/subtle. */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body);overflow-x:hidden;min-height:100vh}
@@ -48,7 +58,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body
 /* dashed side rails, full page height */
 body::before{content:"";position:fixed;top:0;bottom:0;left:50%;width:min(var(--col),100%);transform:translateX(-50%);border-left:1px dashed var(--line);border-right:1px dashed var(--line);pointer-events:none;z-index:7}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 img,svg,canvas{max-width:100%}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;margin:0}
 .wrap{max-width:var(--col);margin:0 auto}
@@ -66,7 +76,7 @@ nav{display:flex;align-items:center;gap:var(--s1)}
 nav a,.more-btn{position:relative;font:500 var(--t-sm) var(--body);color:var(--soft);text-decoration:none;padding:6px var(--s2);border-radius:6px;background:none;border:0;cursor:pointer}
 nav a:hover,.more-btn:hover{color:var(--ink)}
 nav a.active,.more-btn.active{color:var(--ink)}
-nav a.active::after,.more-btn.active::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
+nav a.active::after,.more-btn.active::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
 .more{position:relative}
 .more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px;display:grid;box-shadow:var(--shadow);z-index:30}
 .more-menu[hidden]{display:none}
@@ -96,21 +106,21 @@ nav a.active::after,.more-btn.active::after{content:"";position:absolute;left:50
 
 /* ---------- bands ---------- */
 main section{padding:var(--s7) var(--s5);border-bottom:1px dashed var(--line);position:relative}
-@media (min-width:768px){main section{padding:var(--s7) var(--s6)}}
+@media (min-width:768px){main section{padding:calc(var(--s6) * var(--phi)) var(--s6)}} /* 52px blocks */
 .sh{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s5)}
 .sh .num{font:400 var(--t-xs) var(--mono);color:var(--subtle)}
 .sh h2{font-size:var(--t-xl)}
 .sh .tag{font:400 var(--t-xs) var(--mono);color:var(--subtle);border:1px dashed var(--line);border-radius:999px;padding:0 var(--s2);align-self:center}
 .now{color:var(--soft)}
 .now:empty{display:none}
-a.il,.bullets a,.build a,.now a{text-decoration:underline 1px;text-decoration-color:var(--line);text-underline-offset:4px;color:var(--ink)}
+a.il,.bullets a,.build a,.now a{text-decoration:underline 1px;text-decoration-color:color-mix(in srgb,var(--gold) 55%,var(--bg));text-underline-offset:4px;color:var(--ink)}
 a.il:hover,.bullets a:hover,.build a:hover,.now a:hover{text-decoration-style:solid;text-decoration-color:var(--amber);color:var(--amber-text)}
 
 /* ---------- hero ---------- */
 .hero{padding-top:var(--s5)}
 @media (min-width:768px){.hero{padding-top:var(--s6)}}
 .banner{aspect-ratio:2/1;border-radius:var(--r-md);overflow:hidden;background:var(--bg)}
-@media (min-width:768px){.banner{aspect-ratio:3/1}}
+@media (min-width:768px){.banner{aspect-ratio:2.618/1}} /* phi squared */
 .banner canvas{display:block;width:100%;height:100%;border-radius:8px;image-rendering:pixelated;background:var(--bg)}
 .sticker{position:absolute;top:16px;right:22px;width:64px;height:64px;transform:translate(var(--dx,0),var(--dy,0)) rotate(12deg);filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:3}
 .sticker.drag{cursor:grabbing}
@@ -122,7 +132,7 @@ a.il:hover,.bullets a:hover,.build a:hover,.now a:hover{text-decoration-style:so
 .avatar img{display:block;width:100%;height:100%;border-radius:20px;object-fit:cover}
 .avatar:hover{transform:perspective(600px) rotateY(8deg) rotateX(2deg)}
 @media (min-width:768px){.avatar{width:120px;height:120px}}
-.who h1{font-size:48px;cursor:default}
+.who h1{font-size:var(--t-2xl);cursor:default}
 .role{margin:var(--s2) 0 0;font:500 var(--t-xs) var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .meta{margin:var(--s1) 0 0;font-size:var(--t-sm);color:var(--subtle)}
 .meta span{white-space:nowrap}
@@ -158,9 +168,9 @@ a.pill:hover{color:var(--ink)}
 .gen.new canvas{border-color:var(--amber);animation:pop .3s steps(4)}
 .gen small{font:400 var(--t-xs) var(--mono);color:var(--subtle)}
 .gen:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 32px);width:calc(100% - 64px + 8px);height:1px;border-top:1px dashed var(--line)}
-.gen.sel canvas{outline:2px solid var(--sky);outline-offset:2px}
-.gen canvas:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.gen.sel canvas:focus-visible{outline-color:var(--sky)}
+.gen.sel canvas{outline:2px solid var(--gold);outline-offset:2px}
+.gen canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gen.sel canvas:focus-visible{outline-color:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
 .trait{margin:var(--s3) 0 0;font:400 var(--t-xs) var(--mono);color:var(--soft);min-height:1.6em}
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
@@ -196,8 +206,8 @@ a.pill:hover{color:var(--ink)}
 .orbit canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .orbit-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s4);font-size:var(--t-sm);color:var(--soft)}
 .orbit-ctl label{display:flex;align-items:center;gap:8px}
-.orbit-ctl input[type=range]{width:110px;accent-color:var(--sky)}
-.orbit-ctl input[type=checkbox]{width:16px;height:16px;accent-color:var(--sky)}
+.orbit-ctl input[type=range]{width:110px;accent-color:var(--gold)}
+.orbit-ctl input[type=checkbox]{width:16px;height:16px;accent-color:var(--gold)}
 .orbit-ctl select{font:400 var(--t-xs) var(--mono);color:var(--ink);background:var(--chip);border:0;border-radius:6px;padding:4px 8px}
 .orbit-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3) var(--s4);flex-wrap:wrap;margin-top:var(--s3);font-size:var(--t-xs);color:var(--subtle)}
 .orbit-btns{display:flex;flex-wrap:wrap;gap:6px}
@@ -209,7 +219,7 @@ a.pill:hover{color:var(--ink)}
 .tabs{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s5)}
 .tabs button{font:400 var(--t-xs) var(--mono);color:var(--subtle);background:none;border:0;border-radius:999px;padding:var(--s1) var(--s3);cursor:pointer}
 .tabs button:hover{color:var(--ink)}
-.tabs button[aria-pressed="true"]{color:var(--ink);background:var(--chip)}
+.tabs button[aria-pressed="true"]{color:var(--ink);background:var(--chip);box-shadow:inset 0 -2px 0 var(--gold)}
 .fadein{animation:fadein .2s ease}
 
 /* ---------- work ---------- */
@@ -218,7 +228,7 @@ a.pill:hover{color:var(--ink)}
 @media (min-width:768px){.projects{grid-template-columns:1fr 1fr}}
 .proj{display:flex;flex-direction:column;gap:var(--s4);padding:0;border:0;min-width:0}
 .proj[hidden]{display:none}
-.media{position:relative;aspect-ratio:16/10;border-radius:var(--r-md);border:0;background:var(--card);overflow:hidden}
+.media{position:relative;aspect-ratio:1.618/1;border-radius:var(--r-md);border:0;background:var(--card);overflow:hidden}
 .media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;padding:var(--s4) var(--s5);transition:transform .3s ease}
 @media (hover:hover){.proj:hover .media img{transform:scale(1.02)}}
 .media.px{background:#171717}
@@ -291,6 +301,7 @@ a.pill:hover{color:var(--ink)}
 .lead{margin:0;max-width:56ch;color:var(--soft)}
 .quote{margin:var(--s7) auto 0;padding:0;border:0;text-align:center;max-width:32ch}
 .quote p{margin:0;font:italic 400 var(--t-xl)/1.15 var(--serif);text-wrap:balance}
+@media (min-width:768px){.bullets,.build p,.lead,.lineage .hint{max-width:61.8%}} /* golden measure of the column */
 .quote cite{display:block;margin-top:var(--s2);font:400 var(--t-xs) var(--mono);font-style:normal;color:var(--subtle)}
 
 /* ---------- footer ---------- */
@@ -368,8 +379,8 @@ a,button{touch-action:manipulation}
 }
 
 /* ===== A little of the old pixel design, kept quiet =====
-   One accent (amber), used sparingly, plus tactile feedback where you touch. */
-::selection{background:var(--amber);color:#111}
+   One accent (gold), used sparingly, plus tactile feedback where you touch. */
+::selection{background:var(--gold-light);color:#111}
 .logo::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.12em;background:var(--amber);vertical-align:baseline;animation:px-blink 1.2s steps(1) infinite}
 @keyframes px-blink{50%{opacity:0}}
 .sh .num{color:var(--amber-text)}
@@ -411,7 +422,7 @@ a,button{touch-action:manipulation}
 .to-top{position:fixed;right:16px;bottom:16px;z-index:40;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 18px/1 var(--body);cursor:pointer;box-shadow:var(--shadow)}
 .to-top[hidden]{display:none}
 .to-top:hover{border-color:var(--soft)}
-.to-top:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.to-top:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* Reading progress bar */
 .read-progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
@@ -420,14 +431,11 @@ a,button{touch-action:manipulation}
 @media (max-width:420px){
   main section{padding:var(--s6) var(--s4)}
   .sh{margin-bottom:var(--s4)}
-  .sh h2{font-size:28px}
-  .who h1{font-size:40px}
   .pills .pill{white-space:normal}
   .cta .btn{flex:1 1 auto}
   .orbit-ctl{gap:var(--s2) var(--s4)}
   .orbit-bar{flex-direction:column;align-items:flex-start}
   .conv-grid{grid-template-columns:1fr 1fr}
-  .quote p{font-size:28px}
   footer .foot{padding:var(--s6) var(--s4) var(--s7)}
 }
 .cgrid-wrap{scrollbar-width:thin}
