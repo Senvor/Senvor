@@ -158,9 +158,17 @@
 
   // Sharp pixel look in every browser: the scene is drawn into a tiny 240x135 buffer with hard-edged
   // pixel shapes (no anti-aliasing), then copied 4x onto the visible canvas with smoothing off.
-  // The HUD text is drawn afterwards at full resolution so it stays crisp.
+  // The visible canvas's backing store matches its on-screen size (times devicePixelRatio), so the browser never
+  // downsamples it; the HUD is drawn afterwards in the site's mono font at a fixed CSS size so it stays readable.
   var off=document.createElement('canvas'),vctx=ctx;off.width=W;off.height=H;ctx=off.getContext('2d');
-  function resize(){cv.width=W*4;cv.height=H*4;draw()}
+  var dpr=1,hint=0;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=Math.round((cv.clientWidth||960)*dpr);if(w<W)w=W*4;
+    var h=Math.round(w*H/W);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    draw();
+  }
   for(var i=0;i<80;i++)bg.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.8?.45:.9,p:Math.random()*6.28,s:.5+Math.random()*1.5});
 
   function totalGM(){var t=0;suns.forEach(function(s){t+=s.gm});return t*G}
@@ -282,12 +290,24 @@
     ctx.globalAlpha=1;
     // blow the buffer up with hard pixels, then draw a crisp HUD on top
     vctx.setTransform(1,0,0,1,0,0);vctx.imageSmoothingEnabled=false;vctx.drawImage(off,0,0,cv.width,cv.height);
-    var k=cv.width/W;vctx.setTransform(k,0,0,k,0,0);
-    vctx.font='700 6px "Pixelify Sans",ui-monospace,monospace';
-    vctx.fillStyle='rgba(255,255,255,.8)';vctx.textAlign='left';vctx.fillText('POCKET GRAVITY LAB',7,11);
-    vctx.textAlign='right';vctx.fillStyle=amber;vctx.fillText(NAMES[preset]||'',W-7,11);
-    vctx.fillStyle='rgba(255,255,255,.65)';vctx.fillText((zoom>=ZMAX?'ZOOM MAX':zoom<=ZMIN?'ZOOM MIN':'ZOOM \u00d7'+zoom.toFixed(1))+'   G \u00d7'+G.toFixed(2)+'   SPEED \u00d7'+warp,W-7,H-7);
-    vctx.textAlign='left';vctx.fillText(bodies.length+(bodies.length===1?' BODY':' BODIES')+(mutual?'  \u00b7  N-BODY':'')+'  \u00b7  T '+simT.toFixed(0)+'s',7,H-7);
+    // HUD in device pixels: 12 CSS px mono (11 on narrow canvases), with a soft dark halo for legibility over stars.
+    var cw=cv.width/dpr,fs=(cw<480?11:12)*dpr,pad=Math.round(10*dpr),lh=Math.round(fs*1.35);
+    vctx.setTransform(1,0,0,1,0,0);
+    vctx.font='500 '+fs+'px "Geist Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace';
+    vctx.textBaseline='alphabetic';vctx.shadowColor='rgba(0,0,0,.85)';vctx.shadowBlur=3*dpr;
+    var top=pad+fs,bot=cv.height-pad;
+    vctx.fillStyle='rgba(255,255,255,.88)';vctx.textAlign='left';vctx.fillText('POCKET GRAVITY LAB',pad,top);
+    vctx.textAlign='right';vctx.fillStyle=amber;vctx.fillText(NAMES[preset]||'',cv.width-pad,top);
+    var right=(zoom>=ZMAX?'ZOOM MAX':zoom<=ZMIN?'ZOOM MIN':'ZOOM \u00d7'+zoom.toFixed(1))+'  G \u00d7'+G.toFixed(2)+'  SPEED \u00d7'+warp;
+    var left=bodies.length+(bodies.length===1?' BODY':' BODIES')+(mutual?' \u00b7 N-BODY':'')+' \u00b7 T '+simT.toFixed(0)+'s';
+    var stack=vctx.measureText(right).width+vctx.measureText(left).width+pad*3>cv.width;
+    vctx.fillStyle='rgba(255,255,255,.8)';vctx.fillText(right,cv.width-pad,stack?bot-lh:bot);
+    vctx.textAlign=stack?'right':'left';vctx.fillText(left,stack?cv.width-pad:pad,bot);
+    if(hint&&performance.now()-hint<1800){
+      vctx.textAlign='center';vctx.fillStyle='rgba(255,255,255,.95)';
+      vctx.fillText('Click the sandbox, or hold Ctrl, to zoom with the wheel',cv.width/2,cv.height/2+fs*3);
+    }
+    vctx.shadowBlur=0;vctx.shadowColor='transparent';
   }
   function frame(t){
     raf=0;var dt=Math.min((t-lastT)/1000,0.05);lastT=t;time+=dt;
@@ -309,7 +329,19 @@
     if($('orbit-zin'))$('orbit-zin').disabled=zoom>=ZMAX;if($('orbit-zout'))$('orbit-zout').disabled=zoom<=ZMIN;
     draw();
   }
-  cv.addEventListener('wheel',function(e){e.preventDefault();var q=scr(e);setZoom(zoom*(e.deltaY<0?1.15:1/1.15),q[0],q[1])},{passive:false});
+  // The wheel scrolls the page unless the visitor has clicked into the sandbox (it has focus) or holds Ctrl/Cmd,
+  // so scrolling past the section never gets hijacked.
+  var engaged=false;
+  cv.addEventListener('pointerdown',function(){engaged=true});
+  cv.addEventListener('blur',function(){engaged=false});
+  cv.addEventListener('pointerleave',function(){engaged=false});
+  cv.addEventListener('wheel',function(e){
+    if(!(e.ctrlKey||e.metaKey||(engaged&&document.activeElement===cv))){
+      if(!hint||performance.now()-hint>1800){hint=performance.now();draw();setTimeout(draw,1850)}
+      return;
+    }
+    e.preventDefault();var q=scr(e);setZoom(zoom*(e.deltaY<0?1.15:1/1.15),q[0],q[1]);
+  },{passive:false});
   if($('orbit-zin'))$('orbit-zin').addEventListener('click',function(){setZoom(zoom*1.4)});
   if($('orbit-zout'))$('orbit-zout').addEventListener('click',function(){setZoom(zoom/1.4)});
 
@@ -336,7 +368,7 @@
     if(e.key==='Enter'||e.key===' '){e.preventDefault();var a=Math.random()*6.283,d=25+Math.random()*35;launch(cx+Math.cos(a)*d*1.5,cy+Math.sin(a)*d);accel();draw();run()}
   });
   pauseBtn.addEventListener('click',function(){setPaused(!paused)});
-  $('orbit-reset').addEventListener('click',function(){load(preset);run()});
+  $('orbit-reset').addEventListener('click',function(){load(preset);setZoom(1);run()});
   if($('orbit-clear'))$('orbit-clear').addEventListener('click',function(){bodies=[];flashes=[];aim=null;draw()});
   if(gIn)gIn.addEventListener('input',function(){var g=parseFloat(gIn.value),f=Math.sqrt(g/G);G=g;bodies.forEach(function(b){b.vx*=f;b.vy*=f});if(binary)binary.w=Math.sqrt(40000*G/Math.pow(16,3));accel();draw()});  // orbits keep their shape and just speed up or slow down
   if(sIn)sIn.addEventListener('input',function(){warp=parseFloat(sIn.value);draw()});
@@ -349,6 +381,8 @@
     document.addEventListener('fullscreenchange',function(){fsBtn.textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
   }
   document.addEventListener('visibilitychange',run);
+  if('ResizeObserver' in window)new ResizeObserver(function(){resize()}).observe(cv);else addEventListener('resize',resize);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){onScreen=en[0].isIntersecting;if(onScreen)run()},{threshold:0}).observe(cv);
 
   resize();load('solar');
