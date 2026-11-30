@@ -202,3 +202,40 @@
     ul.appendChild(more);
   });
 })();
+
+// ---------- Shorts row: edge fades + prev/next buttons so it's clearly scrollable ----------
+(function () {
+  var row = document.getElementById("shorts-list"); if (!row) return;
+  var sh = row.parentNode.querySelector(".sh");
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.createElement("div"); nav.className = "shorts-nav";
+  var mk = function (dir, label, txt) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", label); b.textContent = txt;
+    b.addEventListener("click", function () {
+      var card = row.querySelector(".short"), step = card ? card.getBoundingClientRect().width + 16 : row.clientWidth * .8;
+      row.scrollBy({ left: dir * step * Math.max(1, Math.floor(row.clientWidth / step)), behavior: calm ? "auto" : "smooth" });
+    });
+    nav.appendChild(b); return b;
+  };
+  var prev = mk(-1, "Previous Shorts", "←"), next = mk(1, "More Shorts", "→");
+  if (sh) sh.appendChild(nav);
+  var upd = function () {
+    var max = row.scrollWidth - row.clientWidth - 2;
+    var start = row.scrollLeft <= 2, end = row.scrollLeft >= max;
+    row.classList.toggle("mid-l", !start);
+    row.classList.toggle("at-end", end);
+    prev.disabled = start; next.disabled = end || max <= 0;
+    nav.hidden = max <= 0;
+  };
+  row.addEventListener("scroll", upd, { passive: true });
+  addEventListener("resize", upd, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(upd).observe(row);
+  upd();
+})();
+
+// ---------- GitHub heatmap: on narrow screens start scrolled to the latest weeks ----------
+(function () {
+  var wrap = document.querySelector(".cgrid-wrap"), grid = document.getElementById("cgrid");
+  if (!wrap || !grid || !("MutationObserver" in window)) return;
+  new MutationObserver(function () { wrap.scrollLeft = wrap.scrollWidth; }).observe(grid, { childList: true });
+})();
