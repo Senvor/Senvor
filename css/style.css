@@ -439,3 +439,20 @@ a,button{touch-action:manipulation}
   footer .foot{padding:var(--s6) var(--s4) var(--s7)}
 }
 .cgrid-wrap{scrollbar-width:thin}
+
+/* ===== Design refinements =====
+   Alignment: card actions sit on the same left edge as the card text.
+   Hierarchy: "Details" is the card's primary action, "Repository" the secondary one.
+   Typography: balanced headings and no one-word last lines (text-wrap), tabular numbers for counters.
+   Chunking: on wide screens the four About points become a 2x2 grid of equal tiles, so the section fills its
+   column instead of leaving the right-hand third empty. */
+.proj .links{padding-left:8px}
+.proj .links a:first-child{color:var(--ink)}
+.proj .links a:first-child:hover{color:var(--amber-text)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.count,.stats{font-variant-numeric:tabular-nums}
+@media (min-width:900px){
+  #about .bullets{max-width:none;padding:0;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+  #about .bullets li{padding:var(--s4) var(--s5) var(--s4) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--card)}
+}
