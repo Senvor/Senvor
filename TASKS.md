@@ -5,8 +5,9 @@ A running list of small improvements for this repo (profile README + senvor.dev)
 ## Done
 - [x] README "Site Files": list the newer files (`css/wild.css`, `js/wild.js`, `js/cmdk.js`, `assets/avatar.webp`, `assets/pixel/`) — 2026-12-03
 
+- [x] 404.html and project.template.html: add the `apple-touch-icon` link (project pages regenerated) — 2026-12-04
+
 ## Ideas
-- [ ] 404.html and project.template.html: add the `apple-touch-icon` link the home page already has
 - [ ] README: add a short "Projects" section linking the main project pages on senvor.dev
 - [ ] README: group the social badges (code / socials) so the row wraps more cleanly on mobile
 - [ ] Check every external link in index.html and projects.json still resolves
