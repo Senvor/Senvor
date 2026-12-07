@@ -4,8 +4,6 @@ Programming is one of my profound interests, and recently I heard about [Hack Cl
 
 It really inspired me to start making cool and useful things of my own. So far, I'm still pretty new to this field and I haven't made any great projects yet, just a few small ones. But I'm excited to keep learning, building, and seeing what I can create.
 
-I'm currently building [Pocket Gravity Lab](https://github.com/Senvor/Pocket-Gravity-Lab), a portable physics lab for exploring gravity and orbital mechanics, written in C++ for the Teensy 4.1.
-
 [![Portfolio](https://img.shields.io/badge/portfolio-E0632B?style=for-the-badge)](https://senvor.dev/)
 [![GitHub](https://img.shields.io/badge/github-0F130C?style=for-the-badge&logo=github&logoColor=EFE8D8)](https://github.com/Senvor)
 [![Reddit](https://img.shields.io/badge/reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://reddit.com/user/senvor)
