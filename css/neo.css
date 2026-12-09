@@ -87,10 +87,10 @@ nav a.active::after,.more-btn.active::after{display:none}
 /* featured project: first card spans the full width, art left and text right (wide screens only) */
 @media (min-width:900px){
   .projects{gap:var(--s5)}
-  .projects > .proj:not([hidden]):first-of-type{grid-column:1/-1;flex-direction:row;align-items:center;gap:var(--s6);padding:var(--s4)}
-  .projects > .proj:not([hidden]):first-of-type .media{flex:0 0 452px}
-  .projects > .proj:not([hidden]):first-of-type .body{flex:1}
-  .projects > .proj:not([hidden]):first-of-type h3{font-size:clamp(34px,4vw,52px)}
+  .projects > .proj:nth-child(1 of :not([hidden])){grid-column:1/-1;flex-direction:row;align-items:center;gap:var(--s6);padding:var(--s4)}
+  .projects > .proj:nth-child(1 of :not([hidden])) .media{flex:0 0 452px}
+  .projects > .proj:nth-child(1 of :not([hidden])) .body{flex:1}
+  .projects > .proj:nth-child(1 of :not([hidden])) h3{font-size:clamp(34px,4vw,52px)}
 }
 
 /* project pages: same pill buttons, lime primary action */
@@ -98,4 +98,20 @@ nav a.active::after,.more-btn.active::after{display:none}
 .pj-actions a:first-child{background:var(--gold);color:var(--on-gold);border-color:transparent;font-weight:600;
   box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 34px -12px color-mix(in srgb,var(--gold) 70%,transparent)}
 
-@media (prefers-reduced-motion:reduce){body::before{animation:none}.proj:hover{transform:none}}
+/* polish */
+body::before{will-change:transform}
+.quote p{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-.01em}  /* real italic for the quote; Bricolage has none */
+.sh h2,.proj h3,.id h1{text-wrap:balance}
+.stats b,#clock-t{font-variant-numeric:tabular-nums}
+.proj,.clinks a,.btn,.pill,.short{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline-color:var(--gold);border-radius:8px}
+.btn:focus-visible,.pill:focus-visible,nav a:focus-visible{border-radius:999px}
+::selection{background:var(--gold);color:var(--on-gold)}
+/* phones: blur on every card is heavy, so keep it on the nav only */
+@media (hover:none),(max-width:700px){
+  .proj,.lineage,.build,#about .bullets li,.clinks a,.short,.pill,.tabs,.btn.alt{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--card) 82%,transparent)}
+}
+/* Windows high contrast: gradient text would vanish */
+@media (forced-colors:active){.id h1{background:none;color:CanvasText}}
+
+@media (prefers-reduced-motion:reduce){body::before{animation:none}.proj,.proj:hover,.btn:not(.alt):hover{transform:none}}
