@@ -1,0 +1,101 @@
+/* ===== Neo: aurora + liquid glass + grotesk + acid lime =====
+   Loaded after style.css and only re-skins it (colours, type, shapes, glass). Layout widths are untouched, so the
+   pixel art in the project cards stays at its crisp 2x size. Delete the <link> to css/neo.css to go back. */
+:root,:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07070c; --card:#101018; --line:rgba(255,255,255,.1); --ink:#f5f5fa; --soft:#b0b0c0; --subtle:#8c8ca0;
+  --gold:#c8ff3d; --gold-light:#e3ff8c; --gold-deep:#8fc400; --gold-text:#c8ff3d; --sky:#7aa2ff; --green:#3dffb0;
+  --hdr:transparent; --glass:rgba(255,255,255,.045); --glass-hi:rgba(255,255,255,.09); --on-gold:#07070c;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.8); --heat:var(--gold);
+  --chip:rgba(255,255,255,.07);
+  --serif:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f2ee; --card:#ffffff; --line:rgba(10,10,20,.12); --ink:#0b0b12; --soft:#4a4a5a; --subtle:#5f5f70;
+  --gold:#5b3df5; --gold-light:#8f7bff; --gold-deep:#3b22b8; --gold-text:#4a2fe0; --sky:#2563eb; --green:#0a8f5b;
+  --hdr:transparent; --glass:rgba(255,255,255,.65); --glass-hi:rgba(255,255,255,.9); --on-gold:#ffffff;
+  --shadow:0 24px 60px -28px rgba(30,20,90,.35); --heat:var(--gold);
+  --chip:rgba(10,10,20,.06);
+}
+
+/* aurora background (replaces the dashed rails) */
+body::before{content:"";position:fixed;inset:-10%;width:auto;transform:none;border:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(48% 42% at 12% 4%,color-mix(in srgb,var(--sky) 30%,transparent),transparent 70%),
+    radial-gradient(40% 38% at 92% 12%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 70%),
+    radial-gradient(55% 45% at 55% 100%,color-mix(in srgb,#9b5cff 26%,transparent),transparent 70%);
+  animation:aurora 26s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(-2%,3%,0) scale(1.06)}}
+main section{border-bottom:0}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.035em;line-height:.98}
+.sh h2{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.045em}
+.sh .num{background:var(--gold);color:var(--on-gold);border-radius:999px;padding:2px 10px;font-weight:600}
+.sh .tag{border:1px solid var(--line);border-style:solid;background:var(--glass)}
+.id h1{font-size:clamp(68px,11vw,148px);letter-spacing:-.055em;line-height:.88;
+  background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,var(--ink) 45%,transparent));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* floating glass nav */
+header.top{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;top:10px;padding:0 12px}
+header.top::after,header.top::before{display:none}
+.top .wrap{max-width:880px;border:1px solid var(--line);border-radius:999px;background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--shadow);height:52px;padding:0 18px}
+nav a,.more-btn{border-radius:999px}
+nav a.active,.more-btn.active{background:var(--glass-hi)}
+nav a.active::after,.more-btn.active::after{display:none}
+
+/* hero */
+.banner{border-radius:28px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.banner canvas{border-radius:28px;background:transparent}
+.avatar,.avatar img{border-radius:30px}
+.avatar{box-shadow:0 0 0 2px var(--gold),0 18px 50px -12px color-mix(in srgb,var(--gold) 55%,transparent)}
+.pill,.tabs,.clinks a{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs{display:inline-flex;border-radius:999px;padding:4px;gap:2px}
+.tabs button{border-radius:999px}
+.sh{align-items:center}
+
+/* buttons */
+.btn{border-radius:999px;min-height:44px;padding:0 var(--s5)}
+.btn:not(.alt){background:var(--gold);color:var(--on-gold);border:0;font-weight:600;
+  box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 34px -10px color-mix(in srgb,var(--gold) 70%,transparent)}
+.btn:not(.alt):hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 20px 44px -10px color-mix(in srgb,var(--gold) 80%,transparent)}
+.btn:not(.alt):active{transform:translateY(0) scale(.98)}
+.btn.alt{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.alt:hover{background:var(--glass-hi);border-color:var(--soft)}
+
+/* glass cards with a pointer-following glow (js/neo.js sets --mx / --my) */
+.proj,.lineage,.build,#about .bullets li,.clinks a,.short{position:relative;border:1px solid var(--line);border-radius:28px;background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.clinks a,.short{border-radius:18px}
+#about .bullets{list-style:none;padding:0;display:grid;gap:var(--s3)}
+#about .bullets li{border-radius:22px;padding:var(--s4) var(--s5) var(--s4) var(--s4)}
+.proj::before,.clinks a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 18%,transparent),transparent 70%)}
+@media (hover:hover){
+  .proj:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--gold) 55%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),var(--shadow),0 0 0 1px color-mix(in srgb,var(--gold) 25%,transparent)}
+  .proj:hover::before,.clinks a:hover::before{opacity:1}
+}
+.proj .media{border-radius:20px;border:1px solid var(--line)}
+.media.px{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.proj .links a:first-child{color:var(--gold-text)}
+.proj .tag,.proj .status{border-radius:999px}
+
+/* featured project: first card spans the full width, art left and text right (wide screens only) */
+@media (min-width:900px){
+  .projects{gap:var(--s5)}
+  .projects > .proj:not([hidden]):first-of-type{grid-column:1/-1;flex-direction:row;align-items:center;gap:var(--s6);padding:var(--s4)}
+  .projects > .proj:not([hidden]):first-of-type .media{flex:0 0 452px}
+  .projects > .proj:not([hidden]):first-of-type .body{flex:1}
+  .projects > .proj:not([hidden]):first-of-type h3{font-size:clamp(34px,4vw,52px)}
+}
+
+/* project pages: same pill buttons, lime primary action */
+.pj-actions a{border-radius:999px}
+.pj-actions a:first-child{background:var(--gold);color:var(--on-gold);border-color:transparent;font-weight:600;
+  box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 34px -12px color-mix(in srgb,var(--gold) 70%,transparent)}
+
+@media (prefers-reduced-motion:reduce){body::before{animation:none}.proj:hover{transform:none}}
