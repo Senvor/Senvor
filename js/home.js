@@ -105,7 +105,7 @@
       Array.prototype.forEach.call(box.children, function (el) {
         var show = f === "all" || el.getAttribute("data-cat") === f;
         el.hidden = !show;
-        if (show && !reduce) { el.classList.remove("fadein"); void el.offsetWidth; el.classList.add("fadein"); }
+        // no fade: filters get used a lot, and a repeated animation starts to feel slow
       });
     });
   });
@@ -123,15 +123,15 @@
   // active section: 4px dot under its nav link
   var links = document.querySelectorAll("nav [data-sec]");
   if (links.length && "IntersectionObserver" in window) {
-    var map = { top: "top", work: "work", connect: "connect", about: "about", skills: "skills", building: "building", shorts: "shorts" };
+    var map = { top: "top", work: "work", connect: "connect", about: "about", skills: "skills", building: "building" };
     var mark = function (id) {
       links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-sec") === id); });
-      if (mb) mb.classList.toggle("active", id === "about" || id === "skills" || id === "building" || id === "shorts");
+      if (mb) mb.classList.toggle("active", id === "about" || id === "skills" || id === "building");
     };
     var vis = {};
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { vis[x.target.id || "top"] = x.isIntersecting; });
-      var order = ["top", "about", "bloodline", "connect", "building", "work", "shorts", "skills", "activity", "still"], cur = null;
+      var order = ["top", "about", "bloodline", "connect", "building", "work", "skills", "activity", "still"], cur = null;
       order.forEach(function (id) { if (vis[id] && !cur) cur = id; });
       mark(map[cur] || null);
     }, { rootMargin: "-45% 0px -50% 0px" });
@@ -201,36 +201,6 @@
     more.textContent = "+" + rest.length;
     ul.appendChild(more);
   });
-})();
-
-// ---------- Shorts row: edge fades + prev/next buttons so it's clearly scrollable ----------
-(function () {
-  var row = document.getElementById("shorts-list"); if (!row) return;
-  var sh = row.parentNode.querySelector(".sh");
-  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var nav = document.createElement("div"); nav.className = "shorts-nav";
-  var mk = function (dir, label, txt) {
-    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", label); b.textContent = txt;
-    b.addEventListener("click", function () {
-      var card = row.querySelector(".short"), step = card ? card.getBoundingClientRect().width + 16 : row.clientWidth * .8;
-      row.scrollBy({ left: dir * step * Math.max(1, Math.floor(row.clientWidth / step)), behavior: calm ? "auto" : "smooth" });
-    });
-    nav.appendChild(b); return b;
-  };
-  var prev = mk(-1, "Previous Shorts", "←"), next = mk(1, "More Shorts", "→");
-  if (sh) sh.appendChild(nav);
-  var upd = function () {
-    var max = row.scrollWidth - row.clientWidth - 2;
-    var start = row.scrollLeft <= 2, end = row.scrollLeft >= max;
-    row.classList.toggle("mid-l", !start);
-    row.classList.toggle("at-end", end);
-    prev.disabled = start; next.disabled = end || max <= 0;
-    nav.hidden = max <= 0;
-  };
-  row.addEventListener("scroll", upd, { passive: true });
-  addEventListener("resize", upd, { passive: true });
-  if ("ResizeObserver" in window) new ResizeObserver(upd).observe(row);
-  upd();
 })();
 
 // ---------- GitHub heatmap: on narrow screens start scrolled to the latest weeks ----------
