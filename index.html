@@ -78,7 +78,7 @@
       <li>I'm a 14 year old developer based in Bihar, India, and I'm self-taught: most of what I know came from getting stuck on real projects and finding a way through.</li>
       <li>I build websites, games (<a class="il" href="projects/evogen/">EvoGen</a> in Godot) and custom PCBs (<a class="il" href="projects/starbie/">Starbie</a>, <a class="il" href="projects/devruler/">DevRuler</a>).</li>
       <li>I do graphic design too: logos, layouts and visual identity.</li>
-      <li>Right now I'm building <a class="il" href="projects/tapdish/">Tapdish</a> for Hack Club's Pixl and the <a class="il" href="projects/pocket-gravity-lab/">Pocket Gravity Lab</a>.</li>
+      <li>Right now I'm building <a class="il" href="projects/starbie/">Starbie</a>, now that its parts are arriving, and <a class="il" href="projects/marbew/">Marbew</a>, a 3D-printed marble race. <a class="il" href="projects/pocket-gravity-lab/">Pocket Gravity Lab</a>, <a class="il" href="projects/evogen/">EvoGen</a> and <a class="il" href="projects/tapdish/">Tapdish</a> are in progress too.</li>
     </ul>
   </section>
 
@@ -121,23 +121,10 @@
   <section id="building" class="reveal">
     <div class="sh"><span class="num" aria-hidden="true">04</span><h2>Currently building</h2></div>
     <div class="build">
-      <h3>Pocket Gravity Lab</h3>
-      <p>A portable, interactive physics lab for exploring gravity and orbital mechanics, with real-time simulations, physical controls, and embedded hardware. Written in C++ for the Teensy 4.1.</p>
-      <p class="now">Just getting started. <a href="https://github.com/Senvor/Pocket-Gravity-Lab">See the repo</a>.</p>
-      <div class="orbit">
-        <canvas id="orbit" width="960" height="540" tabindex="0" role="img" aria-label="A gravity sandbox: planets orbiting a star. Tap or press Enter to launch a planet, or drag to fling one."></canvas>
-        <div class="orbit-ctl">
-          <label>Scene <select id="op"><option value="solar">Solar system</option><option value="binary">Binary star</option><option value="moon">Planet + moon</option><option value="chaos">Chaos</option></select></label>
-          <label>Gravity <input type="range" id="og" min="0.3" max="2" step="0.05" value="1"></label>
-          <label>Speed <input type="range" id="os" min="0.25" max="3" step="0.25" value="1"></label>
-          <label class="chk"><input type="checkbox" id="om"> Planets pull each other</label>
-          <label class="chk"><input type="checkbox" id="ot" checked> Trails</label>
-        </div>
-        <div class="orbit-bar">
-          <span>Tap to drop a planet into orbit, drag to fling one. To zoom, click the sandbox then scroll (or Ctrl + scroll), or use the buttons. With planets pulling each other, ones that touch merge.</span>
-          <span class="orbit-btns"><button class="mini" id="orbit-pause" type="button">Pause</button><button class="mini" id="orbit-reset" type="button">Reset</button><button class="mini" id="orbit-clear" type="button">Clear</button><button class="mini" id="orbit-zin" type="button" aria-label="Zoom in">Zoom +</button><button class="mini" id="orbit-zout" type="button" aria-label="Zoom out">Zoom −</button><button class="mini" id="orbit-fs" type="button">Full screen</button></span>
-        </div>
-      </div>
+      <h3>Starbie</h3>
+      <p>A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom PCB around the XIAO ESP32-C3. It detects movement with an MPU6050, reads temperature and humidity with a DHT11, shows info on an OLED, gives feedback with an RGB LED, and takes input from Cherry MX switches.</p>
+      <p class="now">The parts are arriving, so the build starts now. <a href="projects/starbie/">See the project</a>.</p>
+      <img class="build-img" src="assets/projects/starbie-render.webp" alt="3D render of the Starbie PCB" width="1400" height="1049" loading="lazy" decoding="async">
     </div>
   </section>
 
