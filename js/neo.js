@@ -9,3 +9,12 @@
     el.style.setProperty("--my", e.clientY - r.top + "px");
   }, { passive: true });
 })();
+
+// A tiny haptic tick on phones when a filter, the theme or "Pass it on" is pressed (Android only; iOS ignores it).
+(function () {
+  if (!navigator.vibrate || !matchMedia("(pointer:coarse)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".tabs button, #theme, #next")) navigator.vibrate(8);
+  });
+})();

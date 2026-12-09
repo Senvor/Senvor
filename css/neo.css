@@ -115,3 +115,83 @@ body::before{will-change:transform}
 @media (forced-colors:active){.id h1{background:none;color:CanvasText}}
 
 @media (prefers-reduced-motion:reduce){body::before{animation:none}.proj,.proj:hover,.btn:not(.alt):hover{transform:none}}
+
+/* ===== Craft pass, after Rauno Freiberg's "Invisible Details of Interaction Design" =====
+   Fitts's law: the whole project card is the target. Instant feedback: every press answers within 100ms.
+   Frequency over novelty: things you tap often (filters, menu) don't animate. Motion is short, eased out,
+   and always interruptible. One fidget toy: squish the avatar. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
+html{overflow-x:clip}
+
+/* whole card opens Details; the other links and the converter sit above the overlay */
+.proj .links a:first-child{position:static}
+.proj .links a:first-child::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.proj .links a:not(:first-child),.proj .conv,.proj .now a{position:relative;z-index:2}
+.proj .links a:first-child:focus-visible{outline:0}
+.proj:has(.links a:first-child:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+
+/* short, eased-out, interruptible motion */
+.proj,.lineage,.build,#about .bullets li,.clinks a,.short{transition:transform .2s var(--ease-out),border-color .2s,box-shadow .2s,background-color .2s}
+.js .reveal{transform:translateY(6px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+
+/* press feedback, instant */
+.proj:active,.short:active{transform:scale(.985);transition-duration:.08s}
+.clinks a:active,.cmail:active,.pill:active{transform:scale(.96);transition:transform .08s}
+.tabs button:active,nav a:active,.more-btn:active,.theme:active,.mini:active{transform:scale(.94)}
+.btn,.tabs button,.pill,.clinks a,.links a,nav a,.more-btn{-webkit-user-select:none;user-select:none}
+
+/* frequent controls: no flourish */
+.tabs button,.more-menu,nav a,.more-btn{transition:none}
+
+/* fidget: squish the avatar, it springs back */
+.avatar img{transition:scale .6s var(--spring);-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.avatar:active img{scale:.9;transition:scale .12s var(--ease-out)}
+
+/* menu: glass to match the nav */
+.more-menu{border-radius:18px;padding:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);top:calc(100% + 14px)}
+.more-menu a{border-radius:12px}
+
+/* ===== Mobile layout ===== */
+header.top{top:max(10px,env(safe-area-inset-top))}
+.to-top{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+footer .foot{padding-bottom:max(var(--s7),calc(env(safe-area-inset-bottom) + var(--s6)))}
+@media (max-width:600px){
+  .id h1{font-size:clamp(60px,19vw,96px)}
+  .banner,.banner canvas{border-radius:22px}
+  .proj{border-radius:22px}
+  .proj .media{border-radius:14px}
+  .cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .cta .btn{flex:1 1 auto}
+  .stats{display:flex;flex-wrap:wrap;gap:4px 8px}
+  .sh h2{font-size:clamp(36px,11vw,52px)}
+}
+/* contact: 4-up icon tiles on phones, 4 rows instead of 8 */
+@media (max-width:560px){
+  .clinks{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .clinks a{flex-direction:column;justify-content:center;gap:6px;min-height:72px;padding:12px 4px;font-size:12px;text-align:center;border-radius:16px}
+  .clinks .ci{width:20px;height:20px}
+  .clinks a span{max-width:100%}
+}
+/* narrow phones: keep the floating nav on one line */
+@media (max-width:420px){
+  header.top{padding:0 8px}
+  .top .wrap{padding:0 4px 0 16px;gap:4px}
+  nav a,.more-btn{padding:6px 8px}
+  .theme{width:40px}
+}
+@media (prefers-reduced-motion:reduce){.avatar img,.avatar:active img{transition:none;scale:none}.proj:active,.short:active,.clinks a:active{transform:none}}
+/* active filter: a solid pill instead of an underline, which curved on the round shape */
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+/* featured card: art left, text and links stacked in one column on the right, so the text gets the full width */
+@media (min-width:900px){
+  .projects > .proj:nth-child(1 of :not([hidden])){display:grid;grid-template-columns:452px minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--s6);row-gap:var(--s3);align-items:end}
+  .projects > .proj:nth-child(1 of :not([hidden])) .media{grid-row:1/3;align-self:stretch}
+  .projects > .proj:nth-child(1 of :not([hidden])) .body,.projects > .proj:nth-child(1 of :not([hidden])) .links{grid-column:2;max-width:46ch;padding-left:0}
+  .projects > .proj:nth-child(1 of :not([hidden])) .links{padding-bottom:var(--s2)}
+  .projects > .proj:nth-child(1 of :not([hidden])) .tagline{font-size:var(--t-md,18px);max-width:none}
+}
+/* Currently building: give the card inner padding (text sat on the border on phones) */
+.build{padding:var(--s5)}
+@media (max-width:600px){.build{padding:var(--s4)}}
+@media (max-width:600px){.sh{align-items:baseline}.sh .num{transform:translateY(-.35em)}}
