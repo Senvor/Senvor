@@ -195,3 +195,4 @@ footer .foot{padding-bottom:max(var(--s7),calc(env(safe-area-inset-bottom) + var
 .build{padding:var(--s5)}
 @media (max-width:600px){.build{padding:var(--s4)}}
 @media (max-width:600px){.sh{align-items:baseline}.sh .num{transform:translateY(-.35em)}}
+.build-img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line, rgba(255,255,255,.08));background:#0b0b10}
