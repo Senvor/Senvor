@@ -44,8 +44,8 @@ projects.json            project data (order matches the home page)
 build.mjs                node build.mjs → projects/*/index.html + sitemap.xml
 shorts.mjs               node shorts.mjs → refreshes the Shorts cards in index.html (runs daily via .github/workflows/shorts.yml)
 projects/<slug>/         generated project pages (don't edit by hand)
-css/                     style.css (site), wild.css (home page effects), project.css (project pages)
-js/                      theme.js, script.js, home.js, extras.js, wild.js, cmdk.js, github-status.js, project.js
+css/                     style.css (site), neo.css (theme), project.css (project pages)
+js/                      theme.js, script.js, home.js, extras.js, neo.js, cmdk.js, github-status.js, project.js
 assets/                  favicon, touch icon, avatar, og.jpg
 assets/icons/            social and brand SVGs
 assets/pixel/            pixel-art card images for the Work section
