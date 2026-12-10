@@ -58,7 +58,7 @@ await Promise.all(projects.map((p, i) => {
     })(),
     sections: secs.map(([h, v], k) => `<section><h2><i>${String(k + 1).padStart(2, "0")}</i>${h}</h2><p>${esc(v)}</p></section>`).join("\n      "),
     gallery: p.gallery?.length
-      ? `<section><h2>Gallery</h2><div class="pj-gallery">` +
+      ? `<section><h2>Gallery</h2><div class="pj-gallery" style="--n:${Math.min(p.gallery.length, 4)}">` +
         p.gallery.map(([src, cap]) => `<figure><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" data-zoom><figcaption>${esc(cap)}</figcaption></figure>`).join("") +
         `</div></section>`
       : "",
