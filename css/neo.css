@@ -101,7 +101,8 @@ nav a.active::after,.more-btn.active::after{display:none}
 /* polish */
 body::before{will-change:transform}
 .quote p{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-.01em}  /* real italic for the quote; Bricolage has none */
-.quote{margin:var(--s7) 0 0;max-width:none;text-align:left;padding:2px 0 2px 18px;border-left:3px solid var(--gold)}
+.quote{margin:var(--s7) auto 0;width:fit-content;max-width:100%;text-align:center;padding:0;border:0}
+.quote cite{display:block;text-align:center}
 .quote p{white-space:nowrap}
 @media (max-width:480px){.quote p{white-space:normal}}
 .sh h2,.proj h3,.id h1{text-wrap:balance}
