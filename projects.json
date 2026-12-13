@@ -265,7 +265,7 @@
     "title": "Ember",
     "status": "",
     "repo": "Ember",
-    "tagline": "A lightweight YouTube Music player for old Windows PCs.",
+    "tagline": "A free, lightweight YouTube Music player for old PCs.",
     "stack": [
       "Python",
       "Tkinter",
@@ -279,6 +279,7 @@
     "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
     "learned": "",
     "category": "App",
-    "gallery": []
+    "gallery": [],
+    "live": "https://ember.senvor.dev"
   }
 ]
