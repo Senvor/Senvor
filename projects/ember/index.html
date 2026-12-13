@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A lightweight YouTube Music player for old Windows PCs.">
+<meta name="description" content="A free, lightweight YouTube Music player for old PCs.">
 <meta name="theme-color" content="#07070c">
 <link rel="canonical" href="https://senvor.dev/projects/ember/">
 <script src="/js/theme.js"></script>
@@ -11,11 +11,11 @@
 <meta property="og:site_name" content="Senvor">
 <meta property="og:url" content="https://senvor.dev/projects/ember/">
 <meta property="og:title" content="Ember — Senvor">
-<meta property="og:description" content="A lightweight YouTube Music player for old Windows PCs.">
+<meta property="og:description" content="A free, lightweight YouTube Music player for old PCs.">
 <meta property="og:image" content="https://senvor.dev/assets/pixel/ember.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ember — Senvor">
-<meta name="twitter:description" content="A lightweight YouTube Music player for old Windows PCs.">
+<meta name="twitter:description" content="A free, lightweight YouTube Music player for old PCs.">
 <meta name="twitter:image" content="https://senvor.dev/assets/pixel/ember.webp">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -38,8 +38,8 @@
   <div class="pj-head">
     <div class="pj-kicker"><span>App</span></div>
     <h1>Ember</h1>
-    <p class="pj-tagline">A lightweight YouTube Music player for old Windows PCs.</p>
-    <div class="pj-actions"><a class="primary" href="https://github.com/Senvor/Ember">View repository ↗</a><button class="pj-share" type="button">Copy link</button></div>
+    <p class="pj-tagline">A free, lightweight YouTube Music player for old PCs.</p>
+    <div class="pj-actions"><a class="primary" href="https://ember.senvor.dev">Open live site ↗</a><a href="https://github.com/Senvor/Ember">View repository ↗</a><button class="pj-share" type="button">Copy link</button></div>
   </div>
   <figure class="pj-hero"><img src="/assets/projects/ember-shot.webp" alt="Ember" data-zoom></figure>
   <ul class="pj-stats" data-repo-stats="Ember">
@@ -54,6 +54,7 @@
     <div class="pj-body">
       <section><h2><i>01</i>What I built</h2><p>A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe.</p></section>
       <section><h2><i>02</i>Where I got stuck</h2><p>The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.</p></section>
+      <section class="pj-demo"><h2><i>03</i>Try it live</h2><div class="pj-frame" data-src="https://ember.senvor.dev"><button type="button">▶ Load the live demo</button><small>Runs ember.senvor.dev right here.</small></div></section>
 
     </div>
     <aside class="pj-side">
