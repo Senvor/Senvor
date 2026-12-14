@@ -94,7 +94,7 @@
       "FeatureScript",
       "Python"
     ],
-    "built": "A desk-sized marble race, about 36 x 40 x 22 cm, made only from printed parts and a few 12 mm steel balls. A funnel and tower with a tunnel through the centre, a double helix spiral around the tower, a long wavy track of 6 runs on 7 pillars, and a finish bowl, all joined with press-fit pegs. Modelled in Onshape, with Python scripts for model generation, fit checks and a marble physics sim where 10 marbles dropped in a row all reach the bowl. Not printed yet.",
+    "built": "A desk-sized marble race, about 36 x 40 x 22 cm, made only from printed parts and a few 12 mm steel balls. A funnel and tower with a tunnel through the centre, a double helix spiral around the tower, a long wavy track of 6 runs on 7 pillars, and a finish bowl, all joined with press-fit pegs. Modelled in Onshape, with Python scripts for model generation, fit checks and a marble physics sim where 10 marbles dropped in a row all reach the bowl. Not printed yet. The Onshape document is public, and the project is submitted to Hack Club's Embassy and in review.",
     "stuck": "",
     "learned": "",
     "category": "Hardware",
@@ -248,7 +248,7 @@
       "GDScript",
       "Aseprite"
     ],
-    "built": "A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. Try a tiny version of it in the Bloodline demo on the homepage.",
+    "built": "A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. It now has its own site at evogen.senvor.dev where you can play it in the browser, on a computer or a phone (a floating joystick, a big G button and full screen on mobile), next to a minimap of the world with its landmarks, a live character demo, the family tree, the bloodline rules and a devlog. There's also a tiny version in the Bloodline demo on my homepage.",
     "stuck": "",
     "learned": "",
     "category": "Game",
@@ -257,7 +257,8 @@
         "/assets/projects/evogen-player.webp",
         "Player sprite sheet"
       ]
-    ]
+    ],
+    "live": "https://evogen.senvor.dev"
   },
   {
     "slug": "ember",
@@ -265,17 +266,19 @@
     "title": "Ember",
     "status": "",
     "repo": "Ember",
-    "tagline": "A free, lightweight YouTube Music player for old PCs.",
+    "tagline": "A free, lightweight YouTube Music player for old PCs and Android phones.",
     "stack": [
       "Python",
       "Tkinter",
       "mpv",
       "yt-dlp",
       "ytmusicapi",
-      "PyInstaller"
+      "PyInstaller",
+      "Kotlin",
+      "Jetpack Compose"
     ],
     "image": "/assets/projects/ember-shot.webp",
-    "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe.",
+    "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, and in v1.3.5, playlist search: find any YouTube Music playlist, then play it, shuffle it or save it to your library, on Android and Windows.",
     "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
     "learned": "",
     "category": "App",

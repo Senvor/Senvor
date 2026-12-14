@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A free, lightweight YouTube Music player for old PCs.">
+<meta name="description" content="A free, lightweight YouTube Music player for old PCs and Android phones.">
 <meta name="theme-color" content="#07070c">
 <link rel="canonical" href="https://senvor.dev/projects/ember/">
 <script src="/js/theme.js"></script>
@@ -11,11 +11,11 @@
 <meta property="og:site_name" content="Senvor">
 <meta property="og:url" content="https://senvor.dev/projects/ember/">
 <meta property="og:title" content="Ember — Senvor">
-<meta property="og:description" content="A free, lightweight YouTube Music player for old PCs.">
+<meta property="og:description" content="A free, lightweight YouTube Music player for old PCs and Android phones.">
 <meta property="og:image" content="https://senvor.dev/assets/pixel/ember.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ember — Senvor">
-<meta name="twitter:description" content="A free, lightweight YouTube Music player for old PCs.">
+<meta name="twitter:description" content="A free, lightweight YouTube Music player for old PCs and Android phones.">
 <meta name="twitter:image" content="https://senvor.dev/assets/pixel/ember.webp">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -38,21 +38,21 @@
   <div class="pj-head">
     <div class="pj-kicker"><span>App</span></div>
     <h1>Ember</h1>
-    <p class="pj-tagline">A free, lightweight YouTube Music player for old PCs.</p>
+    <p class="pj-tagline">A free, lightweight YouTube Music player for old PCs and Android phones.</p>
     <div class="pj-actions"><a class="primary" href="https://ember.senvor.dev">Open live site ↗</a><a href="https://github.com/Senvor/Ember">View repository ↗</a><button class="pj-share" type="button">Copy link</button></div>
   </div>
   <figure class="pj-hero"><img src="/assets/projects/ember-shot.webp" alt="Ember" data-zoom></figure>
   <ul class="pj-stats" data-repo-stats="Ember">
     <li><small>Status</small><b>Shipped</b></li>
     <li><small>Type</small><b>App</b></li>
-    <li><small>Tools</small><b>6</b></li>
+    <li><small>Tools</small><b>8</b></li>
     <li><small>Last push</small><b data-gh="pushed">…</b></li>
     <li><small>Main language</small><b data-gh="language">…</b></li>
     <li><small>Stars</small><b data-gh="stars">…</b></li>
   </ul>
   <div class="pj-grid">
     <div class="pj-body">
-      <section><h2><i>01</i>What I built</h2><p>A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe.</p></section>
+      <section><h2><i>01</i>What I built</h2><p>A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, and in v1.3.5, playlist search: find any YouTube Music playlist, then play it, shuffle it or save it to your library, on Android and Windows.</p></section>
       <section><h2><i>02</i>Where I got stuck</h2><p>The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.</p></section>
       <section class="pj-demo"><h2><i>03</i>Try it live</h2><div class="pj-frame" data-src="https://ember.senvor.dev"><button type="button">▶ Load the live demo</button><small>Runs ember.senvor.dev right here.</small></div></section>
 
@@ -61,7 +61,7 @@
       <dl>
         <dt>Type</dt><dd>App</dd>
       </dl>
-      <dl><dt>Built with</dt><dd><ul class="chips"><li class="solid">Python</li><li class="solid">Tkinter</li><li class="solid">mpv</li><li class="solid">yt-dlp</li><li class="solid">ytmusicapi</li><li class="solid">PyInstaller</li></ul></dd></dl>
+      <dl><dt>Built with</dt><dd><ul class="chips"><li class="solid">Python</li><li class="solid">Tkinter</li><li class="solid">mpv</li><li class="solid">yt-dlp</li><li class="solid">ytmusicapi</li><li class="solid">PyInstaller</li><li class="solid">Kotlin</li><li class="solid">Jetpack Compose</li></ul></dd></dl>
       <dl>
         <dt>Recent commits</dt><dd><ol class="pj-commits" data-commits="Ember"><li class="muted">Loading from GitHub…</li></ol></dd>
       </dl>
