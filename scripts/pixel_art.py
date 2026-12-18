@@ -1022,6 +1022,75 @@ def non_linear_thinkers():
     return a
 
 
+def purge():
+    a = Art()
+    ground(a, 25, 44.5, 19, 1.4)
+    ground(a, 63, 44.5, 10, 1.3)
+    # monitor on a stand
+    a.shape(rect(21, 33, 8, 7), KEY, "cyl")
+    a.shape(rrect(14, 40, 22, 3, 1), SLATE, "slab", thick=1)
+    a.shape(rrect(4, 5, 42, 29, 2), SLATE, "slab", thick=1)
+    recess(a, 7, 8, 36, 22, SCREEN, SLATE.li)
+    # terminal: prompt, one bar per drive showing space freed, then the total
+    a.layer(from_rows(9, 10, ["x.x...", "x....x", "x.x..x"], {"x": GREY.base}))
+    for x in range(16, 30, 2):
+        a.put(x, 11, GREY.sh)
+    for row, (w, m) in enumerate(((22, TEAL), (14, TEAL), (8, TEAL))):
+        y = 15 + row * 4
+        a.layer(from_rows(9, y, ["xx", "x.", "xx"], {"x": GREY.li}))
+        a.put(12, y + 1, GREY.li)
+        for x in range(14, 14 + w):
+            a.put(x, y, m.li if x < 14 + w // 2 else m.base)
+            a.put(x, y + 1, m.base if x < 14 + w // 2 else m.sh)
+        for x in range(14 + w, 37):
+            if x % 2 == 0:
+                a.put(x, y + 1, SLATE.li)
+    for x in range(9, 31):
+        a.put(x, 27, GOLD.li if x < 20 else GOLD.base)
+    a.put(32, 27, INK); a.put(33, 27, INK)
+    # glare in the top-left of the glass
+    for k in range(3):
+        a.put(38 + k, 9 + k, SLATE.base)
+    # power LED
+    a.put(41, 32, GREEN.li)
+    # recycle bin with its lid tipped open
+    bin_ = polygon([(54, 26), (72, 26), (70, 44), (56, 44)])
+    a.shape(bin_, GREY, "cyl")
+    for x in (58, 63, 68):
+        for y in range(29, 42):
+            a.put(x, y, GREY.sh)
+    a.layer({(x, 43): GREY.sh for x in range(57, 70)})
+    arrows = from_rows(60, 31, [
+        "..xxx..",
+        ".x...x.",
+        "xx...x.",
+        ".....xx",
+        "x......",
+        "x...x..",
+        ".xxx...",
+    ], {"x": GREEN.base})
+    for p in arrows:
+        a.layer({p: GREEN.li if p[1] < 34 else GREEN.base})
+    lid = polygon([(53, 22), (70, 17), (71, 19), (54, 25)])
+    a.shape(lid, GREY, "slab")
+    a.shape(rect(60, 18, 4, 2), KEY, "slab")
+    # junk files arcing from the screen into the bin, trailing dots behind them
+    files = ((47, 10, ORANGE), (54, 6, PURPLE), (62, 7, GOLD), (67, 13, ORANGE))
+    for (x, y, m) in files:
+        a.shape(from_rows(x, y, ["xx.", "xxx", "xxx", "xxx"], {"x": 1}), m, "slab")
+        a.put(x + 2, y, m.sh)
+    for (x, y) in ((44, 14), (45, 12), (50, 8), (52, 7), (58, 6), (60, 6), (66, 10)):
+        if a.empty(x, y):
+            a.put(x, y, GREY.sh)
+    # sparkles: a freshly cleaned drive
+    for (x, y) in ((2, 3), (49, 30), (75, 24)):
+        for dx, dy in N4:
+            if a.empty(x + dx, y + dy):
+                a.put(x + dx, y + dy, GREY.sh)
+        a.put(x, y, INK)
+    return a
+
+
 IMAGES = [
     ("starbie-card.webp", starbie),
     ("devruler-card.webp", devruler),
@@ -1035,6 +1104,7 @@ IMAGES = [
     ("evogen.webp", evogen),
     ("ember.webp", ember),
     ("nonlinearthinkers.webp", non_linear_thinkers),
+    ("purge.webp", purge),
 ]
 COPIES = {"starbie-card.webp": "starbie.webp", "devruler-card.webp": "devruler.webp"}
 
