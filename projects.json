@@ -15,7 +15,7 @@
       "OLED"
     ],
     "image": "/assets/projects/starbie-render.webp",
-    "built": "A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom star-shaped PCB around the XIAO ESP32-C3. You tilt it to steer a radial menu (nap, play, feed, pet) with the MPU6050, shake it to play, and press two Gateron Milky Yellow Pro switches to pick actions or open the stats screen. An OLED shows the pet and its joy, energy and fullness bars, an RGB LED shows its mood, a DHT11 reads room temperature and humidity, and the stats are saved to flash so it remembers you after a reset. Schematic and PCB designed in KiCad for Hack Club's HalfLife, following their Week 1 PCB tutorial.",
+    "built": "A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom star-shaped PCB around the XIAO ESP32-C3. You tilt it to steer a radial menu (nap, play, feed, pet) with the MPU6050, shake it to play, and press two Gateron Milky Yellow Pro switches to pick actions or open the stats screen. An OLED shows the pet and its joy, energy and fullness bars, an RGB LED shows its mood, a DHT11 reads room temperature and humidity, and the stats are saved to flash so it remembers you after a reset. Schematic and PCB designed in KiCad, following a Week 1 PCB tutorial.",
     "stuck": "",
     "learned": "My second hardware project, so I pushed for something more interesting than the first one, and HalfLife gave me a reason to actually design, build and document it instead of leaving it as an idea.",
     "category": "Hardware",
@@ -42,9 +42,9 @@
       "JLCPCB"
     ],
     "image": "/assets/projects/devruler-renders.webp",
-    "built": "An everyday ruler made for developers, designed from scratch in KiCad and made with JLCPCB. It packs hardware footprints for quick sizing, everyday commands for when your brain blanks, basic SI unit conversions, and Hack Club and Forge branding.",
+    "built": "An everyday ruler made for developers, designed from scratch in KiCad and made with JLCPCB. It packs hardware footprints for quick sizing, everyday commands for when your brain blanks, basic SI unit conversions and a little branding.",
     "stuck": "",
-    "learned": "I got hooked on the idea after seeing a PCB ruler in a hardware video, found Hack Club's hardware-only program Forge, and designed the whole board myself.",
+    "learned": "I got hooked on the idea after seeing a PCB ruler in a hardware video, and designed the whole board myself.",
     "category": "Hardware",
     "gallery": [
       [
@@ -94,7 +94,7 @@
       "FeatureScript",
       "Python"
     ],
-    "built": "A desk-sized marble race, about 36 x 40 x 22 cm, made only from printed parts and a few 12 mm steel balls. A funnel and tower with a tunnel through the centre, a double helix spiral around the tower, a long wavy track of 6 runs on 7 pillars, and a finish bowl, all joined with press-fit pegs. Modelled in Onshape, with Python scripts for model generation, fit checks and a marble physics sim where 10 marbles dropped in a row all reach the bowl. Not printed yet. The Onshape document is public, and the project is submitted to Hack Club's Embassy and in review.",
+    "built": "A desk-sized marble race, about 36 x 40 x 22 cm, made only from printed parts and a few 12 mm steel balls. A funnel and tower with a tunnel through the centre, a double helix spiral around the tower, a long wavy track of 6 runs on 7 pillars, and a finish bowl, all joined with press-fit pegs. Modelled in Onshape, with Python scripts for model generation, fit checks and a marble physics sim where 10 marbles dropped in a row all reach the bowl. Not printed yet. The Onshape document is public, and the project is in review.",
     "stuck": "",
     "learned": "",
     "category": "Hardware",
@@ -142,7 +142,7 @@
       "HTML",
       "JavaScript"
     ],
-    "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following Hack Club's Sound Galaxy workshop.",
+    "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following a Sound Galaxy workshop.",
     "stuck": "",
     "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
     "category": "Web",
@@ -165,7 +165,7 @@
       "p5.js",
       "JavaScript"
     ],
-    "built": "A gravity simulation in p5.js where every particle pulls on every other one based on mass and distance, so they sling each other around and form little chaotic solar systems in the browser. Built by following Hack Club's Particle Physics workshop.",
+    "built": "A gravity simulation in p5.js where every particle pulls on every other one based on mass and distance, so they sling each other around and form little chaotic solar systems in the browser. Built by following a Particle Physics workshop.",
     "stuck": "",
     "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
     "category": "Web",
@@ -248,7 +248,7 @@
       "CSS",
       "JavaScript"
     ],
-    "built": "Just started. An interactive explorable for Hack Club Explorables that asks why India's education system is so bad for non-linear thinkers: a scrollable essay about how exam-first schooling treats minds that think in jumps, links and side quests, with small simulations you can play with along the way. Plain HTML, CSS and JavaScript on GitHub Pages, one file per simulation. The repo and site are set up; the essay and the sims come next.",
+    "built": "Just started. An interactive explorable that asks why India's education system is so bad for non-linear thinkers: a scrollable essay about how exam-first schooling treats minds that think in jumps, links and side quests, with small simulations you can play with along the way. Plain HTML, CSS and JavaScript on GitHub Pages, one file per simulation. The repo and site are set up; the essay and the sims come next.",
     "stuck": "",
     "learned": "",
     "category": "Web",
