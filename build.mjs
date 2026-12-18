@@ -17,7 +17,7 @@ const art = (p) => ART_BY_SLUG[p.slug]
 // Projects that keep their photo for cards but get an animated hero on their page.
 const ANIM_HERO = new Set(["cockroach-janta-party"]);
 // Same pixel card art as the Work cards on the home page.
-const CARD_ART = { starbie: "/assets/pixel/starbie-card.webp", devruler: "/assets/pixel/devruler-card.webp", "cockroach-janta-party": "/assets/pixel/cjp.webp" };
+const CARD_ART = { starbie: "/assets/pixel/starbie-card.webp", devruler: "/assets/pixel/devruler-card.webp", "cockroach-janta-party": "/assets/pixel/cjp.webp", "non-linear-thinkers": "/assets/pixel/nonlinearthinkers.webp" };
 const has = (v) => v && v.trim() && v.trim() !== "TODO";
 
 await Promise.all(projects.map((p, i) => {
