@@ -46,6 +46,7 @@ GREY = Mat("#55557a", "#a8a8bc", "#ebe6da")
 SLATE = Mat("#1d1d2a", "#2f2f3d", "#4a4a5c")
 KEY = Mat("#3a3a4e", "#5c5c6e", "#8c8898")
 ROACH = Mat("#5a2626", "#a8582a", "#e0964e")
+PAPER = Mat("#b8a27e", "#e6d8b8", "#f6f1e4")
 
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -341,726 +342,134 @@ def recess(a, x0, y0, w, h, fill, lit):
 
 
 # drawings ------------------------------------------------------------------
-def starbie():
-    a = Art()
-    cx, cy = 40, 24
-    ground(a, 40, 45.5, 20, 2.0)
-    pts = []
-    for k in range(10):
-        ang = -math.pi / 2 + k * math.pi / 5 + 0.04
-        r = 21.5 if k % 2 == 0 else 10
-        pts.append((cx + r * math.cos(ang) * 1.05, cy + r * math.sin(ang)))
-    star = polygon(pts)
-    a.shape(star, GREEN, "slab", thick=2)
-    # copper traces (lighter green under the mask) from tip pads toward the screen
-    tips = []
-    for k in range(5):
-        ang = -math.pi / 2 + k * 2 * math.pi / 5 + 0.04
-        tips.append((int(round(cx + 14 * math.cos(ang) * 1.05)), int(round(cy + 14 * math.sin(ang)))))
-    for (x, y) in tips:
-        pad2(a, x - 1, y - 1)
-    line(a, tips[4][0] + 1, tips[4][1], 32, 19, GREEN.li)
-    line(a, 32, 19, 33, 19, GREEN.li)
-    line(a, tips[1][0] - 2, tips[1][1] + 1, 48, 25, GREEN.li)
-    line(a, tips[2][0], tips[2][1] - 2, 46, 30, GREEN.li)
-    line(a, tips[3][0], tips[3][1] - 2, 35, 30, GREEN.li)
-    # via holes
-    for (x, y) in ((37, 14), (29, 28), (51, 21)):
-        a.put(x, y, GOLD.sh)
-    # OLED screen with the face, sunk into the board
-    recess(a, 34, 20, 13, 9, SCREEN, GREEN.li)
-    face = from_rows(35, 21, [
-        "...........",
-        ".ii.....ii.",
-        ".ii.....ii.",
-        "...........",
-        "....i.i....",
-        ".....i.....",
-        "...........",
-    ], {"i": BLUE.li})
-    a.layer(face)
-    a.put(45, 21, INK)            # glass glint
-    a.put(44, 21, BLUE.sh)
-    # two little status LEDs on the side arms
-    for (x, y) in ((24, 18), (56, 18)):
-        a.put(x, y, BLUE.li)
-        for dx, dy in N4:
-            a.put(x + dx, y + dy, BLUE.base)
-    a.put(40, 5, GREEN.li)        # bright tip of the top arm
-    return a
+def window(a, x0, y0, w, h, m=SLATE, dots=True):
+    """App window: slab frame, darker title strip with three traffic-light dots."""
+    a.shape(rrect(x0, y0, w, h, 2), m, "slab", thick=1)
+    for x in range(x0 + 2, x0 + w - 2):
+        a.put(x, y0 + 4, m.sh)
+    if dots:
+        for i, c in enumerate((ORANGE.base, GOLD.base, GREEN.li)):
+            a.put(x0 + 3 + i * 3, y0 + 2, c)
 
 
-def devruler():
-    a = Art()
-    x0, y0, w, h = 9, 17, 63, 13
-    ground(a, 41, 35.5, 33, 1.8)
-    body = rrect(x0, y0, w, h, 2)
-    a.shape(body, GREEN, "slab", thick=2)
-    # USB-C on the left end
-    a.shape(rect(x0 - 3, 21, 3, 6), GREY, "slab")
-    a.put(x0 - 3, 23, OUT); a.put(x0 - 3, 24, OUT)
-    # tick marks along the top edge (gold silkscreen)
-    for i in range(0, 55):
-        x = x0 + 3 + i
-        n = 5 if i % 10 == 0 else (3 if i % 5 == 0 else (1 if i % 2 == 0 else 0))
-        for k in range(n):
-            a.put(x, y0 + 1 + k, GOLD.base if k else GOLD.li)
-    # IC chip with gold legs
-    cxp, cyp = 25, 24
-    for i in range(0, 8, 2):
-        a.put(cxp + 1 + i, cyp - 1, GOLD.base)
-        a.put(cxp + 1 + i, cyp + 4, GOLD.sh)
-    a.layer(rect(cxp, cyp, 9, 4, SCREEN))
-    for x in range(cxp, cxp + 9):
-        a.put(x, cyp, GREY.sh)
-    a.put(cxp + 1, cyp + 1, GREY.base)  # pin-1 dot
-    # little footprint pads + resistor
-    for (px, py) in ((14, 24), (17, 24), (14, 27), (17, 27)):
-        a.put(px, py, GOLD.base); a.put(px + 1, py, GOLD.sh)
-    pad2(a, 38, 25); pad2(a, 42, 25)
-    a.layer(rect(40, 25, 2, 2, SCREEN))
-    # traces
-    line(a, 34, 26, 37, 26, GREEN.li)
-    line(a, 44, 26, 49, 26, GREEN.li)
-    line(a, 49, 26, 51, 28, GREEN.li)
-    line(a, 19, 25, 24, 25, GREEN.li)
-    # glowing status LED
-    a.put(54, 26, INK)
-    for dx, dy in N4:
-        a.put(54 + dx, 26 + dy, GREEN.li)
-    # hanging hole: gold ring, see-through middle
-    a.layer(from_rows(62, 22, [
-        "..lb..",
-        ".lbbs.",
-        "lbhhbs",
-        "bbhHss",
-        ".bsss.",
-        "..ss..",
-    ], {"l": GOLD.li, "b": GOLD.base, "s": GOLD.sh, "h": BG_DD, "H": BG}))
-    a.put(x0 + 2, y0 + 1, INK)    # glint on the board corner
-    return a
+def arrow_r(a, x, y, c, cs=None):
+    """Small right-pointing arrowhead, 3 tall."""
+    a.put(x, y - 1, c); a.put(x, y, c); a.put(x, y + 1, c); a.put(x + 1, y, c)
 
 
-def pocket_gravity_lab():
-    a = Art()
-    ground(a, 40, 43, 25, 1.8)
-    body = rrect(15, 8, 50, 31, 2)
-    a.shape(body, GREY, "slab", depth=2)
-    # screen
-    recess(a, 26, 12, 28, 20, SCREEN, GREY.li)
-    for (x, y) in ((28, 14), (50, 16), (31, 29), (47, 29), (36, 13), (52, 26)):
-        a.put(x, y, GREY.sh)
-    orb = thin(ellipse_pts(40, 22, 10, 5.2, steps=140, tilt=-0.18))
-    for i, (p, t) in enumerate(orb):
-        if i % 4 != 3:
-            a.put(p[0], p[1], BLUE.sh)
-    # the sun
-    a.layer(from_rows(39, 21, [".g.", "ggg", ".g."], {"g": GOLD.base}))
-    a.put(39, 21, GOLD.li); a.put(40, 21, GOLD.li); a.put(41, 23, GOLD.sh)
-    a.put(40, 22, GOLD.li)
-    # planet with a fading motion trail along the orbit
-    k0 = int(len(orb) * 0.37)
-    for i, c in ((5, BLUE.sh), (4, BLUE.sh), (3, BLUE.base), (2, BLUE.base)):
-        a.put(*orb[(k0 - i * 2) % len(orb)][0], c)
-    px, py = orb[k0 % len(orb)][0]
-    a.layer({(px, py): BLUE.li, (px + 1, py): BLUE.base, (px, py + 1): BLUE.base, (px + 1, py + 1): BLUE.sh})
-    # glass glint top right of the screen
-    a.put(51, 13, GREY.li); a.put(52, 13, GREY.li); a.put(52, 14, GREY.base)
-    # d-pad
-    dpad = from_rows(18, 19, ["..xx..", "..xx..", "xxxxxx", "xxxxxx", "..xx..", "..xx.."], {"x": 1})
-    a.shape(dpad, Mat(OUT, SCREEN, GREY.sh), "slab")
-    a.put(20, 21, SCREEN); a.put(21, 22, SCREEN)
-    # A / B buttons
-    for bx, by in ((58, 16), (55, 20)):
-        a.shape(rrect(bx, by, 4, 4, 1), GOLD, "sphere")
-        a.put(bx + 1, by + 1, INK)
-    # start / select
-    for x in (55, 59):
-        a.put(x, 28, GREY.sh); a.put(x + 1, 28, GREY.sh)
-    # speaker grille
-    for (x, y) in ((58, 32), (60, 32), (57, 34), (59, 34), (61, 34)):
-        a.put(x, y, GREY.sh)
-    # power LED
-    a.put(18, 12, BLUE.li); a.put(19, 12, BLUE.base)
-    a.put(17, 9, INK)
-    return a
-
-
-def marbew():
-    a = Art()
-    ground(a, 40, 46, 19, 1.6)
-    a.shape(rect(25, 40, 30, 3), TEAL, "slab", thick=1)
-    # helix track: back half first, then the column, then the front half
-    back, front = set(), set()
-    n = 600
-    for k in range(n):
-        t = k / n * 4 * math.pi + 0.3
-        y = 13 + k / n * 24
-        x = 39.5 + 13 * math.cos(t)
-        p = (int(math.floor(x)), int(round(y)))
-        if math.sin(t) < 0:
-            back.add(p); back.add((p[0], p[1] + 1))
-        else:
-            front.update({p, (p[0], p[1] + 1), (p[0], p[1] + 2)})
-    a.layer({p: ORANGE.sh for p in back}, outline=True)
-    a.shape(rect(36, 11, 8, 29), TEAL, "cyl")
-    # one more marble waiting in the funnel, half hidden by its lip
-    a.shape(disc(41, 4.5, 1.6), GOLD, "sphere")
-    a.put(40, 3, GOLD.li)
-    a.shape(polygon([(28, 5), (52, 5), (44, 11), (36, 11)]), TEAL, "cyl")
-    # the funnel mouth: a lit lip and a dark opening
-    a.layer(rect(29, 5, 22, 1, TEAL.li))
-    a.layer(rect(31, 6, 18, 1, TEAL.sh))
-    a.put(41, 6, GOLD.sh); a.put(40, 6, GOLD.base)
-    # front track: lit top lip, base face, shadowed underside
-    ft = {}
-    for (x, y) in front:
-        if (x, y - 1) not in front:
-            ft[(x, y)] = ORANGE.li
-        elif (x, y + 1) not in front:
-            ft[(x, y)] = ORANGE.sh
-        else:
-            ft[(x, y)] = ORANGE.base
-    a.layer(ft, outline=True)
-    for (x, y), c in ft.items():
-        a.put(x, y, c)
-    # marble rolling down the front run, with a dotted motion trail behind it
-    mx = 31
-    top = min(y for (x, y) in front if x == mx)
-    for i, dx in enumerate((4, 6, 8)):
-        tt = min(y for (x, y) in front if x == mx + dx)
-        a.put(mx + dx, tt - 2 + (1 if i else 0), GOLD.base if i == 0 else GOLD.sh)
-    ball(a, mx + 0.5, top - 2.0, 2.4, GOLD)
-    a.put(37, 13, TEAL.li)
-    return a
-
-
-def obsidian():
-    a = Art()
-    ground(a, 40, 41.5, 31, 1.8)
-    body = rrect(9, 14, 62, 23, 2)
-    a.shape(body, SLATE, "slab", thick=2)
-    layout = [
-        (18, [4] * 11),
-        (22, [6] + [4] * 8 + [7]),
-        (26, [8] + [4] * 7 + [10]),
-        (30, [5, 5, 4, 25, 5, 5]),
-    ]
-    for r, (y, widths) in enumerate(layout):
-        x = 13
-        for i, kw in enumerate(widths):
-            accent = (r == 0 and i == 0) or (r == 2 and i == len(widths) - 1)
-            pressed = (r == 1 and i == 5)
-            m = PURPLE if accent else KEY
-            for xx in range(x, x + kw):
-                last = xx == x + kw - 1
-                if pressed:
-                    a.put(xx, y, SLATE.sh)
-                    a.put(xx, y + 1, m.base)
-                else:
-                    a.put(xx, y, m.base if last else m.li)
-                    a.put(xx, y + 1, m.sh if last else m.base)
-                a.put(xx, y + 2, m.sh)
-            x += kw + 1
-    a.put(13, 18, INK)              # glint on the purple Esc key
-    # status LED
-    a.put(66, 16, PURPLE.li); a.put(65, 16, PURPLE.base); a.put(67, 16, PURPLE.base)
-    return a
-
-
-def sound_galaxy():
-    a = Art()
-    stars(a, [(9, 7, "+"), (68, 9, "."), (14, 40, "."), (72, 38, "o"), (22, 5, "."), (60, 4, "."), (6, 26, "o"), (75, 22, ".")])
-    ground(a, 40, 46.5, 13, 1.4)
-    orbit = ellipse_pts(40, 23, 22, 6.5, steps=220, tilt=-0.2)
-    for (p, t) in orbit:
-        if math.sin(t) < 0 and int(t * 9) % 2 == 0:
-            a.put(p[0], p[1], PURPLE.sh)
-    # stand and base
-    a.shape(rect(39, 21, 3, 21), GREY, "cyl")
-    a.shape(rrect(31, 41, 19, 3, 1), GREY, "slab", thick=1)
-    # clamp ring on the neck
-    a.shape(rrect(37, 25, 7, 3, 1), GREY, "slab")
-    # mic head (capsule), round shading with grille holes one step darker
-    head = from_rows(34, 6, [
-        "...ttttt...",
-        ".ttttttttt.",
-        ".ttttttttt.",
-        "ttttttttttt",
-        "ttttttttttt",
-        "ttttttttttt",
-        "ttttttttttt",
-        "ttttttttttt",
-        "ttttttttttt",
-        "ttttttttttt",
-        "ttttttttttt",
-        ".ttttttttt.",
-        ".ttttttttt.",
-        "..ttttttt..",
-        "....ttt....",
-    ], {"t": 1})
-    tones = a.shape(head, GREY, "sphere", center=(39.5, 12.5), rad=(5.8, 7.6))
-    down = {GREY.li: GREY.base, GREY.base: GREY.sh, GREY.sh: GREY.sh}
-    for (x, y), c in tones.items():
-        if x % 2 == 1 and y % 2 == 0 and 7 <= y <= 16 and (x - 1, y) in tones and (x + 1, y) in tones:
-            a.put(x, y, down[c])
-    # collar band
-    for x in range(34, 45):
-        a.put(x, 17, GREY.base if x < 41 else GREY.sh)
-        a.put(x, 18, GREY.sh)
-    a.put(37, 8, INK)
-    # orbit in front
-    for (p, t) in orbit:
-        if math.sin(t) >= 0 and int(t * 9) % 2 == 0 and a.empty(*p):
-            a.put(p[0], p[1], PURPLE.base)
-    # sound "planets" riding the orbit, each with a short trail
-    L = len(orbit)
-    for f, m in ((0.62, GOLD), (0.16, GOLD)):
-        k = int(f * L)
-        (px, py), _ = orbit[k]
-        for i, c in ((3, m.sh), (6, PURPLE.sh)):
-            q = orbit[(k + i * 2) % len(orbit)][0]
-            if a.empty(*q):
-                a.put(q[0], q[1], c)
-        a.shape(rrect(px - 1, py - 1, 4, 4, 1), m, "sphere")
-        a.put(px, py, INK)
-    q = orbit[int(0.4 * L)][0]
-    a.layer({q: PURPLE.li}, outline=True)
-    return a
-
-
-def particle_physics():
-    a = Art()
-    stars(a, [(8, 8, "."), (70, 6, "+"), (74, 30, "."), (5, 34, "o"), (24, 44, "."), (58, 45, "."), (40, 3, ".")])
-    ground(a, 40, 45.5, 10, 1.2)
-    cx, cy = 40, 24
-    specs = [(BLUE, 0.2, 22), (PURPLE, 2.3, 20), (BLUE, 4.2, 21), (PURPLE, 5.4, 14)]
-    for m, start, r0 in specs:
-        last, path = None, []
-        for k in range(64):
-            f = k / 64
-            ang = start + f * 2.4
-            r = r0 * (1 - 0.55 * f)
-            p = (int(round(cx + r * math.cos(ang) * 1.4)), int(round(cy + r * math.sin(ang) * 0.9)))
-            if p != last:
-                path.append(p)
-            last = p
-        n = len(path)
-        for i, p in enumerate(path[:-2]):
-            f = i / n
-            if f < 0.55:
-                if i % 4 == 0:
-                    a.put(p[0], p[1], GREY.sh)
-            elif f < 0.8:
-                if i % 2 == 0:
-                    a.put(p[0], p[1], m.sh)
-            else:
-                a.put(p[0], p[1], m.sh if i % 2 else m.base)
-        px, py = path[-1]
-        a.shape(rrect(px - 1, py - 1, 4, 4, 1), m, "sphere")
-        a.put(px, py, INK)
-    core = from_rows(36, 20, ["..xxxxx..", ".xxxxxxx.", "xxxxxxxxx", "xxxxxxxxx", "xxxxxxxxx",
-                              "xxxxxxxxx", "xxxxxxxxx", ".xxxxxxx.", "..xxxxx.."], {"x": 1})
-    a.shape(core, GOLD, "sphere")
-    a.put(38, 22, INK)
-    # soft glow ring around the core (dithered, only on empty background)
-    for (x, y) in disc(40.5, 24.5, 7.4):
-        d = math.hypot(x + 0.5 - 40.5, y + 0.5 - 24.5)
-        if d > 6.4 and (x + y) % 2 == 0 and a.empty(x, y):
-            a.put(x, y, GOLD.sh)
-    return a
-
-
-def cjp():
-    a = Art()
-    ground(a, 40, 47, 15, 1.4)
-    # antennae
-    for p in ((37, 9), (36, 8), (35, 7), (34, 6), (33, 5), (32, 5), (31, 4), (30, 4), (29, 5)):
-        a.put(*p, ROACH.sh)
-    for p in ((43, 9), (44, 8), (45, 7), (46, 6), (47, 6), (48, 5), (49, 4), (50, 4), (51, 5)):
-        a.put(*p, ROACH.sh)
-    a.put(29, 5, ROACH.base); a.put(51, 5, ROACH.base)
-    # wings, each shaded as its own glossy shell
-    lw = from_rows(31, 17, [
-        "....rrrrr",
-        "..rrrrrrr",
-        ".rrrrrrrr",
-        ".rrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-        "rrrrrrrrr",
-    ], {"r": 1})
-    rw = {(80 - 1 - x, y): 1 for (x, y) in lw}
-    a.shape(lw, ROACH, "sphere", center=(36, 22), rad=(6, 9))
-    a.shape(rw, ROACH, "sphere", center=(45, 22), rad=(6, 9))
-    line(a, 40, 17, 40, 31, OUT)
-    line(a, 39, 17, 39, 31, OUT)
-    a.put(33, 20, INK); a.put(34, 21, ROACH.li); a.put(34, 19, ROACH.li)  # wing shine
-    # head
-    head = from_rows(34, 10, [
-        "..hhhhhhhh..",
-        ".hhhhhhhhhh.",
-        "hhhhhhhhhhhh",
-        "hhhhhhhhhhhh",
-        "hhhhhhhhhhhh",
-        "hhhhhhhhhhhh",
-        ".hhhhhhhhhh.",
-    ], {"h": 1})
-    a.shape(head, ROACH, "sphere")
-    for ex in (35, 42):
-        a.layer({(ex, 12): INK, (ex + 1, 12): INK, (ex, 13): INK, (ex + 1, 13): OUT})
-    a.layer({(38, 14): OUT, (39, 15): OUT, (40, 15): OUT, (41, 14): OUT})  # smile
-    # podium
-    pod = polygon([(26, 32), (54, 32), (50, 47), (30, 47)])
-    a.shape(pod, GREY, "slab", depth=1)
-    a.shape(rect(24, 30, 32, 3), GREY, "slab", thick=1)
-    # party emblem on the front
-    emblem = from_rows(37, 37, ["...i...", "..iii..", ".iiiii.", "iiiiiii", ".ii.ii."], {"i": INK})
-    a.layer(emblem)
-    for (x, y) in ((37, 40), (38, 41), (41, 41), (43, 40)):
-        a.put(x, y, GREY.base)
-    # microphone on a gooseneck, aimed at the speaker
-    for (x, y) in ((50, 29), (50, 28), (49, 27), (49, 26), (48, 25)):
-        a.put(x, y, GREY.base); a.put(x + 1, y, OUT)
-    a.layer({(46, 22): GREY.li, (47, 22): GREY.base, (46, 23): GREY.base, (47, 23): GREY.sh,
-             (46, 24): GREY.sh, (47, 24): GREY.sh}, outline=True)
-    a.put(47, 25, OUT)
-    # hands gripping the lectern
-    for hx, rows in ((26, [".xx", "xxx"]), (52, ["xx.", "xxx"])):
-        a.shape(from_rows(hx, 28, rows, {"x": 1}), ROACH, "slab")
-    return a
-
-
-def tapdish():
-    a = Art()
-    ground(a, 40, 47.5, 30, 1.4)
-    tray = polygon([(9, 37), (71, 37), (67, 44), (13, 44)])
-    a.shape(tray, PURPLE, "slab", thick=1)
-    a.layer(rect(14, 42, 52, 1, PURPLE.sh))
-    # burger, built bottom up
-    a.shape(rrect(15, 31, 22, 4, 1), ORANGE, "slab")
-    patty = rect(14, 28, 24, 3, ROACH.base)
-    for x in range(14, 38):
-        patty[(x, 30)] = ORANGE.sh
-        if x % 3 == 1:
-            patty[(x, 29)] = ORANGE.sh
-    a.layer(patty, outline=True)
-    cheese = {**rect(15, 27, 22, 1, GOLD.base), (16, 28): GOLD.base, (23, 28): GOLD.base,
-              (24, 28): GOLD.base, (31, 28): GOLD.base, (24, 29): GOLD.base}
-    for x in range(15, 21):
-        cheese[(x, 27)] = GOLD.li
-    a.layer(cheese)
-    dome = disc(26, 27, 12, ry=11)
-    dome = {p for p in dome if p[1] <= 26}
-    a.shape(dome, ORANGE, "sphere", center=(26, 23), rad=(13, 9))
-    for (x, y) in ((20, 19), (25, 18), (30, 19), (22, 22), (28, 22), (33, 22), (18, 23)):
-        a.put(x, y, ORANGE.li); a.put(x + 1, y, ORANGE.li)
-    a.put(19, 18, INK)
-    # steam wisps rising off the hot bun: dense and bright low, thin and dim higher up
-    for bx, top in ((22, 6), (29, 8)):
-        for y in range(top, 15):
-            x = bx + int(round(math.sin(y * 0.7 + bx) * 1.2))
-            if y >= 11:
-                a.put(x, y, INK)
-            elif y % 2 == 0:
-                a.put(x, y, GREY.sh)
-    # cup
-    cup = polygon([(45, 16), (61, 16), (59, 37), (47, 37)])
-    a.shape(cup, BLUE, "cyl")
-    a.layer({(x, 36): BLUE.sh for x in range(47, 59)})
-    band = {(x, y): (PURPLE.li if y == 24 else PURPLE.base) for (x, y) in cup if 24 <= y <= 27}
-    for (x, y) in list(band):
-        if (x + 1, y) not in cup:
-            band[(x, y)] = PURPLE.sh
-    a.layer(band)
-    a.shape(rrect(44, 13, 18, 3, 1), BLUE, "slab")
-    # straw
-    straw = {}
-    for k, (x, y) in enumerate([(52, 12), (52, 11), (53, 10), (53, 9), (54, 8), (54, 7), (55, 6), (55, 5), (56, 4)]):
-        straw[(x, y)] = GOLD.li
-        straw[(x + 1, y)] = GOLD.base if k % 3 else ORANGE.base
-    a.layer(straw, outline=True)
-    # glint and condensation drop on the cup
-    for y in range(18, 23):
-        a.put(47, y, INK)
-    a.put(48, 30, BLUE.li); a.put(48, 31, BLUE.li)
-    return a
-
-
-def blob(a, x, y, m, w=10):
-    """A slime: domed top, flat-ish bottom, round shading, two eyes, one glint."""
-    hgt = 8 if w == 10 else 9
-    cx = x + w / 2
-    cells = set()
-    for j in range(hgt):
-        for i in range(w):
-            px, py = x + i + 0.5, y + j + 0.5
-            if j < hgt - 3:
-                if ((px - cx) / (w / 2)) ** 2 + ((py - (y + hgt - 3)) / (hgt - 3)) ** 2 <= 1.05:
-                    cells.add((x + i, y + j))
-            else:
-                if not (j == hgt - 1 and i in (0, w - 1)):
-                    cells.add((x + i, y + j))
-    ground(a, cx, y + hgt + 0.4, w / 2 + 0.5, 1.4)
-    a.shape(cells, m, "sphere", center=(cx, y + hgt * 0.62), rad=(w / 2 + 0.6, hgt * 0.62))
-    mid = int(cx)
-    for ex in (mid - 3, mid + 1):
-        a.layer({(ex, y + 3): INK, (ex + 1, y + 3): INK, (ex, y + 4): INK, (ex + 1, y + 4): OUT})
-    a.put(x + 2, y + 1, INK)
-
-
-def evogen():
-    a = Art()
-    # family tree lines (drawn first so the blobs sit on top)
-    tl = BLUE.sh
-    line(a, 40, 16, 40, 22, tl)
-    line(a, 19, 22, 61, 22, tl)
-    line(a, 19, 22, 19, 28, tl)
-    line(a, 40, 22, 40, 28, tl)
-    line(a, 61, 22, 61, 28, tl)
-    for x in (19, 40, 61):
-        a.put(x, 22, BLUE.base)
-    a.put(40, 22, BLUE.li)
-    blob(a, 33, 7, BLUE, w=14)
-    blob(a, 14, 29, BLUE)
-    blob(a, 35, 29, PURPLE)
-    blob(a, 56, 29, BLUE)
-    # the third kid picked up a purple patch
-    for p in ((63, 33), (64, 33), (64, 34), (60, 35)):
-        a.put(*p, PURPLE.base)
-    a.put(63, 34, PURPLE.sh)
-    a.put(43, 13, PURPLE.base); a.put(44, 13, PURPLE.sh)  # parent carries a hint of it
-    # sparkle over the mutant
-    for (x, y, c) in ((47, 26, PURPLE.li), (46, 26, PURPLE.base), (48, 26, PURPLE.base),
-                      (47, 25, PURPLE.base), (47, 27, PURPLE.base)):
-        a.put(x, y, c)
-    return a
-
-
-def edge_dist(cells):
-    """Steps from each cell to the outside of the shape (1 = on the edge)."""
-    dist, front = {}, []
-    for (x, y) in cells:
-        if any((x + dx, y + dy) not in cells for dx, dy in N4):
-            dist[(x, y)] = 1; front.append((x, y))
-    k = 1
-    while front:
-        k += 1
-        nxt = []
-        for (x, y) in front:
-            for dx, dy in N4:
-                n = (x + dx, y + dy)
-                if n in cells and n not in dist:
-                    dist[n] = k; nxt.append(n)
-        front = nxt
-    return dist
+def flame_icon(a, x, y):
+    a.layer(from_rows(x, y, [
+        "...o....",
+        "...oo...",
+        "..ooo.o.",
+        "..oogoo.",
+        ".oogggoo",
+        ".ogglgoo",
+        ".ogglgo.",
+        "..oggo..",
+    ], {"o": ORANGE.base, "g": GOLD.base, "l": GOLD.li}))
 
 
 def ember():
     a = Art()
-    ground(a, 33.5, 37.2, 12, 1.4)
-    ground(a, 61, 44, 11, 1.2)
-    flame = set(from_rows(22, 7, [
-        ".........o..............",
-        ".........oo.............",
-        "........ooo.............",
-        "........oooo............",
-        ".......ooooo............",
-        ".......oooooo...........",
-        "......ooooooo.......o...",
-        "......oooooooo.....oo...",
-        ".....ooooooooo....ooo...",
-        ".....oooooooooo..oooo...",
-        "....ooooooooooo.ooooo...",
-        "....oooooooooooooooo....",
-        "...ooooooooooooooooo....",
-        "...oooooooooooooooooo...",
-        "..ooooooooooooooooooo...",
-        "..oooooooooooooooooooo..",
-        ".ooooooooooooooooooooo..",
-        ".oooooooooooooooooooooo.",
-        ".oooooooooooooooooooooo.",
-        ".oooooooooooooooooooooo.",
-        ".oooooooooooooooooooooo.",
-        ".oooooooooooooooooooooo.",
-        "..oooooooooooooooooooo..",
-        "..oooooooooooooooooooo..",
-        "...oooooooooooooooooo...",
-        "....oooooooooooooooo....",
-        "......oooooooooooo......",
-        "........oooooooo........",
-    ], {"o": 1}))
-    dist = edge_dist(flame)
-    hx, hy = 33.5, 27.5
-    tones = {}
-    for (x, y) in flame:
-        e = dist[(x, y)]
-        d = math.hypot((x + 0.5 - hx) / 7.5, (y + 0.5 - hy) / 9.5)
-        right = (x + 1, y) not in flame or (x, y + 1) not in flame or (x + 2, y) not in flame
-        if d < 0.66 and e > 2:
-            t = GOLD.li if d < 0.42 else GOLD.base
-        elif d < 0.9 and e > 2:
-            t = ORANGE.li
-        elif e <= 2 and (right or (x, y + 2) not in flame) and x + 0.5 > hx - 6:
-            t = ORANGE.sh
-        else:
-            t = ORANGE.base
-        tones[(x, y)] = t
-    tones = despeckle(tones)
-    for (x, y) in flame:
+    ground(a, 40, 46.5, 33, 1.4)
+    window(a, 5, 3, 70, 41)
+    # album art: square cover with the ember flame on it
+    recess(a, 10, 11, 18, 18, ORANGE.sh, SLATE.li)
+    for y in range(11, 29):
+        for x in range(10, 28):
+            d = (x - 10) + (y - 11)
+            c = ORANGE.base if d < 14 else (ORANGE.sh if d > 22 or (d > 17 and (x + y) % 2) else ORANGE.base)
+            if d < 6 or (d < 9 and (x + y) % 2 == 0):
+                c = ORANGE.li
+            a.put(x, y, c)
+    big = from_rows(13, 13, [
+        "......o.....",
+        "......oo....",
+        ".....ooo....",
+        ".....oooo...",
+        "....oooooo..",
+        "...ooooooo.o",
+        "...oooggoooo",
+        "..ooogggoooo",
+        "..oogglggoo.",
+        "..ooglllgoo.",
+        "..ooglllgo..",
+        "...oogllgo..",
+        "....oogoo...",
+        "......o.....",
+    ], {"o": OUT, "g": GOLD.base, "l": GOLD.li})
+    # flame silhouette: dark outline cells become flame body tones
+    for (x, y), c in big.items():
+        a.put(x, y, GOLD.li if c == GOLD.li else (GOLD.base if c == GOLD.base else "#fff2c0" if False else ORANGE.li if c == OUT and (x + y) % 3 else ORANGE.li))
+    flame_mask = set(big)
+    for (x, y) in flame_mask:
         for dx, dy in N4:
-            o = (x + dx, y + dy)
-            if o not in flame:
-                lit = (o[0] + 1, o[1]) in flame or (o[0], o[1] + 1) in flame
-                dark = (o[0] - 1, o[1]) in flame or (o[0], o[1] - 1) in flame
-                a.put(*o, ORANGE.sh if lit and not dark else OUT)
-    a.layer(tones)
-    # play triangle cut out of the core
-    tri = {}
-    for y in range(23, 33):
-        span = 5.0 - abs(y - 27.5)
-        for x in range(31, 31 + int(round(span * 1.3)) + 1):
-            tri[(x, y)] = OUT
-    a.layer(tri)
-    # embers drifting up off the tips
-    for (x, y, c) in ((28, 4, ORANGE.li), (35, 2, GOLD.base), (25, 10, ORANGE.base), (44, 6, ORANGE.li), (40, 9, GOLD.li)):
-        a.put(x, y, c)
-    a.put(28, 17, INK)
-    # equalizer bars with floating peak caps
-    for i, hgt in enumerate((6, 11, 8, 14, 5)):
-        x = 52 + i * 4
-        m = GOLD if i % 2 else ORANGE
-        a.shape(rect(x, 42 - hgt, 3, hgt), m, "cyl")
-        a.put(x, 42 - hgt - 3, m.li); a.put(x + 1, 42 - hgt - 3, m.base); a.put(x + 2, 42 - hgt - 3, m.sh)
-    # music notes
-    note = from_rows(56, 4, [
-        "...xxxxxx",
-        "...x....x",
-        "...x....x",
-        "...x....x",
-        ".xxx..xxx",
-        "xxxx.xxxx",
-        ".xx...xx.",
-    ], {"x": 1})
-    a.shape(note, GREY, "slab")
-    a.shape(from_rows(10, 11, ["..x..", "..xx.", "..x.x", "..x..", ".xx..", "xxx..", "xx..."], {"x": 1}), GREY, "slab")
-    return a
-
-
-def non_linear_thinkers():
-    a = Art()
-    ground(a, 40, 44.5, 34, 1.5)
-    # the straight track: one rail, one direction
-    a.shape(rect(6, 38, 68, 2), SLATE, "slab", thick=1)
-    for x in range(8, 72, 4):
-        a.put(x, 38, KEY.li)
-    # identical grey blocks marching along it, one gap where a thinker jumped off
-    gap = 33
-    for x in (8, 18, 28, 38, 48, 58):
-        if x == gap - 5:
-            continue
-        a.shape(rrect(x, 31, 6, 6, 1), GREY, "slab", depth=1)
-        a.put(x + 1, 32, INK) if x == 8 else None
-    # outline of the empty slot, dotted
-    for i in range(6):
-        if i % 2 == 0:
-            a.put(28 + i, 31, GREY.sh); a.put(28 + i, 36, GREY.sh)
-            a.put(28, 31 + i, GREY.sh); a.put(33, 31 + i, GREY.sh)
-    # arrow at the end of the rail
-    a.shape(from_rows(67, 31, ["x..", "xx.", "xxx", "xx.", "x.."], {"x": 1}), KEY, "slab")
-    # the winding path: up out of the slot, two loops, then to the bulb
-    path, last = [], None
-    n = 1400
-    for k in range(n):
-        t = k / n
-        th = t * 4 * math.pi
-        x = 31 + 22 * t - 5.5 * math.sin(th)
-        y = 26.5 - 13 * t - 4.2 * (1 - math.cos(th))
-        p = (int(round(x)), int(round(y)))
-        if p != last:
-            path.append(p)
-        last = p
-    m = len(path)
-    for i, (x, y) in enumerate(path):
-        f = i / m
-        if f < 0.06:
-            continue
-        if i % 2 == 0 and a.empty(x, y):
-            a.put(x, y, PURPLE.sh if f < 0.5 else PURPLE.base)
-    # side quests branching off the path, each ending in a little idea dot
-    for (i, dx, dy, mat) in ((0.40, -1, -1, BLUE), (0.66, 1, 1, TEAL), (0.88, -1, -1, BLUE)):
-        x, y = path[int(i * m)]
-        for s in range(1, 5):
-            if s % 2:
-                a.put(x + dx * s, y + dy * s, mat.sh)
-        a.shape(rrect(x + dx * 6 - 1, y + dy * 6 - 1, 3, 3, 1), mat, "sphere")
-    # the thinker: a gold ball partway along the path
-    bx, by = path[int(0.03 * m)]
-    ball(a, bx + 0.5, by + 0.5, 2.4, GOLD)
-    # the bulb it is heading to
-    ex, ey = path[-1]
-    cx, cy = 61, 11
-    bulb = disc(cx, cy, 5.2, ry=5.6)
-    a.shape(bulb, GOLD, "sphere")
-    a.put(cx - 3, cy - 3, INK); a.put(cx - 2, cy - 3, INK); a.put(cx - 3, cy - 2, INK)
-    # filament
-    a.layer({(59, 12): ORANGE.base, (60, 11): ORANGE.base, (61, 12): ORANGE.base, (62, 11): ORANGE.base, (63, 12): ORANGE.base})
-    a.shape(rect(58, 17, 6, 3), GREY, "cyl")
-    for x in range(58, 64):
-        a.put(x, 18, GREY.sh)
-    a.shape(rect(59, 20, 4, 1), SLATE, "flat")
-    # rays
-    for (x0, y0, dx, dy) in ((61, 2, 0, -1), (53, 6, -1, -1), (69, 6, 1, -1), (51, 12, -1, 0), (71, 12, 1, 0)):
-        a.put(x0, y0, GOLD.li); a.put(x0 + dx, y0 + dy, GOLD.base)
+            n = (x + dx, y + dy)
+            if n not in flame_mask and 10 <= n[0] < 28 and 11 <= n[1] < 29:
+                a.put(*n, ORANGE.sh)
+    a.put(11, 12, INK)
+    # synced lyrics: past lines dim, the current line lit orange, next lines grey
+    lyr = [(13, 22, SLATE.li), (17, 30, SLATE.li), (25, 26, GREY.sh), (29, 33, GREY.sh)]
+    for y, w, c in lyr:
+        for x in range(33, 33 + w):
+            a.put(x, y, c); a.put(x, y + 1, c)
+    for x in range(33, 33 + 36):
+        a.put(x, 21, ORANGE.li if x < 33 + 20 else ORANGE.base)
+        a.put(x, 22, ORANGE.base if x < 33 + 20 else ORANGE.sh)
+    arrow_r(a, 30, 21, ORANGE.li)
+    a.put(30, 22, ORANGE.base); a.put(31, 22, ORANGE.base); a.put(31, 21, ORANGE.li)
+    a.put(30, 20, OUT) if False else None
+    # progress bar with a knob
+    for x in range(10, 70):
+        a.put(x, 34, ORANGE.base if x < 34 else SLATE.li)
+    a.shape(disc(34.5, 34.5, 1.6), GOLD, "sphere")
+    # transport: prev, play, next
+    a.shape(disc(40, 40, 4.1), ORANGE, "sphere")
+    a.layer(from_rows(39, 38, ["x..", "xx.", "xxx", "xx.", "x.."], {"x": INK}))
+    a.layer(from_rows(27, 38, ["x..x..x", "x.xx.xx", "xxxxxxx", "x.xx.xx", "x..x..x"], {"x": GREY.base}))
+    a.layer(from_rows(47, 38, ["x..x..x", "xx.xx.x", "xxxxxxx", "xx.xx.x", "x..x..x"], {"x": GREY.base}))
+    # notes drifting out of the window
+    a.shape(from_rows(68, 8, ["..x.", "..xx", "..x.", "xxx.", "xx.."], {"x": 1}), GOLD, "slab")
+    a.shape(from_rows(62, 11, ["..x", "..x", "xxx", "xx."], {"x": 1}), GOLD, "slab")
     return a
 
 
 def purge():
     a = Art()
-    ground(a, 25, 44.5, 19, 1.4)
-    ground(a, 63, 44.5, 10, 1.3)
-    # monitor on a stand
-    a.shape(rect(21, 33, 8, 7), KEY, "cyl")
-    a.shape(rrect(14, 40, 22, 3, 1), SLATE, "slab", thick=1)
-    a.shape(rrect(4, 5, 42, 29, 2), SLATE, "slab", thick=1)
-    recess(a, 7, 8, 36, 22, SCREEN, SLATE.li)
-    # terminal: prompt, one bar per drive showing space freed, then the total
-    a.layer(from_rows(9, 10, ["x.x...", "x....x", "x.x..x"], {"x": GREY.base}))
-    for x in range(16, 30, 2):
-        a.put(x, 11, GREY.sh)
-    for row, (w, m) in enumerate(((22, TEAL), (14, TEAL), (8, TEAL))):
-        y = 15 + row * 4
-        a.layer(from_rows(9, y, ["xx", "x.", "xx"], {"x": GREY.li}))
-        a.put(12, y + 1, GREY.li)
-        for x in range(14, 14 + w):
-            a.put(x, y, m.li if x < 14 + w // 2 else m.base)
-            a.put(x, y + 1, m.base if x < 14 + w // 2 else m.sh)
-        for x in range(14 + w, 37):
+    ground(a, 25, 45, 21, 1.4)
+    ground(a, 64, 45.5, 10, 1.3)
+    window(a, 2, 4, 46, 38)
+    recess(a, 5, 11, 40, 28, SCREEN, SLATE.li)
+    # prompt  >_
+    a.layer(from_rows(7, 13, ["x..", ".x.", "x.."], {"x": GREEN.li}))
+    a.put(11, 15, GREY.li); a.put(12, 15, GREY.li)
+    # one row per drive: drive icon, then the bar: what is left (solid) and
+    # what was freed (dotted outline of the old size)
+    for row, (used, was) in enumerate(((7, 30), (12, 28), (5, 24))):
+        y = 19 + row * 6
+        a.layer(from_rows(7, y, ["xxxx", "xxxx", "xxlx"], {"x": GREY.base, "l": GREEN.li}))
+        for x in range(7, 11):
+            a.put(x, y, GREY.li)
+        x0 = 13
+        for x in range(x0, x0 + used):
+            a.put(x, y, TEAL.li); a.put(x, y + 1, TEAL.base); a.put(x, y + 2, TEAL.sh)
+        for x in range(x0 + used, x0 + was):
+            a.put(x, y, SLATE.li if x % 2 == 0 else None) if x % 2 == 0 else None
             if x % 2 == 0:
-                a.put(x, y + 1, SLATE.li)
-    for x in range(9, 31):
-        a.put(x, 27, GOLD.li if x < 20 else GOLD.base)
-    a.put(32, 27, INK); a.put(33, 27, INK)
-    # glare in the top-left of the glass
-    for k in range(3):
-        a.put(38 + k, 9 + k, SLATE.base)
-    # power LED
-    a.put(41, 32, GREEN.li)
+                a.put(x, y + 2, SLATE.li)
+        a.put(x0 + was - 1, y, SLATE.li); a.put(x0 + was - 1, y + 1, SLATE.li); a.put(x0 + was - 1, y + 2, SLATE.li)
+        # arrow pointing back at the bar: it is shrinking
+        ax = x0 + used + 2
+        a.layer(from_rows(ax, y, [".x...", "xxxxx", ".x..."], {"x": ORANGE.li}))
     # recycle bin with its lid tipped open
-    bin_ = polygon([(54, 26), (72, 26), (70, 44), (56, 44)])
+    bin_ = polygon([(55, 28), (73, 28), (71, 45), (57, 45)])
     a.shape(bin_, GREY, "cyl")
-    for x in (58, 63, 68):
-        for y in range(29, 42):
+    for x in (59, 64, 69):
+        for y in range(31, 43):
             a.put(x, y, GREY.sh)
-    a.layer({(x, 43): GREY.sh for x in range(57, 70)})
-    arrows = from_rows(60, 31, [
+    a.layer({(x, 44): GREY.sh for x in range(58, 71)})
+    arrows = from_rows(61, 33, [
         "..xxx..",
         ".x...x.",
         "xx...x.",
@@ -1070,24 +479,719 @@ def purge():
         ".xxx...",
     ], {"x": GREEN.base})
     for p in arrows:
-        a.layer({p: GREEN.li if p[1] < 34 else GREEN.base})
-    lid = polygon([(53, 22), (70, 17), (71, 19), (54, 25)])
+        a.layer({p: GREEN.li if p[1] < 36 else GREEN.base})
+    lid = polygon([(54, 24), (71, 19), (72, 21), (55, 27)])
     a.shape(lid, GREY, "slab")
-    a.shape(rect(60, 18, 4, 2), KEY, "slab")
-    # junk files arcing from the screen into the bin, trailing dots behind them
-    files = ((47, 10, ORANGE), (54, 6, PURPLE), (62, 7, GOLD), (67, 13, ORANGE))
-    for (x, y, m) in files:
-        a.shape(from_rows(x, y, ["xx.", "xxx", "xxx", "xxx"], {"x": 1}), m, "slab")
-        a.put(x + 2, y, m.sh)
-    for (x, y) in ((44, 14), (45, 12), (50, 8), (52, 7), (58, 6), (60, 6), (66, 10)):
-        if a.empty(x, y):
-            a.put(x, y, GREY.sh)
-    # sparkles: a freshly cleaned drive
-    for (x, y) in ((2, 3), (49, 30), (75, 24)):
+    a.shape(rect(61, 20, 4, 2), KEY, "slab")
+    # junk files leaving the terminal and dropping into the bin
+    path = []
+    for k in range(60):
+        t = k / 59
+        x = 45 + (64 - 45) * t
+        y = 14 - 12 * math.sin(math.pi * t * 0.9) + 14 * t * t
+        path.append((int(round(x)), int(round(y))))
+    for i, p in enumerate(path):
+        if i % 3 == 0 and a.empty(*p):
+            a.put(*p, GREY.sh)
+    for f, m in ((0.12, ORANGE), (0.42, PURPLE), (0.72, GOLD), (0.95, ORANGE)):
+        x, y = path[int(f * (len(path) - 1))]
+        a.shape(from_rows(x - 1, y - 2, ["xx.", "xxx", "xxx", "xxx"], {"x": 1}), m, "slab")
+        a.put(x + 1, y - 2, m.sh)
+    for (x, y) in ((76, 12), (50, 40)):
         for dx, dy in N4:
             if a.empty(x + dx, y + dy):
                 a.put(x + dx, y + dy, GREY.sh)
         a.put(x, y, INK)
+    return a
+
+
+def food(a, x, y, kind):
+    """3x3 dish icons for menu rows."""
+    if kind == "burger":
+        a.layer(from_rows(x, y, [".o.", "ooo", "rrr", "ooo"][1:], {"o": ORANGE.base, "r": ROACH.sh}))
+        a.put(x, y, ORANGE.li)
+    elif kind == "pizza":
+        a.layer(from_rows(x, y, ["ggg", ".rg", "..g"], {"g": GOLD.base, "r": ORANGE.sh}))
+        a.put(x, y, ORANGE.base)
+    elif kind == "bowl":
+        a.layer(from_rows(x, y, ["ooo", "www", ".w."], {"o": ORANGE.base, "w": GREY.li}))
+    else:
+        a.layer(from_rows(x, y, [".b.", "bbb", ".b."][0:0] or ["b.b", "bbb", "bbb"], {"b": BLUE.base}))
+        a.put(x + 1, y, BLUE.li)
+
+
+def tapdish():
+    a = Art()
+    ground(a, 22, 47, 13, 1.2)
+    ground(a, 60, 46.5, 15, 1.2)
+    # phone
+    a.shape(rrect(9, 2, 26, 44, 2), SLATE, "slab", thick=1)
+    recess(a, 11, 6, 22, 37, GREY.li, SLATE.li)
+    a.put(21, 3, SLATE.sh); a.put(22, 3, SLATE.sh); a.put(23, 3, SLATE.sh)
+    for x in range(11, 33):           # app header
+        for y in range(6, 9):
+            a.put(x, y, ORANGE.base if y < 8 else ORANGE.sh)
+    a.put(12, 7, INK); a.put(13, 7, INK)
+    # menu rows: dish, name line, price line, add button
+    kinds = ("burger", "pizza", "bowl", "drink")
+    for i, k in enumerate(kinds):
+        y = 11 + i * 8
+        a.layer(rect(12, y - 1, 5, 5, GREY.base))
+        food(a, 13, y, k)
+        for x in range(19, 27):
+            a.put(x, y, GREY.sh)
+        for x in range(19, 23):
+            a.put(x, y + 2, GREY.base)
+        bm = GREEN if i == 1 else ORANGE
+        a.shape(rrect(27, y - 1, 5, 5, 1), bm, "slab")
+        a.put(29, y, INK); a.put(28, y + 1, INK); a.put(29, y + 1, INK); a.put(30, y + 1, INK); a.put(29, y + 2, INK)
+        if i < 3:
+            for x in range(12, 32):
+                a.put(x, y + 5, GREY.base)
+    # pointer tapping the pizza's add button
+    a.layer(from_rows(30, 21, ["x.....", "xx....", "xix...", "xiix..", "xiiix.", "xiixxx", "x.xx.."], {"x": OUT, "i": INK}))
+    # pizza slice flying into the cart along a dotted arc
+    for k in range(0, 30):
+        t = k / 29
+        x = 34 + 20 * t
+        y = 17 - 9 * math.sin(math.pi * t) + 0 * t
+        if k % 3 == 0 and a.empty(int(x), int(y)):
+            a.put(int(round(x)), int(round(y)), GREY.sh)
+    a.shape(from_rows(44, 3, ["xxxx", ".xxx", "..xx", "...x"], {"x": 1}), GOLD, "slab")
+    a.put(46, 4, ORANGE.base)
+    # cart with a count badge
+    cart = from_rows(48, 14, [
+        "xx..............",
+        ".x..............",
+        ".xxxxxxxxxxxxxx.",
+        ".xxxxxxxxxxxxxx.",
+        "..xxxxxxxxxxxx..",
+        "..xxxxxxxxxxxx..",
+        "...xxxxxxxxxx...",
+        "...x........x...",
+        "..xxx......xxx..",
+    ], {"x": 1})
+    cart_body = {p for p in cart if 16 <= p[1] <= 20}
+    a.shape(cart_body, BLUE, "slab")
+    for p in cart:
+        if p not in cart_body:
+            a.put(*p, GREY.base)
+    for x in (53, 56, 59):
+        for y in (17, 18, 19):
+            a.put(x, y, BLUE.sh)
+    a.shape(disc(63.5, 13.5, 2.6), ORANGE, "sphere", outline=True)
+    a.put(63, 12, INK); a.put(63, 13, INK); a.put(63, 14, INK)
+    # order ticket with a check: the order went through
+    a.layer(from_rows(56, 23, [".x.", ".x.", ".x.", "xxx", ".x."], {"x": GREY.sh}))
+    a.layer(from_rows(55, 26, ["xxxxx", ".xxx.", "..x.."], {"x": GREY.base}))
+    tk = rect(50, 30, 16, 14)
+    for x in range(50, 66):
+        if x % 2:
+            tk.pop((x, 43), None)
+    a.shape(tk, GREY, "slab")
+    for y, w in ((33, 10), (35, 7), (37, 9)):
+        for x in range(52, 52 + w):
+            a.put(x, y, GREY.sh)
+    a.shape(disc(66, 39, 4.2), GREEN, "sphere")
+    a.layer(from_rows(63, 37, [".....x", "....x.", "x..x..", ".xx...", "..x..."][0:5], {"x": INK}))
+    return a
+
+
+def cjp():
+    a = Art()
+    ground(a, 40, 47, 33, 1.3)
+    window(a, 5, 2, 70, 42)
+    # address bar
+    a.layer(rect(16, 3, 30, 3, SLATE.sh))
+    for x in range(18, 30):
+        a.put(x, 4, SLATE.li)
+    # papery page
+    page = rect(8, 8, 64, 33)
+    pg = {}
+    for (x, y) in page:
+        c = PAPER.base
+        if (x * 7 + y * 13) % 17 == 0:
+            c = PAPER.sh if (x + y) % 2 else PAPER.li
+        pg[(x, y)] = c
+    a.layer(pg)
+    # masthead: the roach mascot, then a bold headline bar
+    head = from_rows(11, 10, [
+        "x......x..",
+        ".x....x...",
+        "..hhhhh...",
+        ".hhhhhhh..",
+        ".heh.heh..",
+        ".hhhhhhh..",
+        "..wwwwww..",
+        ".wwwwwwww.",
+        ".wwwwwwww.",
+        ".wwwwwwww.",
+        "..wwwwww..",
+    ], {"x": ROACH.sh, "h": ROACH.base, "e": INK, "w": ROACH.base})
+    a.layer(head)
+    for y in range(16, 21):
+        a.put(15, y, ROACH.sh)
+    a.put(13, 17, ROACH.li); a.put(13, 18, ROACH.li); a.put(17, 17, ROACH.li)
+    for x in range(23, 50):
+        a.put(x, 12, ROACH.sh); a.put(x, 13, ROACH.sh)
+    for x in range(23, 40):
+        a.put(x, 16, PAPER.sh)
+    # body text and a photo block
+    for y in (24, 27, 30, 33):
+        for x in range(11, 40 - (6 if y == 33 else 0)):
+            a.put(x, y, PAPER.sh)
+    a.layer(rect(46, 18, 22, 12, KEY.sh))
+    for i, hx in enumerate(range(47, 66, 4)):
+        hy = 24 + (i % 2)
+        a.layer({(hx + 1, hy): KEY.li, (hx + 2, hy): KEY.base, (hx + 1, hy + 1): KEY.base, (hx + 2, hy + 1): KEY.base})
+        a.layer(rect(hx, hy + 3, 4, 30 - hy - 3, KEY.base))
+        a.put(hx, hy + 3, KEY.li)
+    for y in range(19, 25):
+        a.put(56, y, GREY.li)
+    a.layer(rect(57, 19, 5, 3, ORANGE.base))
+    a.put(57, 19, ORANGE.li); a.put(58, 19, ORANGE.li)
+    # petition button, with a pointer clicking it
+    a.shape(rrect(46, 33, 22, 5, 1), ORANGE, "slab")
+    for x in range(50, 62):
+        a.put(x, 35, ORANGE.li if x < 56 else ORANGE.li)
+    ptr = from_rows(60, 36, [
+        "x.....",
+        "xx....",
+        "xix...",
+        "xiix..",
+        "xiiix.",
+        "xiixxx",
+        "x.xx..",
+    ], {"x": OUT, "i": INK})
+    a.layer(ptr)
+    for (x, y) in ((57, 36), (58, 35), (66, 36)):
+        pass
+    return a
+
+
+def curved_arrow(a, cx, cy, r, a0, a1, m, head_at_end=True):
+    """Arc from angle a0 to a1 (radians, screen coords) with an arrowhead."""
+    pts = []
+    n = 60
+    for k in range(n + 1):
+        t = a0 + (a1 - a0) * k / n
+        p = (int(round(cx + r * math.cos(t))), int(round(cy + r * math.sin(t))))
+        if not pts or pts[-1] != p:
+            pts.append(p)
+    for i, p in enumerate(pts):
+        a.put(*p, m.base if i > len(pts) // 2 else m.sh)
+    end = pts[-1] if head_at_end else pts[0]
+    t = a1 if head_at_end else a0
+    s = 1 if (a1 > a0) == head_at_end else -1
+    tx, ty = -math.sin(t) * s, math.cos(t) * s        # tangent direction of travel
+    nx, ny = math.cos(t), math.sin(t)
+    for k in range(1, 3):
+        for side in (-1, 1):
+            q = (int(round(end[0] - tx * k + nx * k * side)), int(round(end[1] - ty * k + ny * k * side)))
+            a.put(*q, m.li)
+    a.put(*end, m.li)
+
+
+def starbie():
+    a = Art()
+    cx, cy = 40, 27
+    ground(a, 40, 46.5, 17, 1.6)
+    tilt = -0.16
+    pts = []
+    for k in range(10):
+        ang = -math.pi / 2 + k * math.pi / 5 + tilt
+        r = 18.5 if k % 2 == 0 else 8.8
+        pts.append((cx + r * math.cos(ang) * 1.05, cy + r * math.sin(ang)))
+    star = polygon(pts)
+    a.shape(star, GREEN, "slab", thick=2)
+    tips = []
+    for k in range(5):
+        ang = -math.pi / 2 + k * 2 * math.pi / 5 + tilt
+        tips.append((int(round(cx + 12 * math.cos(ang) * 1.05)), int(round(cy + 12 * math.sin(ang)))))
+    # the two key switches on the lower arms, the LED on the top arm
+    for (x, y) in (tips[2], tips[3]):
+        a.shape(rrect(x - 2, y - 2, 4, 4, 1), GOLD, "slab")
+        a.put(x - 1, y - 1, INK)
+    tx, ty = tips[0]
+    a.put(tx, ty, BLUE.li)
+    for dx, dy in N4:
+        a.put(tx + dx, ty + dy, BLUE.base)
+    for (x, y) in (tips[1], tips[4]):
+        pad2(a, x - 1, y - 1)
+    # OLED: the pet's face and a joy bar under it
+    recess(a, 33, 22, 15, 11, SCREEN, GREEN.li)
+    a.layer(from_rows(34, 23, [
+        ".............",
+        "..ii.....ii..",
+        "..ii.....ii..",
+        ".............",
+        ".....i.i.....",
+        "......i......",
+        ".............",
+        ".............",
+        ".bbbbbbbb....",
+    ], {"i": BLUE.li, "b": GREEN.li}))
+    for x in range(43, 47):
+        a.put(x, 31, SLATE.li)
+    a.put(47, 23, INK)
+    # a rocking arc over the top, arrowheads at both ends: tilt it to steer
+    arc = []
+    for k in range(121):
+        t = math.pi * (1.13 + 0.74 * k / 120)
+        p = (int(round(40 + 33 * math.cos(t))), int(round(27 + 24 * math.sin(t))))
+        if not arc or arc[-1] != p:
+            arc.append(p)
+    for i, p in enumerate(arc):
+        if a.empty(*p):
+            a.put(*p, BLUE.base if 0.2 < i / len(arc) < 0.8 else BLUE.li)
+    (lx, ly), (rx, ry) = arc[0], arc[-1]
+    a.layer(from_rows(lx - 2, ly, ["xxxxx", ".xxx.", "..x.."], {"x": BLUE.li}))
+    a.layer(from_rows(rx - 2, ry, ["xxxxx", ".xxx.", "..x.."], {"x": BLUE.li}))
+    for p in arc:
+        q = (p[0], p[1] + 1)
+        if a.empty(*q):
+            a.put(*q, BLUE.sh)
+    # a little heart: it likes the attention
+    a.layer(from_rows(53, 12, [".x.x.", "xxxxx", "xxxxx", ".xxx.", "..x.."], {"x": ORANGE.base}))
+    a.put(54, 12, ORANGE.li); a.put(53, 13, ORANGE.li)
+    return a
+
+
+def devruler():
+    a = Art()
+    x0, y0, w, h = 3, 20, 74, 20
+    ground(a, 40, 45.5, 36, 1.6)
+    a.shape(rrect(x0, y0, w, h, 2), GREEN, "slab", thick=2)
+    # mm ticks along the top edge
+    for i in range(0, 64):
+        x = x0 + 3 + i
+        n = 5 if i % 10 == 0 else (3 if i % 5 == 0 else 1)
+        for k in range(n):
+            a.put(x, y0 + 1 + k, INK if k == 0 and n == 5 else GREY.li)
+    # footprints: SOIC chip, two resistor pad pairs, a through-hole row, a QFN
+    for i in range(4):
+        pad2(a, 7 + i * 3, 29); pad2(a, 7 + i * 3, 35)
+    a.layer(rect(7, 32, 11, 2, GREEN.sh))   # courtyard between pad rows
+    for (px, sz) in ((23, 1), (29, 2)):
+        for dy in range(sz + 1):
+            for dx in range(sz):
+                a.put(px + dx, 31 + dy, GOLD.base); a.put(px + dx + sz + 2, 31 + dy, GOLD.base)
+        a.put(px, 31, GOLD.li)
+    for i in range(4):
+        x = 37 + i * 4
+        a.layer(from_rows(x, 30, [".s.", "sHs", ".s."], {"s": GOLD.base, "H": BG_DD}))
+        a.put(x + 1, 30, GOLD.li)
+    for i in range(4):
+        x = 37 + i * 4
+        a.layer(from_rows(x, 34, [".s.", "sHs", ".s."], {"s": GOLD.base, "H": BG_DD}))
+    # cheat-sheet lines (commands / conversions)
+    for y, wl in ((29, 9), (31, 7), (33, 10), (35, 6)):
+        for xx in range(55, 55 + wl):
+            if (xx - 55) % 4 != 3:
+                a.put(xx, y, GREY.li)
+    # mounting hole
+    a.layer(from_rows(69, 30, [".bb.", "bHHb", "bHHb", ".bb."], {"b": GOLD.base, "H": BG_DD}))
+    a.put(70, 30, GOLD.li)
+    # a real SOIC chip hovering over its footprint, showing the size match
+    chip = rect(7, 8, 11, 6)
+    a.layer({p: SCREEN for p in chip})
+    for x in range(7, 18):
+        a.put(x, 8, SLATE.li)
+    a.put(8, 9, GREY.base)
+    for i in range(4):
+        a.put(7 + i * 3, 7, GREY.li); a.put(8 + i * 3, 7, GREY.base)
+        a.put(7 + i * 3, 14, GREY.base); a.put(8 + i * 3, 14, GREY.sh)
+    for y in range(16, 27, 2):
+        a.put(6, y, GOLD.sh); a.put(18, y, GOLD.sh)
+    a.layer(from_rows(10, 16, ["xxxxx", ".xxx.", "..x.."], {"x": GOLD.base}))
+    a.put(x0 + 2, y0 + 1, INK)
+    return a
+
+
+def track_run(a, xa, ya, xb, yb, joints, m=ORANGE):
+    """A sloped marble track run: 3 px profile (lit lip, face, shadow), with
+    peg joints between modules drawn as a darker seam plus a peg dot."""
+    cells = {}
+    n = abs(xb - xa)
+    sx = 1 if xb > xa else -1
+    for i in range(n + 1):
+        x = xa + i * sx
+        y = int(round(ya + (yb - ya) * i / n))
+        cells[(x, y)] = m.li; cells[(x, y + 1)] = m.base; cells[(x, y + 2)] = m.sh
+    a.layer(cells, outline=True)
+    for (x, y), c in cells.items():
+        a.put(x, y, c)
+    for f in joints:
+        x = int(round(xa + (xb - xa) * f))
+        y = int(round(ya + (yb - ya) * f))
+        a.put(x, y, OUT); a.put(x, y + 1, OUT); a.put(x, y + 2, OUT)
+        a.put(x + sx, y + 1, GREY.li)
+    return cells
+
+
+def marbew():
+    a = Art()
+    ground(a, 40, 46, 36, 1.4)
+    a.shape(rect(4, 42, 72, 2), TEAL, "slab", thick=1)
+    # pillars first so tracks sit on them
+    for (x, ytop) in ((16, 10), (66, 18), (13, 28)):
+        a.shape(rect(x - 1, ytop, 3, 42 - ytop), TEAL, "cyl")
+    # funnel on top of the tower
+    a.shape(polygon([(7, 4), (25, 4), (19, 10), (13, 10)]), TEAL, "cyl")
+    a.layer(rect(8, 4, 16, 1, TEAL.li))
+    a.layer(rect(10, 5, 12, 1, TEAL.sh))
+    # three runs zigzagging down, each built from snap-in modules
+    track_run(a, 18, 10, 68, 17, (0.33, 0.66))
+    track_run(a, 66, 21, 15, 28, (0.33, 0.66))
+    track_run(a, 15, 32, 60, 38, (0.5,))
+    # finish bowl
+    bowl = polygon([(60, 35), (76, 35), (73, 41), (63, 41)])
+    a.shape(bowl, TEAL, "cyl")
+    a.layer(rect(61, 35, 14, 1, TEAL.sh))
+    ball(a, 68.5, 33.6, 1.6, GREY, glint=False)
+    # one module floating above its slot, pegs down, about to snap in
+    # (the marble): a 12 mm steel ball rolling down the top run, with speed lines
+    mx = 40
+    my = 10 + (17 - 10) * (mx - 18) / 50
+    ball(a, mx + 0.5, my - 2.2, 2.6, GREY)
+    for i, dx in enumerate((-5, -8, -11)):
+        yy = int(round(10 + (17 - 10) * (mx + dx - 18) / 50)) - 3
+        a.put(mx + dx, yy, GREY.base if i == 0 else GREY.sh)
+        a.put(mx + dx - 1, yy, GREY.sh) if i == 0 else None
+    # snap-fit callout: a peg dropping into a socket
+    a.layer(from_rows(40, 44, [], {}))
+    return a
+
+
+def obsidian():
+    a = Art()
+    ground(a, 40, 46.5, 34, 1.6)
+    body = rrect(5, 23, 70, 19, 2)
+    a.shape(body, SLATE, "slab", thick=2)
+    OBS = Mat("#141220", "#262236", "#3d3656")
+    layout = [
+        (26, [4] * 12),
+        (30, [6] + [4] * 9 + [6]),
+        (34, [8] + [4] * 8 + [9]),
+        (38, [5, 5, 5, 24, 5, 5, 5]),
+    ]
+    hole = (1, 5)
+    for r, (y, widths) in enumerate(layout):
+        x = 9
+        for i, kw in enumerate(widths):
+            if (r, i) == hole:
+                sx = x
+                a.layer(rect(x - 1, y, kw + 2, 3, OUT))
+                x += kw + 1
+                continue
+            accent = (r == 0 and i == 0) or (r == 3 and i == 3)
+            for xx in range(x, x + kw):
+                last = xx == x + kw - 1
+                top = PURPLE.sh if accent else OBS.li
+                a.put(xx, y, OBS.base if last else top)
+                a.put(xx, y + 1, OBS.sh if last else OBS.base)
+                a.put(xx, y + 2, OBS.sh)
+            x += kw + 1
+    # the bare switch in the empty slot: housing plus purple cross stem
+    a.shape(rect(sx, 27, 4, 3), GREY, "slab")
+    a.layer({(sx + 1, 28): PURPLE.base, (sx + 2, 28): PURPLE.base, (sx + 1, 27): PURPLE.li, (sx + 2, 29): PURPLE.sh})
+    # its keycap lifted off: a glassy obsidian shard with a purple sheen
+    kx = sx + 2
+    cap = polygon([(kx - 6, 7), (kx + 6, 7), (kx + 8, 17), (kx - 8, 17)])
+    a.shape(cap, Mat(OBS.sh, OBS.base, OBS.li), "slab", thick=2)
+    for (x, y) in ((kx - 4, 9), (kx - 3, 9), (kx - 2, 9), (kx - 5, 10), (kx - 4, 10), (kx + 2, 13), (kx + 3, 13), (kx + 4, 12), (kx + 3, 12)):
+        a.put(x, y, PURPLE.base)
+    a.put(kx - 4, 8, PURPLE.li); a.put(kx - 5, 8, INK)
+    # drop guide and arrowhead into the slot
+    for y in (21, 23):
+        a.put(kx, y, GREY.base)
+    a.layer(from_rows(kx - 1, 24, ["xxx"], {"x": GREY.base}))
+    return a
+
+
+def pocket_gravity_lab():
+    a = Art()
+    ground(a, 40, 44.5, 28, 1.6)
+    a.shape(rrect(10, 6, 60, 34, 2), GREY, "slab", depth=2)
+    sx0, sy0, sw, sh = 22, 10, 36, 25
+    recess(a, sx0, sy0, sw, sh, SCREEN, GREY.li)
+    cx, cy = 40, 22.5
+    # spacetime grid bending down into the well around the star
+    for gy in range(sy0 + 2, sy0 + sh, 4):
+        for gx in range(sx0 + 2, sx0 + sw, 4):
+            dx, dy = gx - cx, gy - cy
+            r = math.hypot(dx * 0.8, dy)
+            pull = 3.2 / (1 + (r / 6) ** 2)
+            x = int(round(gx - dx / max(r, 0.1) * pull * 0.6))
+            y = int(round(gy + pull))
+            if sx0 <= x < sx0 + sw and sy0 <= y < sy0 + sh:
+                a.put(x, y, SLATE.li if r > 8 else PURPLE.sh)
+    # orbit with a moon riding it, trail fading behind
+    orb = thin(ellipse_pts(cx, cy, 13, 7.5, steps=160, tilt=-0.12))
+    k0 = int(len(orb) * 0.30)
+    for j in range(1, 22):
+        p = orb[(k0 - j) % len(orb)][0]
+        a.put(*p, BLUE.li if j < 8 else (BLUE.base if j < 16 else BLUE.sh))
+    for j in range(22, len(orb) - 2, 2):
+        p = orb[(k0 - j) % len(orb)][0]
+        if a.empty(*p) or True:
+            a.put(*p, BLUE.sh)
+    px, py = orb[k0][0]
+    a.shape(disc(px + 0.5, py + 0.5, 2.2), TEAL, "sphere")
+    # the star at the bottom of the well
+    a.shape(disc(cx, cy, 3.3), GOLD, "sphere")
+    a.put(int(cx) - 2, int(cy) - 2, INK)
+    # left: a gravity knob with a pointer and a tick arc
+    a.shape(disc(16, 17, 3.6), KEY, "sphere")
+    a.put(16, 14, INK); a.put(16, 15, INK)
+    for (x, y) in ((11, 19), (11, 16), (12, 13), (15, 12), (18, 12)):
+        a.put(x, y, GREY.sh)
+    a.put(20, 13, ORANGE.base)
+    # left: d-pad below the knob
+    dpad = from_rows(13, 26, ["..xx..", "..xx..", "xxxxxx", "xxxxxx", "..xx..", "..xx.."], {"x": 1})
+    a.shape(dpad, Mat(OUT, SCREEN, GREY.sh), "slab")
+    # right: a slider (mass) and two buttons
+    for y in range(12, 26):
+        a.put(63, y, GREY.sh); a.put(64, y, SLATE.sh)
+    a.shape(rect(61, 16, 6, 3), ORANGE, "slab")
+    for bx, by in ((60, 29), (64, 31)):
+        a.shape(rrect(bx, by, 4, 4, 1), GOLD, "sphere")
+        a.put(bx + 1, by + 1, INK)
+    a.put(13, 8, BLUE.li); a.put(12, 7, INK)
+    return a
+
+
+def sound_galaxy():
+    a = Art()
+    stars(a, [(8, 4, "+"), (30, 3, "."), (76, 6, "."), (6, 44, "."), (74, 44, "o"), (46, 44, "."), (28, 40, ".")])
+    ground(a, 15, 46.5, 8, 1.2)
+    # mic on a short stand, left
+    a.shape(rect(14, 24, 3, 20), GREY, "cyl")
+    a.shape(rrect(9, 43, 13, 3, 1), GREY, "slab")
+    head = from_rows(10, 9, [
+        "..ttttt..", ".ttttttt.", "ttttttttt", "ttttttttt", "ttttttttt", "ttttttttt",
+        "ttttttttt", "ttttttttt", "ttttttttt", ".ttttttt.", "..ttttt..",
+    ], {"t": 1})
+    tones = a.shape(head, GREY, "sphere")
+    down = {GREY.li: GREY.base, GREY.base: GREY.sh, GREY.sh: GREY.sh}
+    for (x, y), c in tones.items():
+        if x % 2 == 1 and y % 2 == 0 and 10 <= y <= 18 and (x - 1, y) in tones and (x + 1, y) in tones:
+            a.put(x, y, down[c])
+    for x in range(10, 19):
+        a.put(x, 20, GREY.base if x < 15 else GREY.sh); a.put(x, 21, GREY.sh)
+    a.shape(rect(13, 22, 5, 2), GREY, "slab")
+    a.put(12, 10, INK)
+    # sound waves: arcs leaving the mic that break up into particles
+    for i, r in enumerate((6, 10, 14, 18)):
+        for k in range(-14, 15):
+            t = k / 14 * 0.75
+            x = int(round(15 + r * math.cos(t) + 4))
+            y = int(round(14.5 + r * 1.15 * math.sin(t)))
+            if i < 2:
+                a.put(x, y, PURPLE.base if i == 0 else PURPLE.sh)
+            elif (k + i) % (2 if i == 2 else 3) == 0:
+                a.put(x, y, PURPLE.base if i == 2 else BLUE.base)
+    # the galaxy: a gold core and two spiral arms of particles
+    gx, gy = 56, 24
+    for arm in (0, math.pi):
+        for k in range(110):
+            f = k / 110
+            th = arm + f * 3.3
+            r = 2.5 + f * 16
+            x = gx + r * math.cos(th) * 1.15
+            y = gy + r * math.sin(th) * 0.75
+            p = (int(round(x)), int(round(y)))
+            if not (0 < p[0] < 79 and 0 < p[1] < 49):
+                continue
+            if f < 0.35:
+                c = GOLD.base if k % 2 else ORANGE.li
+            elif f < 0.7:
+                c = PURPLE.li if k % 3 else BLUE.li
+            else:
+                c = PURPLE.base if k % 2 else BLUE.base
+            if f < 0.75 or k % 2 == 0:
+                a.put(*p, c)
+                if 0.15 < f < 0.6:
+                    nx, ny = -math.sin(th), math.cos(th)
+                    q = (int(round(x + nx * 1.2)), int(round(y + ny * 0.9)))
+                    if a.empty(*q):
+                        a.put(*q, PURPLE.base if k % 2 else BLUE.base)
+            if f < 0.8 and k % 2 == 0:
+                q = (p[0], p[1] + 1)
+                if a.empty(*q):
+                    a.put(*q, PURPLE.sh)
+    a.shape(disc(gx + 0.5, gy + 0.5, 2.8), GOLD, "sphere")
+    a.put(gx - 1, gy - 1, INK)
+    # a few loose particles drifting from the waves into the arms
+    for (x, y, c) in ((37, 9, PURPLE.base), (39, 21, BLUE.base), (38, 15, PURPLE.li), (36, 26, BLUE.base),
+                      (44, 12, PURPLE.sh), (46, 30, BLUE.sh), (68, 34, PURPLE.base), (72, 14, BLUE.sh), (52, 36, PURPLE.sh), (62, 12, BLUE.base)):
+        a.put(x, y, c)
+    return a
+
+
+def particle_physics():
+    a = Art()
+    stars(a, [(8, 7, "."), (70, 5, "+"), (75, 30, "."), (5, 36, "o"), (22, 45, "."), (60, 46, "."), (38, 3, ".")])
+    # a heavy pair circling each other, plus light particles being pulled in
+    cx, cy = 40, 24
+    def trail(path, m):
+        n = len(path)
+        for i, p in enumerate(path[:-1]):
+            f = i / n
+            if f < 0.45:
+                if i % 3 == 0:
+                    a.put(*p, GREY.sh)
+            elif f < 0.75:
+                if i % 2 == 0:
+                    a.put(*p, m.sh)
+            else:
+                a.put(*p, m.base if f > 0.88 else m.sh)
+    def path_of(fn, n=160):
+        out, last = [], None
+        for k in range(n):
+            p = fn(k / (n - 1))
+            p = (int(round(p[0])), int(round(p[1])))
+            if p != last:
+                out.append(p)
+            last = p
+        return out
+    # inward spirals: particles falling toward the big body
+    specs = [(BLUE, 0.3, 26, 1.0), (PURPLE, 2.5, 24, 1.0), (TEAL, 4.4, 25, 1.0)]
+    ends = []
+    for m, st, r0, s in specs:
+        pth = path_of(lambda f: (cx + r0 * (1 - 0.62 * f) * math.cos(st + f * 3.0) * 1.35,
+                                 cy + r0 * (1 - 0.62 * f) * math.sin(st + f * 3.0) * 0.75))
+        trail(pth, m)
+        ends.append((pth[-1], m))
+    # a slingshot: one particle whips round the core and flies off
+    sl = path_of(lambda f: (cx - 30 + 60 * f, cy + 14 - 30 * (f - 0.5) ** 2 * 4 * 0 - 18 * math.exp(-((f - 0.5) / 0.18) ** 2)))
+    trail(sl, ORANGE)
+    ends.append((sl[-1], ORANGE))
+    core = disc(40.5, 24.5, 4.6)
+    a.shape(core, GOLD, "sphere")
+    a.put(38, 22, INK)
+    for (x, y) in disc(40.5, 24.5, 7.2):
+        d = math.hypot(x + 0.5 - 40.5, y + 0.5 - 24.5)
+        if d > 6.0 and (x + y) % 2 == 0 and a.empty(x, y):
+            a.put(x, y, GOLD.sh)
+    for (px, py), m in ends:
+        a.shape(rrect(px - 1, py - 1, 4, 4, 1), m, "sphere")
+        a.put(px, py, INK)
+    return a
+
+
+def creature(a, x, y, w, h, m, eyes=True, horn=False, patch=None):
+    cx = x + w / 2
+    cells = set()
+    for j in range(h):
+        for i in range(w):
+            px, py = x + i + 0.5, y + j + 0.5
+            top = y + h * 0.55
+            if py < top:
+                if ((px - cx) / (w / 2)) ** 2 + ((py - top) / (h * 0.55)) ** 2 <= 1.05:
+                    cells.add((x + i, y + j))
+            elif not (j == h - 1 and i in (0, w - 1)):
+                cells.add((x + i, y + j))
+    ground(a, cx, y + h + 0.4, w / 2 + 0.5, 1.3)
+    if horn:
+        for hx in (int(cx) - w // 4 - 1, int(cx) + w // 4):
+            a.layer({(hx, y - 1): GOLD.li, (hx + 1, y - 1): GOLD.base, (hx, y - 2): GOLD.li, (hx, y): GOLD.base, (hx + 1, y): GOLD.sh}, outline=True)
+    tones = a.shape(cells, m, "sphere", center=(cx, y + h * 0.6), rad=(w / 2 + 0.6, h * 0.62))
+    if patch:
+        for (dx, dy) in patch:
+            p = (x + dx, y + dy)
+            if p in tones:
+                a.put(*p, PURPLE.base)
+    mid = int(cx)
+    ey = y + max(2, h // 3)
+    gap = max(1, w // 5)
+    if w >= 10:
+        for ex in (mid - gap - 2, mid + gap):
+            a.layer({(ex, ey): INK, (ex + 1, ey): INK, (ex, ey + 1): INK, (ex + 1, ey + 1): OUT})
+    else:
+        for ex in (mid - 2, mid + 1):
+            a.layer({(ex, ey): INK, (ex, ey + 1): OUT})
+    a.put(x + 1 + w // 8, y + 1, INK)
+
+
+def evogen():
+    a = Art()
+    # tile-map ground strip
+    for x in range(2, 78):
+        for y in range(40, 45):
+            c = GREEN.base if y == 40 else (GREEN.sh if y > 41 else GREEN.base)
+            if y == 40 and x % 2 == 0:
+                c = GREEN.li
+            if x % 8 == 1 and y > 40:
+                c = GREEN.sh if y == 41 else "#163a33"
+            a.put(x, y, c)
+    for x in range(2, 78):
+        a.put(x, 45, OUT)
+    # generation 1 -> 2 -> 3: each one bigger, each passing its purple trait on
+    creature(a, 6, 32, 8, 7, BLUE)
+    creature(a, 25, 27, 13, 12, BLUE, patch=[(8, 7), (9, 7), (9, 8)])
+    creature(a, 50, 19, 21, 20, BLUE, horn=True, patch=[(13, 11), (14, 11), (15, 11), (14, 12), (15, 12), (16, 12), (15, 13), (6, 15), (7, 15)])
+    # arrows between generations
+    for (x0, x1, y) in ((16, 22, 33), (40, 47, 30)):
+        for x in range(x0, x1):
+            a.put(x, y, GREY.base); a.put(x, y + 1, GREY.sh)
+        a.layer(from_rows(x1 - 1, y - 2, ["x..", "xx.", "xxx", "xx.", "x.."][0:5], {"x": GREY.li}))
+    # generation pips above each one: 1, 2, 3
+    for (cx, y, n) in ((10, 27, 1), (31, 21, 2), (60, 11, 3)):
+        for i in range(n):
+            x = cx - (n - 1) * 2 + i * 4
+            a.put(x, y, GOLD.li); a.put(x + 1, y, GOLD.base); a.put(x, y + 1, GOLD.base); a.put(x + 1, y + 1, GOLD.sh)
+    a.put(57, 15, OUT) if False else None
+    return a
+
+
+def non_linear_thinkers():
+    a = Art()
+    ground(a, 40, 46, 36, 1.3)
+    a.shape(rect(2, 42, 76, 2), SLATE, "slab", thick=1)
+    kid = [
+        "..hh........",
+        ".hhhh.......",
+        ".hhhh.......",
+        "c.hh........",
+        "c.bb..tttttt",
+        "c.bbbbbtttTt",
+        "c.bbb.....l.",
+        "cssss.....l.",
+        "c..s......l.",
+        "c..s......l.",
+    ]
+    def desk(x, ybot, head, dm):
+        a.layer(from_rows(x, ybot - 9, kid, {"h": head.base, "b": head.sh, "t": dm.li, "T": dm.base,
+                                              "l": dm.sh, "c": dm.sh, "s": dm.sh}))
+        a.put(x + 2, ybot - 9, head.li); a.put(x + 1, ybot - 8, head.li)
+    for x in range(9, 66, 11):
+        desk(x, 31, Mat(SLATE.li, SLATE.li, SLATE.li) if False else Mat(SLATE.sh, SLATE.li, KEY.sh), SLATE)
+    for x in range(3, 70, 12):
+        desk(x, 41, GOLD if x == 27 else GREY, KEY)
+    # one kid's path breaks off the line and wanders up to the bulb
+    path, last = [], None
+    n = 900
+    for k in range(n):
+        t = k / n
+        th = t * 3 * math.pi
+        x = 29 + 29 * t + 5 * math.sin(th)
+        y = 30 - 21 * t + 1.5 * (1 - math.cos(th)) * (1 - t)
+        p = (int(round(x)), int(round(y)))
+        if p != last:
+            path.append(p)
+        last = p
+    for i, (x, y) in enumerate(path):
+        if i % 2 == 0 and a.empty(x, y):
+            a.put(x, y, ORANGE.li if i / len(path) > 0.5 else ORANGE.base)
+    # bulb
+    bcx, bcy = 64, 9
+    a.shape(disc(bcx, bcy, 4.8, ry=5.2), GOLD, "sphere")
+    a.put(bcx - 3, bcy - 3, INK); a.put(bcx - 2, bcy - 3, INK)
+    a.layer({(bcx - 2, bcy + 1): ORANGE.base, (bcx - 1, bcy): ORANGE.base, (bcx, bcy + 1): ORANGE.base, (bcx + 1, bcy): ORANGE.base})
+    a.shape(rect(bcx - 2, bcy + 5, 5, 3), GREY, "cyl")
+    for (x0, y0, dx, dy) in ((bcx, bcy - 7, 0, -1), (bcx - 7, bcy - 4, -1, -1), (bcx + 7, bcy - 4, 1, -1), (bcx - 8, bcy + 1, -1, 0), (bcx + 8, bcy + 1, 1, 0)):
+        a.put(x0, y0, GOLD.li); a.put(x0 + dx, y0 + dy, GOLD.base)
     return a
 
 
