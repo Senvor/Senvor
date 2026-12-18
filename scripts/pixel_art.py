@@ -954,6 +954,74 @@ def ember():
     return a
 
 
+def non_linear_thinkers():
+    a = Art()
+    ground(a, 40, 44.5, 34, 1.5)
+    # the straight track: one rail, one direction
+    a.shape(rect(6, 38, 68, 2), SLATE, "slab", thick=1)
+    for x in range(8, 72, 4):
+        a.put(x, 38, KEY.li)
+    # identical grey blocks marching along it, one gap where a thinker jumped off
+    gap = 33
+    for x in (8, 18, 28, 38, 48, 58):
+        if x == gap - 5:
+            continue
+        a.shape(rrect(x, 31, 6, 6, 1), GREY, "slab", depth=1)
+        a.put(x + 1, 32, INK) if x == 8 else None
+    # outline of the empty slot, dotted
+    for i in range(6):
+        if i % 2 == 0:
+            a.put(28 + i, 31, GREY.sh); a.put(28 + i, 36, GREY.sh)
+            a.put(28, 31 + i, GREY.sh); a.put(33, 31 + i, GREY.sh)
+    # arrow at the end of the rail
+    a.shape(from_rows(67, 31, ["x..", "xx.", "xxx", "xx.", "x.."], {"x": 1}), KEY, "slab")
+    # the winding path: up out of the slot, two loops, then to the bulb
+    path, last = [], None
+    n = 1400
+    for k in range(n):
+        t = k / n
+        th = t * 4 * math.pi
+        x = 31 + 22 * t - 5.5 * math.sin(th)
+        y = 26.5 - 13 * t - 4.2 * (1 - math.cos(th))
+        p = (int(round(x)), int(round(y)))
+        if p != last:
+            path.append(p)
+        last = p
+    m = len(path)
+    for i, (x, y) in enumerate(path):
+        f = i / m
+        if f < 0.06:
+            continue
+        if i % 2 == 0 and a.empty(x, y):
+            a.put(x, y, PURPLE.sh if f < 0.5 else PURPLE.base)
+    # side quests branching off the path, each ending in a little idea dot
+    for (i, dx, dy, mat) in ((0.40, -1, -1, BLUE), (0.66, 1, 1, TEAL), (0.88, -1, -1, BLUE)):
+        x, y = path[int(i * m)]
+        for s in range(1, 5):
+            if s % 2:
+                a.put(x + dx * s, y + dy * s, mat.sh)
+        a.shape(rrect(x + dx * 6 - 1, y + dy * 6 - 1, 3, 3, 1), mat, "sphere")
+    # the thinker: a gold ball partway along the path
+    bx, by = path[int(0.03 * m)]
+    ball(a, bx + 0.5, by + 0.5, 2.4, GOLD)
+    # the bulb it is heading to
+    ex, ey = path[-1]
+    cx, cy = 61, 11
+    bulb = disc(cx, cy, 5.2, ry=5.6)
+    a.shape(bulb, GOLD, "sphere")
+    a.put(cx - 3, cy - 3, INK); a.put(cx - 2, cy - 3, INK); a.put(cx - 3, cy - 2, INK)
+    # filament
+    a.layer({(59, 12): ORANGE.base, (60, 11): ORANGE.base, (61, 12): ORANGE.base, (62, 11): ORANGE.base, (63, 12): ORANGE.base})
+    a.shape(rect(58, 17, 6, 3), GREY, "cyl")
+    for x in range(58, 64):
+        a.put(x, 18, GREY.sh)
+    a.shape(rect(59, 20, 4, 1), SLATE, "flat")
+    # rays
+    for (x0, y0, dx, dy) in ((61, 2, 0, -1), (53, 6, -1, -1), (69, 6, 1, -1), (51, 12, -1, 0), (71, 12, 1, 0)):
+        a.put(x0, y0, GOLD.li); a.put(x0 + dx, y0 + dy, GOLD.base)
+    return a
+
+
 IMAGES = [
     ("starbie-card.webp", starbie),
     ("devruler-card.webp", devruler),
@@ -966,6 +1034,7 @@ IMAGES = [
     ("tapdish.webp", tapdish),
     ("evogen.webp", evogen),
     ("ember.webp", ember),
+    ("nonlinearthinkers.webp", non_linear_thinkers),
 ]
 COPIES = {"starbie-card.webp": "starbie.webp", "devruler-card.webp": "devruler.webp"}
 
