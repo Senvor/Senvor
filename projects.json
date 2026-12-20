@@ -1,7 +1,7 @@
 [
   {
     "slug": "starbie",
-    "og": "/assets/pixel/starbie.webp",
+    "og": "/assets/og/starbie.jpg",
     "title": "Starbie",
     "status": "",
     "repo": "Starbie",
@@ -32,7 +32,7 @@
   },
   {
     "slug": "devruler",
-    "og": "/assets/pixel/devruler.webp",
+    "og": "/assets/og/devruler.jpg",
     "title": "DevRuler",
     "status": "",
     "repo": "DevRuler",
@@ -63,7 +63,7 @@
   },
   {
     "slug": "pocket-gravity-lab",
-    "og": "/assets/pixel/pocket-gravity-lab.webp",
+    "og": "/assets/og/pocket-gravity-lab.jpg",
     "title": "Pocket Gravity Lab",
     "status": "in progress",
     "repo": "Pocket-Gravity-Lab",
@@ -80,7 +80,7 @@
   },
   {
     "slug": "marbew",
-    "og": "/assets/pixel/marbew.webp",
+    "og": "/assets/og/marbew.jpg",
     "title": "Marbew",
     "status": "in progress",
     "repo": "Marbew",
@@ -99,7 +99,7 @@
   },
   {
     "slug": "obsidian",
-    "og": "/assets/pixel/obsidian.webp",
+    "og": "/assets/og/obsidian.jpg",
     "title": "Obsidian",
     "status": "up next",
     "repo": "Obsidian",
@@ -112,7 +112,7 @@
   },
   {
     "slug": "sound-galaxy",
-    "og": "/assets/pixel/sound-galaxy.webp",
+    "og": "/assets/og/sound-galaxy.jpg",
     "title": "Sound Galaxy",
     "status": "",
     "repo": "Sound-Galaxy",
@@ -131,7 +131,7 @@
   },
   {
     "slug": "particle-physics",
-    "og": "/assets/pixel/particle-physics.webp",
+    "og": "/assets/og/particle-physics.jpg",
     "title": "Particle Physics",
     "status": "",
     "repo": "Particle-Physics",
@@ -150,7 +150,7 @@
   },
   {
     "slug": "cockroach-janta-party",
-    "og": "/assets/pixel/cjp.webp",
+    "og": "/assets/og/cockroach-janta-party.jpg",
     "title": "Cockroach Janta Party",
     "status": "",
     "repo": "Cockroach-Janta-Party",
@@ -170,7 +170,7 @@
   },
   {
     "slug": "tapdish",
-    "og": "/assets/pixel/tapdish.webp",
+    "og": "/assets/og/tapdish.jpg",
     "title": "Tapdish",
     "status": "",
     "repo": "Tapdish",
@@ -192,7 +192,7 @@
   },
   {
     "slug": "non-linear-thinkers",
-    "og": "/assets/pixel/nonlinearthinkers.webp",
+    "og": "/assets/og/non-linear-thinkers.jpg",
     "title": "Non-Linear Thinkers",
     "status": "",
     "repo": "non-linear-thinkers",
@@ -212,7 +212,7 @@
   },
   {
     "slug": "evogen",
-    "og": "/assets/pixel/evogen.webp",
+    "og": "/assets/og/evogen.jpg",
     "title": "EvoGen",
     "status": "in progress",
     "repo": "EvoGen",
@@ -232,7 +232,7 @@
   },
   {
     "slug": "ember",
-    "og": "/assets/pixel/ember.webp",
+    "og": "/assets/og/ember.jpg",
     "title": "Ember",
     "status": "",
     "repo": "Ember",
@@ -257,7 +257,7 @@
   },
   {
     "slug": "purge",
-    "og": "/assets/pixel/purge.webp",
+    "og": "/assets/og/purge.jpg",
     "title": "Purge",
     "status": "",
     "repo": "Purge",
