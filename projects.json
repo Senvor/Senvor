@@ -48,16 +48,12 @@
     "category": "Hardware",
     "gallery": [
       [
-        "/assets/projects/devruler-front.webp",
-        "Front render"
-      ],
-      [
-        "/assets/projects/devruler-back.webp",
-        "Back render"
-      ],
-      [
         "/assets/projects/devruler-photo.webp",
-        "The real board"
+        "The real board, front"
+      ],
+      [
+        "/assets/projects/devruler-photo-back.webp",
+        "The real board, back"
       ],
       [
         "/assets/projects/devruler-pcb.webp",
@@ -99,24 +95,7 @@
     "learned": "",
     "category": "Hardware",
     "image": "/assets/projects/marbew-render.webp",
-    "gallery": [
-      [
-        "/assets/projects/marbew-front.webp",
-        "Front view of the full run"
-      ],
-      [
-        "/assets/projects/marbew-funnel.webp",
-        "Funnel and tower"
-      ],
-      [
-        "/assets/projects/marbew-spiral.webp",
-        "Double helix spiral"
-      ],
-      [
-        "/assets/projects/marbew-joint.webp",
-        "Track joint with press-fit pegs"
-      ]
-    ]
+    "gallery": []
   },
   {
     "slug": "obsidian",
@@ -147,12 +126,8 @@
     "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
     "category": "Web",
     "live": "https://soundgalaxy.senvor.dev",
-    "gallery": [
-      [
-        "/assets/projects/sound-galaxy-shot.webp",
-        "The live site"
-      ]
-    ]
+    "gallery": [],
+    "image": "/assets/projects/sound-galaxy-shot.webp"
   },
   {
     "slug": "particle-physics",
@@ -170,12 +145,8 @@
     "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
     "category": "Web",
     "live": "https://particlephysics.senvor.dev",
-    "gallery": [
-      [
-        "/assets/projects/particle-physics-shot.webp",
-        "The live simulation"
-      ]
-    ]
+    "gallery": [],
+    "image": "/assets/projects/particle-physics-shot.webp"
   },
   {
     "slug": "cockroach-janta-party",
@@ -195,20 +166,7 @@
     "category": "Web",
     "live": "https://cockroachjantaparty.senvor.dev",
     "image": "/assets/projects/cjp-hero.webp",
-    "gallery": [
-      [
-        "/assets/projects/cjp-hero.webp",
-        "Home page"
-      ],
-      [
-        "/assets/projects/cjp-origin.webp",
-        "Origin board"
-      ],
-      [
-        "/assets/projects/cjp-protest.webp",
-        "Protest page"
-      ]
-    ]
+    "gallery": []
   },
   {
     "slug": "tapdish",
@@ -229,12 +187,8 @@
     "stuck": "",
     "learned": "Building a REST API with Express, validating data on the server instead of trusting the frontend, saving state in localStorage, CORS across two hosts, and auto-deploying with GitHub Actions.",
     "category": "Web",
-    "gallery": [
-      [
-        "/assets/projects/tapdish-shot.webp",
-        "The live menu"
-      ]
-    ]
+    "gallery": [],
+    "image": "/assets/projects/tapdish-shot.webp"
   },
   {
     "slug": "non-linear-thinkers",
@@ -252,7 +206,9 @@
     "stuck": "",
     "learned": "",
     "category": "Web",
-    "live": "https://nonlinearthinkers.senvor.dev"
+    "live": "https://nonlinearthinkers.senvor.dev",
+    "gallery": [],
+    "image": "/assets/projects/non-linear-thinkers-shot.webp"
   },
   {
     "slug": "evogen",
@@ -270,13 +226,9 @@
     "stuck": "",
     "learned": "",
     "category": "Game",
-    "gallery": [
-      [
-        "/assets/projects/evogen-player.webp",
-        "Player sprite sheet"
-      ]
-    ],
-    "live": "https://evogen.senvor.dev"
+    "gallery": [],
+    "live": "https://evogen.senvor.dev",
+    "image": "/assets/projects/evogen-player.webp"
   },
   {
     "slug": "ember",

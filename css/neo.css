@@ -80,7 +80,6 @@ nav a.active::after,.more-btn.active::after{display:none}
   .proj:hover::before,.clinks a:hover::before{opacity:1}
 }
 .proj .media{border-radius:20px;border:1px solid var(--line)}
-.media.px{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 .proj .links a:first-child{color:var(--gold-text)}
 .proj .tag,.proj .status{border-radius:999px}
 

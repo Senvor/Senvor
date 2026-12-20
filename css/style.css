@@ -232,8 +232,12 @@ a.pill:hover{color:var(--ink)}
 .media{position:relative;aspect-ratio:1.618/1;border-radius:var(--r-md);border:0;background:var(--card);overflow:hidden}
 .media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;padding:var(--s4) var(--s5);transition:transform .3s ease}
 @media (hover:hover){.proj:hover .media img{transform:scale(1.02)}}
-.media.px{background:#171717}
-.media.px img{padding:0;object-fit:cover;image-rendering:pixelated}
+.media.shot img{padding:0;object-fit:cover;object-position:top}
+.media.soon{display:grid;place-items:center;background:var(--card)}
+.media.soon .soon-art{position:absolute;inset:0;width:100%;height:100%}
+.media.soon b{position:relative;margin-bottom:22%;font:700 clamp(18px,3vw,26px) var(--display);color:var(--ink)}
+.ideas-h{margin:var(--s8) 0 0;font:700 28px var(--display)}
+.ideas{margin-top:var(--s5)}
 .proj .body{display:grid;gap:var(--s2);padding:0}
 .ptop{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
 .proj h3{font-size:var(--t-lg)}
