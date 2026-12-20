@@ -95,7 +95,28 @@
     "learned": "",
     "category": "Hardware",
     "image": "/assets/projects/marbew-render.webp",
-    "gallery": []
+    "gallery": [
+      [
+        "/assets/projects/marbew-front.webp",
+        "Front view of the full run"
+      ],
+      [
+        "/assets/projects/marbew-isometric.webp",
+        "Isometric view"
+      ],
+      [
+        "/assets/projects/marbew-funnel.webp",
+        "Funnel and tower"
+      ],
+      [
+        "/assets/projects/marbew-spiral.webp",
+        "Double helix spiral"
+      ],
+      [
+        "/assets/projects/marbew-joint.webp",
+        "Track joint with press-fit pegs"
+      ]
+    ]
   },
   {
     "slug": "obsidian",
