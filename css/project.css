@@ -125,9 +125,9 @@
 }
 /* coming soon: barricade, cones and hazard tape, no picture yet */
 .pj-hero.soon{position:relative;display:grid;place-items:center;align-content:center;gap:4px;background:var(--card);text-align:center}
-.pj-hero.soon .soon-art{display:block;width:100%;aspect-ratio:12/5;border-radius:4px}
-.pj-hero.soon b{position:absolute;left:0;right:0;top:46%;font:700 clamp(22px,5vw,44px) var(--display);color:var(--ink);transform:translateY(-190%)}
-.pj-hero.soon small{position:absolute;left:0;right:0;bottom:22%;color:var(--soft);font-size:13px}
+.pj-hero.soon .soon-art{display:block;width:100%;aspect-ratio:16/7;border-radius:6px}
+.pj-hero.soon b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pj-hero.soon small{display:block;padding-top:8px;color:var(--soft);font-size:13px}
 .pj-cards .tile.soon{position:relative;padding:0;overflow:hidden;background:var(--card)}
 .pj-cards .tile.soon .soon-art{width:100%;height:100%}
 .pj-cards .tile.soon b{position:absolute;top:18%;left:0;right:0;font:700 16px var(--display);color:var(--ink)}

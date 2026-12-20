@@ -148,7 +148,7 @@
     "category": "Web",
     "live": "https://soundgalaxy.senvor.dev",
     "gallery": [],
-    "image": "/assets/projects/sound-galaxy-shot.webp"
+    "image": "/assets/projects/sound-galaxy-zoom.webp"
   },
   {
     "slug": "particle-physics",
@@ -167,7 +167,7 @@
     "category": "Web",
     "live": "https://particlephysics.senvor.dev",
     "gallery": [],
-    "image": "/assets/projects/particle-physics-shot.webp"
+    "image": "/assets/projects/particle-physics-zoom.webp"
   },
   {
     "slug": "cockroach-janta-party",
@@ -186,7 +186,7 @@
     "learned": "Advanced CSS layouts, responsive design techniques, visual storytelling through UI, and some JavaScript.",
     "category": "Web",
     "live": "https://cockroachjantaparty.senvor.dev",
-    "image": "/assets/projects/cjp-hero.webp",
+    "image": "/assets/projects/cjp-logo.webp",
     "gallery": []
   },
   {
@@ -209,7 +209,7 @@
     "learned": "Building a REST API with Express, validating data on the server instead of trusting the frontend, saving state in localStorage, CORS across two hosts, and auto-deploying with GitHub Actions.",
     "category": "Web",
     "gallery": [],
-    "image": "/assets/projects/tapdish-shot.webp"
+    "image": "/assets/projects/tapdish-logo.webp"
   },
   {
     "slug": "non-linear-thinkers",
@@ -229,7 +229,7 @@
     "category": "Web",
     "live": "https://nonlinearthinkers.senvor.dev",
     "gallery": [],
-    "image": "/assets/projects/non-linear-thinkers-shot.webp"
+    "image": "/assets/projects/non-linear-thinkers-card.webp"
   },
   {
     "slug": "evogen",
@@ -249,7 +249,7 @@
     "category": "Game",
     "gallery": [],
     "live": "https://evogen.senvor.dev",
-    "image": "/assets/projects/evogen-player.webp"
+    "image": "/assets/projects/evogen-character.webp"
   },
   {
     "slug": "ember",
@@ -268,7 +268,7 @@
       "Kotlin",
       "Jetpack Compose"
     ],
-    "image": "/assets/projects/ember-shot.webp",
+    "image": "/assets/projects/ember-logo.webp",
     "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, and in v1.3.5, playlist search: find any YouTube Music playlist, then play it, shuffle it or save it to your library, on Android and Windows.",
     "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
     "learned": "",
@@ -288,7 +288,7 @@
       "PowerShell",
       "Microsoft.VisualBasic"
     ],
-    "image": "/assets/projects/purge-shot.webp",
+    "image": "/assets/projects/purge-logo.webp",
     "built": "A single .bat file for Windows 10 and 11 that frees up space in one double-click. No installer, no account, nothing running in the background. It empties the Temp folders, C:\\Windows\\Temp, crash dumps and the DirectX shader cache, then goes through every other drive (D:, E:...) and clears its \\Temp and \\tmp folders. Other drives' Recycle Bins only get emptied if you say yes. After that it scans AppData, ProgramData and Program Files on every drive for folders over 50 MB that don't match anything still installed, and lets you pick which ones go. Anything you pick goes to the Recycle Bin, so you can always get it back, and it never touches your personal files or the registry. At the end it shows how much space you got back on each drive, and in total. I made it because my old PC kept running out of space, mostly from junk left by apps I'd uninstalled months ago, and the usual cleaner apps are full of ads or want you to pay.",
     "stuck": "",
     "learned": "",

@@ -67,6 +67,7 @@
   var run = function (it) {
     close(); if (it.f) return it.f();
     if (it.u.charAt(0) === "#") { var el = document.querySelector(it.u); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); history.replaceState(null, "", it.u); }
+    else if (/^https?:/.test(it.u) && new URL(it.u).origin !== location.origin) window.open(it.u, "_blank", "noopener");
     else location.href = it.u;
   };
   if (kb) { kb.addEventListener("click", open); var kd = kb.querySelector("kbd"); if (kd && !/Mac|iPhone|iPad/.test(navigator.platform)) kd.textContent = "Ctrl K"; }
