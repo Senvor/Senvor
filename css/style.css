@@ -236,8 +236,6 @@ a.pill:hover{color:var(--ink)}
 .media.soon{display:grid;place-items:center;background:var(--card)}
 .media.soon .soon-art{position:absolute;inset:0;width:100%;height:100%}
 .media.soon b{position:relative;margin-bottom:22%;font:700 clamp(18px,3vw,26px) var(--display);color:var(--ink)}
-.ideas-h{margin:var(--s8) 0 0;font:700 28px var(--display)}
-.ideas{margin-top:var(--s5)}
 .proj .body{display:grid;gap:var(--s2);padding:0}
 .ptop{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
 .proj h3{font-size:var(--t-lg)}
