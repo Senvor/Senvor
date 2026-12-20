@@ -163,6 +163,12 @@
     for (var k2 = 1; k2 < S.path.length; k2++) { var L2 = Math.hypot(S.path[k2][0] - S.path[k2 - 1][0], S.path[k2][1] - S.path[k2 - 1][1]); S.seg.push(L2); S.len += L2; }
     S.ms = []; for (var m = 0; m < 6; m++) S.ms.push({ s: m * S.len / 6, v: 30 + m * 5, c: "hsl(" + Math.round(m * 60) + " 80% 62%)", r: 3, tr: [] });
     S.laps = 0; S.flash = 0;
+  } else if (kind === "jumps") {
+    // Non-Linear Thinkers: blue students march in single file along one straight line, while an orange
+    // thinker hops between scattered ideas in any order, linking them up as it goes.
+    S.nodes = [[34, 22], [78, 14], [122, 30], [168, 16], [206, 34], [58, 50], [104, 56], [150, 52], [196, 60]].map(function (n) { return { x: n[0], y: n[1], glow: 0 }; });
+    S.at = 0; S.to = 3; S.hop = 0; S.links = []; S.n = 0; S.flash = 0; S.trail = [];
+    S.march = []; for (var m2 = 0; m2 < 12; m2++) S.march.push(m2 * 22);
   } else if (kind === "life") {
     S.cw = 60; S.ch = 25; S.g = []; for (var z = 0; z < S.cw * S.ch; z++) S.g.push(Math.random() < .3 ? 1 : 0); S.acc = 0;
   }
@@ -345,6 +351,28 @@
       });
       if (S.flash > 0) S.flash -= dt;
       x.globalAlpha = .9; x.fillStyle = S.flash > 0 ? "#fff" : "#7cf29a"; x.font = "7px monospace"; x.textAlign = "right"; x.fillText("LAPS " + S.laps, 224, 10);
+    } else if (kind === "jumps") {
+      var line2 = function (A, B, c, al) { x.globalAlpha = al; x.fillStyle = c; var L = Math.max(Math.abs(B.x - A.x), Math.abs(B.y - A.y)) || 1;
+        for (var q = 0; q <= L; q += 2) x.fillRect(Math.round(A.x + (B.x - A.x) * q / L), Math.round(A.y + (B.y - A.y) * q / L), 1, 1); };
+      // the straight line everyone is told to walk
+      x.globalAlpha = 1; x.fillStyle = "#1b2a3a"; x.fillRect(0, 84, W, 1);
+      for (var lx2 = -((t * 18) % 6); lx2 < W; lx2 += 6) { x.fillStyle = "#2f6fa8"; x.fillRect(Math.round(lx2), 84, 3, 1); }
+      for (var mi = 0; mi < S.march.length; mi++) { S.march[mi] += 18 * dt; if (S.march[mi] > W + 6) S.march[mi] -= S.march.length * 22;
+        var bob = Math.sin(t * 9 + mi) > 0 ? 1 : 0; disc(S.march[mi], 80 - bob, 2, SKY, .9); }
+      // links made so far fade slowly; the whole web flashes when it's complete
+      S.links.forEach(function (k) { line2(S.nodes[k[0]], S.nodes[k[1]], AMB, (S.flash > 0 ? .9 : .45) * Math.min(1, k[2])); });
+      S.nodes.forEach(function (n) { if (n.glow > 0) n.glow -= dt; disc(n.x, n.y, 2.5, n.glow > 0 ? AMB : "#3a3f4a", 1); if (n.glow > 0) disc(n.x, n.y, 5, AMB, .25 * n.glow / .5); px(n.x, n.y, "#fff", .8); });
+      // the thinker: an arc from idea to idea, never in order
+      S.hop += dt / .7; var A2 = S.nodes[S.at], B2 = S.nodes[S.to];
+      if (S.hop >= 1) { S.hop = 0; B2.glow = .5; S.links.push([S.at, S.to, 1]); S.n++; S.at = S.to;
+        do { S.to = Math.floor(R(0, S.nodes.length)); } while (S.to === S.at);
+        if (S.links.length >= 10) { S.flash = .6; } A2 = S.nodes[S.at]; B2 = S.nodes[S.to]; }
+      if (S.flash > 0) { S.flash -= dt; if (S.flash <= 0) S.links = []; }
+      var hx3 = A2.x + (B2.x - A2.x) * S.hop, hy3 = A2.y + (B2.y - A2.y) * S.hop - Math.sin(S.hop * Math.PI) * 14;
+      S.trail.push([hx3, hy3]); if (S.trail.length > 10) S.trail.shift();
+      S.trail.forEach(function (q4, qi) { px(q4[0], q4[1], AMB, qi / 14); });
+      disc(hx3, hy3, 4, AMB, .2); disc(hx3, hy3, 2.5, AMB, 1); px(hx3 - 1, hy3 - 1, "#fff", 1);
+      x.globalAlpha = .9; x.fillStyle = S.flash > 0 ? "#fff" : AMB; x.font = "7px monospace"; x.textAlign = "right"; x.fillText("LINKS " + S.n, W - 6, 10);
     } else if (kind === "life") {
       S.acc += dt; if (S.acc > .18) { S.acc = 0; var n = S.g.slice(), cw = S.cw, ch = S.ch;
         for (var yy2 = 0; yy2 < ch; yy2++) for (var xx2 = 0; xx2 < cw; xx2++) { var c = 0;

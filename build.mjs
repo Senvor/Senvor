@@ -11,7 +11,7 @@ const esc = (s) =>
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Which animated pixel hero a project without a photo gets.
 // Per-slug overrides first, so Tapdish keeps its food art and Sound Galaxy its sound art.
-const ART_BY_SLUG = { "pocket-gravity-lab": "orbit", marbew: "marbles", obsidian: "keys", tapdish: "food", "sound-galaxy": "sound", "cockroach-janta-party": "roach" };
+const ART_BY_SLUG = { "pocket-gravity-lab": "orbit", marbew: "marbles", obsidian: "keys", tapdish: "food", "sound-galaxy": "sound", "cockroach-janta-party": "roach", "non-linear-thinkers": "jumps" };
 const art = (p) => ART_BY_SLUG[p.slug]
   ?? (p.category === "Web" ? "particles" : p.category === "Game" ? "life" : "pcb");
 // Projects that keep their photo for cards but get an animated hero on their page.
