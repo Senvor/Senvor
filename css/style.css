@@ -256,7 +256,7 @@ a.pill:hover{color:var(--ink)}
 .links a::after{content:" ↗";font-size:11px;opacity:.6}
 .links a:first-child::after{content:" →"}
 .links a:hover{color:var(--amber-text)}
-.proj.next .media{opacity:.8}
+
 
 /* DevRuler converter (attached to the DevRuler card; hidden until script.js runs) */
 .conv{padding:var(--s3) 0 0;border-top:1px solid var(--line)}
