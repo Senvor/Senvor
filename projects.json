@@ -62,21 +62,149 @@
     ]
   },
   {
-    "slug": "pocket-gravity-lab",
-    "og": "/assets/og/pocket-gravity-lab.jpg",
-    "title": "Pocket Gravity Lab",
-    "status": "in progress",
-    "repo": "Pocket-Gravity-Lab",
-    "tagline": "A portable physics lab for exploring gravity and orbital mechanics through real-time simulations and physical controls.",
+    "slug": "tapdish",
+    "og": "/assets/og/tapdish.jpg",
+    "title": "Tapdish",
+    "status": "",
+    "repo": "Tapdish",
+    "live": "https://tapdish.senvor.dev",
+    "tagline": "A food-ordering web app with a 90-dish menu, a cart that remembers you, and a real backend that takes your order.",
     "stack": [
-      "KiCad",
-      "C++",
-      "Teensy 4.1"
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "Express"
     ],
-    "built": "Early days. The goal is a portable, interactive physics lab for exploring gravity and orbital mechanics: real-time simulations, physical controls, and embedded hardware, written in C++ for the Teensy 4.1. The KiCad project is set up and the schematic is started, with a Waveshare 2.4\" LCD and the Teensy 4.1 placed. PCB layout and firmware come next.",
+    "built": "An online ordering site for a restaurant with 90 dishes across 6 categories: starters, burgers and wraps, pizza and pasta, Indian mains, breads and sides, and desserts and drinks. Tap dishes into a slide-in cart that saves itself in your browser, then check out and get an order number back. Orders go to a small Express server that looks up every price itself, so nobody can edit the page for a $0 pizza, and the restaurant sees them in an admin-locked orders view. Frontend on GitHub Pages, backend on Render. Made for Pixl's Order Up trial.",
+    "stuck": "",
+    "learned": "Building a REST API with Express, validating data on the server instead of trusting the frontend, saving state in localStorage, CORS across two hosts, and auto-deploying with GitHub Actions.",
+    "category": "Web",
+    "gallery": [],
+    "image": "/assets/projects/tapdish-logo.webp"
+  },
+  {
+    "slug": "ember",
+    "og": "/assets/og/ember.jpg",
+    "title": "Ember",
+    "status": "",
+    "repo": "Ember",
+    "tagline": "A free, lightweight YouTube Music player for old PCs and Android phones.",
+    "stack": [
+      "Python",
+      "Tkinter",
+      "mpv",
+      "yt-dlp",
+      "ytmusicapi",
+      "PyInstaller",
+      "Kotlin",
+      "Jetpack Compose"
+    ],
+    "image": "/assets/projects/ember-logo.webp",
+    "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, and in v1.3.5, playlist search: find any YouTube Music playlist, then play it, shuffle it or save it to your library, on Android and Windows.",
+    "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
+    "learned": "",
+    "category": "App",
+    "gallery": [],
+    "live": "https://ember.senvor.dev"
+  },
+  {
+    "slug": "non-linear-thinkers",
+    "og": "/assets/og/non-linear-thinkers.jpg",
+    "title": "Non-Linear Thinkers",
+    "status": "",
+    "repo": "non-linear-thinkers",
+    "tagline": "An explorable essay on why India's education system is so bad for non-linear thinkers.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "built": "An interactive explorable that asks why India's education system is so bad for non-linear thinkers: a scrollable essay about how exam-first schooling treats minds that think in jumps, links and side quests, with small simulations you can play with along the way. Plain HTML, CSS and JavaScript on GitHub Pages, one file per simulation.",
     "stuck": "",
     "learned": "",
-    "category": "Hardware"
+    "category": "Web",
+    "live": "https://nonlinearthinkers.senvor.dev",
+    "gallery": [],
+    "image": "/assets/projects/non-linear-thinkers-card.webp"
+  },
+  {
+    "slug": "purge",
+    "og": "/assets/og/purge.jpg",
+    "title": "Purge",
+    "status": "",
+    "repo": "Purge",
+    "tagline": "One script that clears junk from every drive on your Windows PC.",
+    "stack": [
+      "Batch",
+      "PowerShell",
+      "Microsoft.VisualBasic"
+    ],
+    "image": "/assets/projects/purge-logo.webp",
+    "built": "A single .bat file for Windows 10 and 11 that frees up space in one double-click. No installer, no account, nothing running in the background. It empties the Temp folders, C:\\Windows\\Temp, crash dumps and the DirectX shader cache, then goes through every other drive (D:, E:...) and clears its \\Temp and \\tmp folders. Other drives' Recycle Bins only get emptied if you say yes. After that it scans AppData, ProgramData and Program Files on every drive for folders over 50 MB that don't match anything still installed, and lets you pick which ones go. Anything you pick goes to the Recycle Bin, so you can always get it back, and it never touches your personal files or the registry. At the end it shows how much space you got back on each drive, and in total. I made it because my old PC kept running out of space, mostly from junk left by apps I'd uninstalled months ago, and the usual cleaner apps are full of ads or want you to pay.",
+    "stuck": "",
+    "learned": "",
+    "category": "App",
+    "gallery": [],
+    "live": "https://purge.senvor.dev"
+  },
+  {
+    "slug": "cockroach-janta-party",
+    "og": "/assets/og/cockroach-janta-party.jpg",
+    "title": "Cockroach Janta Party",
+    "status": "",
+    "repo": "Cockroach-Janta-Party",
+    "tagline": "An informational site about the CJP movement.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JS"
+    ],
+    "built": "A responsive archive site for the Cockroach Janta Party, an internet-born youth movement in India, with official website and petition links. I went for a papery, aesthetic look instead of a typical modern site.",
+    "stuck": "",
+    "learned": "Advanced CSS layouts, responsive design techniques, visual storytelling through UI, and some JavaScript.",
+    "category": "Web",
+    "live": "https://cockroachjantaparty.senvor.dev",
+    "image": "/assets/projects/cjp-logo.webp",
+    "gallery": []
+  },
+  {
+    "slug": "sound-galaxy",
+    "og": "/assets/og/sound-galaxy.jpg",
+    "title": "Sound Galaxy",
+    "status": "",
+    "repo": "Sound-Galaxy",
+    "tagline": "Turns microphone input into a moving galaxy of particles in real time.",
+    "stack": [
+      "HTML",
+      "JavaScript"
+    ],
+    "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following a Sound Galaxy workshop.",
+    "stuck": "",
+    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
+    "category": "Web",
+    "live": "https://soundgalaxy.senvor.dev",
+    "gallery": [],
+    "image": "/assets/projects/sound-galaxy-zoom.webp"
+  },
+  {
+    "slug": "particle-physics",
+    "og": "/assets/og/particle-physics.jpg",
+    "title": "Particle Physics",
+    "status": "",
+    "repo": "Particle-Physics",
+    "tagline": "A gravity simulation where particles pull on each other like tiny planets.",
+    "stack": [
+      "p5.js",
+      "JavaScript"
+    ],
+    "built": "A gravity simulation in p5.js where every particle pulls on every other one based on mass and distance, so they sling each other around and form little chaotic solar systems in the browser. Built by following a Particle Physics workshop.",
+    "stuck": "",
+    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
+    "category": "Web",
+    "live": "https://particlephysics.senvor.dev",
+    "gallery": [],
+    "image": "/assets/projects/particle-physics-zoom.webp"
   },
   {
     "slug": "marbew",
@@ -119,119 +247,6 @@
     ]
   },
   {
-    "slug": "obsidian",
-    "og": "/assets/og/obsidian.jpg",
-    "title": "Obsidian",
-    "status": "up next",
-    "repo": "Obsidian",
-    "tagline": "An obsidian-themed keyboard project. Planned, not started yet.",
-    "stack": [],
-    "built": "An obsidian-themed custom mechanical keyboard. Planned, not started yet.",
-    "stuck": "",
-    "learned": "",
-    "category": "Hardware"
-  },
-  {
-    "slug": "sound-galaxy",
-    "og": "/assets/og/sound-galaxy.jpg",
-    "title": "Sound Galaxy",
-    "status": "",
-    "repo": "Sound-Galaxy",
-    "tagline": "Turns microphone input into a moving galaxy of particles in real time.",
-    "stack": [
-      "HTML",
-      "JavaScript"
-    ],
-    "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following a Sound Galaxy workshop.",
-    "stuck": "",
-    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
-    "category": "Web",
-    "live": "https://soundgalaxy.senvor.dev",
-    "gallery": [],
-    "image": "/assets/projects/sound-galaxy-zoom.webp"
-  },
-  {
-    "slug": "particle-physics",
-    "og": "/assets/og/particle-physics.jpg",
-    "title": "Particle Physics",
-    "status": "",
-    "repo": "Particle-Physics",
-    "tagline": "A gravity simulation where particles pull on each other like tiny planets.",
-    "stack": [
-      "p5.js",
-      "JavaScript"
-    ],
-    "built": "A gravity simulation in p5.js where every particle pulls on every other one based on mass and distance, so they sling each other around and form little chaotic solar systems in the browser. Built by following a Particle Physics workshop.",
-    "stuck": "",
-    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
-    "category": "Web",
-    "live": "https://particlephysics.senvor.dev",
-    "gallery": [],
-    "image": "/assets/projects/particle-physics-zoom.webp"
-  },
-  {
-    "slug": "cockroach-janta-party",
-    "og": "/assets/og/cockroach-janta-party.jpg",
-    "title": "Cockroach Janta Party",
-    "status": "",
-    "repo": "Cockroach-Janta-Party",
-    "tagline": "An informational site about the CJP movement.",
-    "stack": [
-      "HTML",
-      "CSS",
-      "JS"
-    ],
-    "built": "A responsive archive site for the Cockroach Janta Party, an internet-born youth movement in India, with official website and petition links. I went for a papery, aesthetic look instead of a typical modern site.",
-    "stuck": "",
-    "learned": "Advanced CSS layouts, responsive design techniques, visual storytelling through UI, and some JavaScript.",
-    "category": "Web",
-    "live": "https://cockroachjantaparty.senvor.dev",
-    "image": "/assets/projects/cjp-logo.webp",
-    "gallery": []
-  },
-  {
-    "slug": "tapdish",
-    "og": "/assets/og/tapdish.jpg",
-    "title": "Tapdish",
-    "status": "",
-    "repo": "Tapdish",
-    "live": "https://tapdish.senvor.dev",
-    "tagline": "A food-ordering web app with a 90-dish menu, a cart that remembers you, and a real backend that takes your order.",
-    "stack": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Node.js",
-      "Express"
-    ],
-    "built": "An online ordering site for a restaurant with 90 dishes across 6 categories: starters, burgers and wraps, pizza and pasta, Indian mains, breads and sides, and desserts and drinks. Tap dishes into a slide-in cart that saves itself in your browser, then check out and get an order number back. Orders go to a small Express server that looks up every price itself, so nobody can edit the page for a $0 pizza, and the restaurant sees them in an admin-locked orders view. Frontend on GitHub Pages, backend on Render. Made for Pixl's Order Up trial.",
-    "stuck": "",
-    "learned": "Building a REST API with Express, validating data on the server instead of trusting the frontend, saving state in localStorage, CORS across two hosts, and auto-deploying with GitHub Actions.",
-    "category": "Web",
-    "gallery": [],
-    "image": "/assets/projects/tapdish-logo.webp"
-  },
-  {
-    "slug": "non-linear-thinkers",
-    "og": "/assets/og/non-linear-thinkers.jpg",
-    "title": "Non-Linear Thinkers",
-    "status": "",
-    "repo": "non-linear-thinkers",
-    "tagline": "An explorable essay on why India's education system is so bad for non-linear thinkers.",
-    "stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "built": "An interactive explorable that asks why India's education system is so bad for non-linear thinkers: a scrollable essay about how exam-first schooling treats minds that think in jumps, links and side quests, with small simulations you can play with along the way. Plain HTML, CSS and JavaScript on GitHub Pages, one file per simulation.",
-    "stuck": "",
-    "learned": "",
-    "category": "Web",
-    "live": "https://nonlinearthinkers.senvor.dev",
-    "gallery": [],
-    "image": "/assets/projects/non-linear-thinkers-card.webp"
-  },
-  {
     "slug": "evogen",
     "og": "/assets/og/evogen.jpg",
     "title": "EvoGen",
@@ -252,48 +267,33 @@
     "image": "/assets/projects/evogen-character.webp"
   },
   {
-    "slug": "ember",
-    "og": "/assets/og/ember.jpg",
-    "title": "Ember",
-    "status": "",
-    "repo": "Ember",
-    "tagline": "A free, lightweight YouTube Music player for old PCs and Android phones.",
+    "slug": "pocket-gravity-lab",
+    "og": "/assets/og/pocket-gravity-lab.jpg",
+    "title": "Pocket Gravity Lab",
+    "status": "in progress",
+    "repo": "Pocket-Gravity-Lab",
+    "tagline": "A portable physics lab for exploring gravity and orbital mechanics through real-time simulations and physical controls.",
     "stack": [
-      "Python",
-      "Tkinter",
-      "mpv",
-      "yt-dlp",
-      "ytmusicapi",
-      "PyInstaller",
-      "Kotlin",
-      "Jetpack Compose"
+      "KiCad",
+      "C++",
+      "Teensy 4.1"
     ],
-    "image": "/assets/projects/ember-logo.webp",
-    "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, and in v1.3.5, playlist search: find any YouTube Music playlist, then play it, shuffle it or save it to your library, on Android and Windows.",
-    "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
-    "learned": "",
-    "category": "App",
-    "gallery": [],
-    "live": "https://ember.senvor.dev"
-  },
-  {
-    "slug": "purge",
-    "og": "/assets/og/purge.jpg",
-    "title": "Purge",
-    "status": "",
-    "repo": "Purge",
-    "tagline": "One script that clears junk from every drive on your Windows PC.",
-    "stack": [
-      "Batch",
-      "PowerShell",
-      "Microsoft.VisualBasic"
-    ],
-    "image": "/assets/projects/purge-logo.webp",
-    "built": "A single .bat file for Windows 10 and 11 that frees up space in one double-click. No installer, no account, nothing running in the background. It empties the Temp folders, C:\\Windows\\Temp, crash dumps and the DirectX shader cache, then goes through every other drive (D:, E:...) and clears its \\Temp and \\tmp folders. Other drives' Recycle Bins only get emptied if you say yes. After that it scans AppData, ProgramData and Program Files on every drive for folders over 50 MB that don't match anything still installed, and lets you pick which ones go. Anything you pick goes to the Recycle Bin, so you can always get it back, and it never touches your personal files or the registry. At the end it shows how much space you got back on each drive, and in total. I made it because my old PC kept running out of space, mostly from junk left by apps I'd uninstalled months ago, and the usual cleaner apps are full of ads or want you to pay.",
+    "built": "Early days. The goal is a portable, interactive physics lab for exploring gravity and orbital mechanics: real-time simulations, physical controls, and embedded hardware, written in C++ for the Teensy 4.1. The KiCad project is set up and the schematic is started, with a Waveshare 2.4\" LCD and the Teensy 4.1 placed. PCB layout and firmware come next.",
     "stuck": "",
     "learned": "",
-    "category": "App",
-    "gallery": [],
-    "live": "https://purge.senvor.dev"
+    "category": "Hardware"
+  },
+  {
+    "slug": "obsidian",
+    "og": "/assets/og/obsidian.jpg",
+    "title": "Obsidian",
+    "status": "up next",
+    "repo": "Obsidian",
+    "tagline": "An obsidian-themed keyboard project. Planned, not started yet.",
+    "stack": [],
+    "built": "An obsidian-themed custom mechanical keyboard. Planned, not started yet.",
+    "stuck": "",
+    "learned": "",
+    "category": "Hardware"
   }
 ]
