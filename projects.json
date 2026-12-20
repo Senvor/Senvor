@@ -209,23 +209,24 @@
     "gallery": []
   },
   {
-    "slug": "sound-galaxy",
-    "og": "/assets/og/sound-galaxy.jpg",
-    "title": "Sound Galaxy",
-    "status": "",
-    "repo": "Sound-Galaxy",
-    "tagline": "Turns microphone input into a moving galaxy of particles in real time.",
+    "slug": "evogen",
+    "og": "/assets/og/evogen.jpg",
+    "title": "EvoGen",
+    "status": "in progress",
+    "repo": "EvoGen",
+    "tagline": "Generational life-sim where inheritance replaces respawning.",
     "stack": [
-      "HTML",
-      "JavaScript"
+      "Godot Engine",
+      "GDScript",
+      "Aseprite"
     ],
-    "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following a Sound Galaxy workshop.",
+    "built": "A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. It now has its own site at evogen.senvor.dev where you can play it in the browser, on a computer or a phone (a floating joystick, a big G button and full screen on mobile), next to a minimap of the world with its landmarks, a live character demo, the family tree, the bloodline rules and a devlog. There's also a tiny version in the Bloodline demo on my homepage.",
     "stuck": "",
-    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
-    "category": "Web",
-    "live": "https://soundgalaxy.senvor.dev",
+    "learned": "",
+    "category": "Game",
     "gallery": [],
-    "image": "/assets/projects/sound-galaxy-zoom.webp"
+    "live": "https://evogen.senvor.dev",
+    "image": "/assets/projects/evogen-character.webp"
   },
   {
     "slug": "particle-physics",
@@ -247,24 +248,23 @@
     "image": "/assets/projects/particle-physics-zoom.webp"
   },
   {
-    "slug": "evogen",
-    "og": "/assets/og/evogen.jpg",
-    "title": "EvoGen",
-    "status": "in progress",
-    "repo": "EvoGen",
-    "tagline": "Generational life-sim where inheritance replaces respawning.",
+    "slug": "sound-galaxy",
+    "og": "/assets/og/sound-galaxy.jpg",
+    "title": "Sound Galaxy",
+    "status": "",
+    "repo": "Sound-Galaxy",
+    "tagline": "Turns microphone input into a moving galaxy of particles in real time.",
     "stack": [
-      "Godot Engine",
-      "GDScript",
-      "Aseprite"
+      "HTML",
+      "JavaScript"
     ],
-    "built": "A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. It now has its own site at evogen.senvor.dev where you can play it in the browser, on a computer or a phone (a floating joystick, a big G button and full screen on mobile), next to a minimap of the world with its landmarks, a live character demo, the family tree, the bloodline rules and a devlog. There's also a tiny version in the Bloodline demo on my homepage.",
+    "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following a Sound Galaxy workshop.",
     "stuck": "",
-    "learned": "",
-    "category": "Game",
+    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
+    "category": "Web",
+    "live": "https://soundgalaxy.senvor.dev",
     "gallery": [],
-    "live": "https://evogen.senvor.dev",
-    "image": "/assets/projects/evogen-character.webp"
+    "image": "/assets/projects/sound-galaxy-zoom.webp"
   },
   {
     "slug": "pocket-gravity-lab",
