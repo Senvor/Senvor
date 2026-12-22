@@ -16,10 +16,14 @@
     ],
     "image": "/assets/projects/starbie-render.webp",
     "built": "A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom star-shaped PCB around the XIAO ESP32-C3. You tilt it to steer a radial menu (nap, play, feed, pet) with the MPU6050, shake it to play, and press two Gateron Milky Yellow Pro switches to pick actions or open the stats screen. An OLED shows the pet and its joy, energy and fullness bars, an RGB LED shows its mood, a DHT11 reads room temperature and humidity, and the stats are saved to flash so it remembers you after a reset. Schematic and PCB designed in KiCad, following a Week 1 PCB tutorial.",
-    "stuck": "",
+    "stuck": "The PCBs got mis-delivered to the wrong place first, and only reached me on Dec 20. I dropped the XIAO ESP32-C3 and MPU6050 in on pin headers for a quick test, but nothing happened yet: the firmware isn't flashed, and the 330Ω resistors and DHT11 are still on the way. Once they land I'll solder everything, push the code and test it.",
     "learned": "My second hardware project, so I pushed for something more interesting than the first one, and HalfLife gave me a reason to actually design, build and document it instead of leaving it as an idea.",
     "category": "Hardware",
     "gallery": [
+      [
+        "/assets/projects/starbie-pcb-photo.webp",
+        "The real board, first test fit"
+      ],
       [
         "/assets/projects/starbie-pcb.webp",
         "PCB layout in KiCad"
