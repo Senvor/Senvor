@@ -11,11 +11,11 @@ const esc = (s) =>
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Which animated pixel hero a project without a photo gets.
 // A construction sign for projects that aren't done yet: no picture until there is something real to show.
-const SOON = `<svg class="soon-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="ucStr" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" style="fill:var(--bg,#0f0f0f)"/><rect width="20" height="40" style="fill:var(--line,#2a2a2a)"/></pattern></defs><rect width="320" height="180" fill="url(#ucStr)"/><text x="160" y="90" dominant-baseline="central" text-anchor="middle" font-family="'Bricolage Grotesque',Inter,system-ui,sans-serif" font-weight="800" font-size="84" letter-spacing="4" style="fill:var(--ink,#ededed);fill-opacity:.07">SOON</text></svg>`;
+const soon = (id) => `<svg class="soon-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="soon-${id}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" style="fill:var(--bg,#0f0f0f)"/><rect width="20" height="40" style="fill:var(--line,#2a2a2a)"/></pattern></defs><rect width="320" height="180" fill="url(#soon-${id})"/><text x="160" y="90" dominant-baseline="central" text-anchor="middle" font-family="'Bricolage Grotesque',Inter,system-ui,sans-serif" font-weight="800" font-size="84" letter-spacing="4" style="fill:var(--ink,#ededed);fill-opacity:.07">SOON</text></svg>`;
 // Card picture: the project's own hero image (a render for hardware, a clean screenshot for software), or the sign.
 const cardMedia = (q) => q.image
   ? `<img src="${esc(q.image)}" alt="${esc(q.title)}"${q.category === "Hardware" ? "" : ' class="shot"'} loading="lazy" decoding="async">`
-  : `<span class="tile soon">${SOON}<b>Coming soon</b></span>`;
+  : `<span class="tile soon">${soon(esc(q.slug))}<b>Coming soon</b></span>`;
 const has = (v) => v && v.trim() && v.trim() !== "TODO";
 
 await Promise.all(projects.map((p, i) => {
@@ -39,7 +39,7 @@ await Promise.all(projects.map((p, i) => {
     actions,
     // Not done yet: a construction sign. Done: a clean picture of the project.
     hero: p.status || !p.image
-      ? `<div class="pj-hero soon" role="img" aria-label="Coming soon: ${esc(p.title)} is still being built">${SOON}<b>Coming soon</b><small>${p.status === "up next" ? "Just an idea so far" : "Still being built"}</small></div>`
+      ? `<div class="pj-hero soon" role="img" aria-label="Coming soon: ${esc(p.title)} is still being built">${soon(esc(p.slug))}<b>Coming soon</b><small>${p.status === "up next" ? "Just an idea so far" : "Still being built"}</small></div>`
       : `<figure class="pj-hero"><img src="${esc(p.image)}" alt="${esc(p.title)}" data-zoom></figure>`,
     statusText: esc(p.status ? p.status[0].toUpperCase() + p.status.slice(1) : "Shipped"),
     toolCount: p.stack.length ? String(p.stack.length) : "—",
