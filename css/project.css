@@ -128,6 +128,6 @@
 .pj-hero.soon .soon-art{display:block;width:100%;aspect-ratio:16/7;border-radius:6px}
 .pj-hero.soon b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pj-hero.soon small{display:block;padding-top:8px;color:var(--soft);font-size:13px}
-.pj-cards .tile.soon{position:relative;padding:0;overflow:hidden;background:var(--card)}
+.pj-cards .tile.soon{position:relative;padding:0;overflow:hidden;background:#0d0d0d}
 .pj-cards .tile.soon .soon-art{width:100%;height:100%}
-.pj-cards .tile.soon b{position:absolute;top:18%;left:0;right:0;font:700 16px var(--display);color:var(--ink)}
+.pj-cards .tile.soon b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
