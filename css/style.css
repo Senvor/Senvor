@@ -233,7 +233,7 @@ a.pill:hover{color:var(--ink)}
 .media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;padding:var(--s4) var(--s5);transition:transform .3s ease}
 @media (hover:hover){.proj:hover .media img{transform:scale(1.02)}}
 .media.shot img{padding:0;object-fit:cover;object-position:top}
-.media.soon{display:grid;place-items:center;background:#0d0d0d}
+.media.soon{display:grid;place-items:center;background:var(--bg)}
 .media.soon .soon-art{position:absolute;inset:0;width:100%;height:100%}
 .media.soon b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .proj .body{display:grid;gap:var(--s2);padding:0}
