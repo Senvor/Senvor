@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 
 const SITE = "https://senvor.dev";
 const FIVERR = "https://www.fiverr.com/senvor/build-a-responsive-website-for-your-business-or-portfolio";
@@ -84,9 +85,17 @@ await Promise.all(projects.map((p, i) => {
 }));
 
 // Sitemap for search engines.
-const lastmod = new Date().toISOString().slice(0, 10);
-const urls = [`${SITE}/`, ...projects.map((p) => `${SITE}/projects/${p.slug}/`)];
+// Each page's <lastmod> is the day its file last changed in git, so search engines
+// only recrawl pages that actually changed. Uncommitted edits count as today.
+const today = new Date().toISOString().slice(0, 10);
+const git = (...args) => { try { return execFileSync("git", args, { encoding: "utf8" }).trim(); } catch { return ""; } };
+const lastmodOf = (file) =>
+  git("status", "--porcelain", "--", file) ? today : (git("log", "-1", "--format=%cs", "--", file) || today);
+const pages = [
+  { url: `${SITE}/`, file: "index.html" },
+  ...projects.map((p) => ({ url: `${SITE}/projects/${p.slug}/`, file: `projects/${p.slug}/index.html` })),
+];
 await writeFile("sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+  pages.map(({ url, file }) => `  <url><loc>${url}</loc><lastmod>${lastmodOf(file)}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
 console.log(`Built ${projects.length} project pages + sitemap.xml`);
