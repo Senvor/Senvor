@@ -208,3 +208,14 @@ footer .foot{padding-bottom:max(var(--s7),calc(env(safe-area-inset-bottom) + var
   .projects:has(.conv[open]){align-items:start}
 }
 @media (min-width:768px) and (pointer:coarse){.proj .conv{--row:44px}}
+
+/* ===== The water drop beside the light/dark button: switches to the bottomless look (js/look.js) ===== */
+.look path{fill:var(--sky);fill-opacity:0;transition:fill-opacity .2s}
+.look:hover path,.look.busy path{fill-opacity:.9}
+.look.busy svg{animation:drip .45s ease-in-out infinite alternate}
+@keyframes drip{to{transform:translateY(3px) scale(.92,1.07)}}
+/* phones: the logo already goes home, so project pages drop their Home link like the home page does, and the drop fits */
+@media (max-width:600px){nav > a[href="/"]{display:none}}
+@media (max-width:380px){nav a,.more-btn{padding:6px 5px}.theme{width:34px}}
+@media (max-width:340px){.logo{font-size:17px}nav a,.more-btn{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.look.busy svg{animation:none}}
