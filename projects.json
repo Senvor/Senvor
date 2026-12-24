@@ -277,6 +277,27 @@
     "image": "/assets/projects/sound-galaxy-zoom.webp"
   },
   {
+    "slug": "nand-machine",
+    "og": "/assets/og/nand-machine.jpg",
+    "title": "Nand Machine",
+    "status": "",
+    "repo": "Nand-Machine",
+    "live": "https://nandmachine.senvor.dev",
+    "tagline": "A 16-bit computer built from 3,621 NAND gates, on a 3D board you can spin, zoom into and break.",
+    "stack": [
+      "JavaScript",
+      "three.js",
+      "Web Workers"
+    ],
+    "built": "A 16-bit computer simulated from 3,621 NAND gates and 124 flip-flops, shown as a 3D dev board in your browser. It plays Snake, draws fractals, burns fire and runs Conway's Life. Every piece of logic is made by one function, nand(a, b): the adder, shifter, multiplier, registers and decoder are built up from it, then sorted by depth and evaluated once per instruction. You can dive into the chip until single gates fill the screen, slow the clock to watch signals travel, fry a random gate to break the program, and write your own assembly for it. The computer runs in a web worker so the 3D view stays smooth.",
+    "stuck": "",
+    "learned": "",
+    "category": "Web",
+    "gallery": [],
+    "image": "/assets/projects/nand-machine-board.webp",
+    "shot": "/assets/projects/nand-machine-site.webp"
+  },
+  {
     "slug": "lemonade",
     "og": "/assets/og/lemonade.jpg",
     "title": "Lemonade",
