@@ -1,0 +1,172 @@
+/* The bottomless look. One idea on every page: a single piece of text, set as big as the screen allows, links in blue.
+   It is only switched on while the look is (js/look.js), and then the other stylesheets are off, so nothing here can touch the normal site.
+   Type: Tinos and Cousine, SIL Open Font License 1.1, see assets/fonts/OFL.txt. js/deep.js loads them. */
+html{height:100%;overflow:hidden;overscroll-behavior:none;background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;height:100%;overflow:hidden}
+body>:not(#deep){display:none!important}
+#deep{--ink:#000;--paper:#fff;--link:#0000ee;--line:#ccc;--side:clamp(16px,3.4vw,48px);--bar:52px;color-scheme:light;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--paper);color:var(--ink);font:18px/1.4 Tinos,"Times New Roman",Times,serif;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#deep.night{--ink:#fff;--paper:#000;--link:#9e9eff;--line:#444;color-scheme:dark}
+#deep *{box-sizing:border-box;min-width:0}
+#deep [hidden]{display:none}
+h1,h2,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font-size:1em;font-weight:700}
+img{max-width:100%;height:auto;display:block}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--link);text-decoration-thickness:.06em;text-underline-offset:.12em;text-decoration-skip-ink:none}
+a:hover{text-decoration-thickness:.12em}
+cite{font-style:normal}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The bar on top */
+#deep>header{position:absolute;inset:0 0 auto;z-index:4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;pointer-events:none;transition:opacity .5s}
+#deep>header>*{pointer-events:auto;background:var(--paper)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;min-height:52px;gap:0 clamp(12px,1.5vw,22px);padding:0 clamp(10px,2vw,28px) 0 var(--side)}
+header nav a{display:block;padding:12px 0;min-height:44px}
+header nav a[aria-current]{color:var(--ink);text-decoration:none}
+#tools{display:flex;gap:8px;padding:8px var(--side) 8px 10px}
+button{min-height:36px;padding:0 14px;border:1px solid var(--ink);border-radius:0;background:var(--paper);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button.icon{width:38px;padding:0;display:grid;place-items:center}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon[aria-pressed=true]:not(:hover){background:var(--paper);color:var(--ink)}
+.icon .full{fill:currentColor}
+.icon[aria-pressed=true] .off,.icon[aria-pressed=false] .on{display:none}
+.icon .sun,.night .icon .moon{display:none}
+.night .icon .sun{display:block}
+
+/* Every page. They lie on top of each other and one is up at a time. */
+.page{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;padding:var(--bar) var(--side) clamp(14px,2.4vh,28px);outline:0;visibility:hidden}
+.page.now{visibility:visible}
+.falling .page{visibility:hidden}
+.foot{display:flex;flex-wrap:wrap;flex-shrink:0;gap:18px 48px;justify-content:space-between;align-items:end;margin-top:auto}
+.says{max-width:36em}
+.says p+p{margin-top:.35em}
+.big{font-weight:700;line-height:.9;white-space:pre}
+.big a{text-decoration:none}
+.big a:hover{text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.07em}
+.big span{display:block}
+
+/* Home and Contact: one word */
+.home>.big,.contact>.big{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:.03em 0}
+#own{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+#mine{width:9.5em;height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper)}
+#ink{width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:0;background:var(--paper);cursor:pointer;-webkit-appearance:none;appearance:none}
+#ink::-webkit-color-swatch-wrapper{padding:5px}
+#ink::-webkit-color-swatch{border:0;border-radius:0}
+#ink::-moz-color-swatch{border:0;border-radius:0}
+@supports(-moz-appearance:none){#ink{padding:5px}}
+.links{columns:5 5.4em;column-gap:26px;max-width:36em}
+.links li{break-inside:avoid;line-height:1.55}
+.made{margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0}
+.acts button{min-height:44px}
+
+/* Work: every project, as big as they fit */
+.names{flex:1 0 auto;font-weight:700;font-size:clamp(34px,min(11.4vw,3.2vw + 5.4vh),190px);line-height:1.02;margin-left:-.02em}
+.names li{display:inline}
+.names a{text-decoration:none}
+.names a:hover,.names .on a{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.09em}
+.names sup{white-space:nowrap;font-size:1em;line-height:0;vertical-align:.44em;padding:0 .04em 0 .06em}
+.names small{font-weight:400;font-size:max(13px,.17em)}
+.names .what{display:none}
+#told{min-height:4.2em;max-width:46em}
+#told b{display:block}
+
+/* About: one paragraph */
+.tale{flex:1 0 auto;font-size:clamp(22px,2.4vw + 1.4vh,64px);line-height:1.17;margin-top:.15em}
+.tale img{float:left;width:3.36em;height:3.36em;margin:.18em .32em .1em 0}
+.three{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:start;margin-top:clamp(18px,3vh,34px)}
+.three p+p{margin-top:.35em}
+.days{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,12px);gap:2px;margin:7px 0 6px}
+.days i{aspect-ratio:1;background:color-mix(in srgb,var(--ink) 9%,var(--paper))}
+.days .l1{background:color-mix(in srgb,var(--ink) 32%,var(--paper))}.days .l2{background:color-mix(in srgb,var(--ink) 54%,var(--paper))}.days .l3{background:color-mix(in srgb,var(--ink) 76%,var(--paper))}.days .l4{background:var(--ink)}.days .off{background:none}
+
+/* A project */
+.project{display:block;padding-bottom:0}
+.project>.big{margin-top:.08em}
+.lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 64px;margin-top:clamp(18px,3.4vh,36px)}
+.lead .tag{font-size:clamp(24px,2.5vw,38px);line-height:1.2;max-width:24em}
+.lead .acts{margin-top:18px;font-size:20px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-content:start}
+.facts dt{font-weight:700}
+.hero{margin-top:clamp(26px,5vh,56px)}
+.hero img{max-height:86vh;width:auto}
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 48px;margin-top:clamp(36px,7vh,76px)}
+.part h2{font-size:22px;line-height:1.35}
+.part>div>p{font-size:22px;line-height:1.45;max-width:33em}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 28px;align-items:end}
+.shots button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shots img{width:100%}
+.shots figcaption{margin-top:8px}
+.demo iframe{display:block;border:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
+.stage{overflow:hidden;border:1px solid var(--ink)}
+.demo button{min-height:44px;margin-top:10px}
+.commits li{display:flex;gap:6px 18px;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.commits li:last-child{border-bottom:1px solid var(--line)}
+.commits span{flex:none}
+.line{margin-top:clamp(16px,2.6vh,26px)}
+.door{margin-top:clamp(56px,12vh,130px);padding-bottom:clamp(20px,4vh,40px)}
+.door .big{margin:.06em 0 .13em}
+.tree{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.tree button{padding:8px;background:none;color:inherit}
+.tree button:hover{background:none;color:inherit;outline:1px solid var(--ink)}
+.tree [aria-pressed=true]{outline:3px solid var(--link)!important}
+.tree canvas{display:block;width:80px;height:80px;image-rendering:pixelated}
+.convert{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:14px}
+.convert label{display:grid;gap:3px}
+.convert input,.convert select,.convert button{height:44px;padding:0 10px;border:1px solid var(--ink);border-radius:0;background:var(--paper)}
+.convert button{padding:0 16px}
+.convert button:hover{background:var(--ink)}
+.convert input{width:8em}
+.part>div>.answer{font-size:28px;margin-top:14px}
+.view{position:fixed;inset:0;display:grid;place-items:center;width:100%;height:100%;max-width:none;max-height:none;padding:16px;border:0;color:var(--ink);background:var(--paper)}
+.view:not([open]){display:none}
+.view img{max-width:100%;max-height:calc(100vh - 100px);object-fit:contain}
+.view form{position:absolute;right:var(--side);top:8px}
+
+/* The fall */
+#paper,#light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paper{z-index:0;visibility:hidden}
+.falling #paper{visibility:visible}
+#light{z-index:2}
+#how{display:none}
+.canfall #how{display:block}
+.falling{touch-action:none}
+.wet .now[data-drop=word]>.big,.wet .now[data-drop=word]{cursor:none}
+.wet .now .foot,.wet .now .foot *{cursor:auto}
+.wet .now .foot a,.wet .now .foot button,.wet .now .big a{cursor:pointer}
+#deep.pick{cursor:zoom-in}
+.quiet>header{opacity:0}
+.quiet>header:focus-within,.quiet>header:hover{opacity:1}
+#label{position:absolute;left:0;bottom:0;z-index:4;width:min(37rem,100%);padding:16px var(--side) clamp(8px,1.6vh,18px);background:var(--paper);background:color-mix(in srgb,var(--paper) 99.6%,transparent);font-size:clamp(18px,1.5vw,21px);line-height:1.35;transition:opacity .35s}
+#deep #label[hidden]{display:block;opacity:0;visibility:hidden}
+#tell{min-height:2.7em}
+#size{margin-top:8px;font-size:16px}
+#steps{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:2px;font-size:16px}
+#steps a{padding:9px 0;min-height:40px}
+#steps a[aria-current]{color:var(--ink);text-decoration:none}
+
+@media(max-width:760px){
+  #deep{font-size:17px}
+  .three,.lead,.part{grid-template-columns:minmax(0,1fr)}
+  .three{gap:18px}
+  .part h2,.part>div>p{font-size:20px}
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .links{columns:3 5em;column-gap:14px}
+  .links li{line-height:2}
+  #told{min-height:8.4em}
+}
+@media(max-width:560px){
+  /* no room for this one beside the menu: it waits until somebody falls */
+  #fall{display:none;position:absolute;right:var(--side);top:100%}
+  .falling #fall{display:block}
+  #tools{gap:6px;padding-left:6px}
+  button.icon{width:35px}
+  #mine{width:7em}
+  #steps{gap:0 11px}
+}
+@media(max-width:380px){header nav{gap:0 9px;font-size:16px;padding-right:4px}#tools{gap:5px}button.icon{width:33px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{html,body,#deep{height:auto;overflow:visible;position:static}canvas,#deep>header,#label,#own{display:none!important}.page{display:none;position:static;overflow:visible}.page.now{display:block;visibility:visible}}
