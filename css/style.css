@@ -26,8 +26,6 @@
   --heat:var(--gold-deep);
 }
 :root{
-  /* old token names kept as aliases so older rules and the project pages keep working */
-  --panel:var(--card);
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Geist Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -41,8 +39,8 @@
   --phi:1.618;
   --t-xs:12px; --t-sm:14px; --t-md:16px; --t-lg:26px; --t-xl:clamp(32px,4.2vw,42px); --t-2xl:clamp(48px,7vw,68px);
   --chip:color-mix(in srgb,var(--ink) 6%,var(--bg));
-  /* radii: small chips/tiles, medium media, large cards; pills are 999px */
-  --r-sm:6px; --r-md:8px; --r-lg:12px;
+  /* radius for media and tiles; pills are 999px */
+  --r-md:8px;
   --tap:44px;
 }
 /* 60-30-10 colour: ~60% --bg (page), ~30% neutrals (--card/--chip surfaces and ink/soft text), ~10% gold.
@@ -103,7 +101,6 @@ nav a.active::after,.more-btn.active::after{content:"";position:absolute;left:50
   nav > a[data-sec="top"]{display:none}
   .kbtn{display:none}
 }
-.progress{display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;z-index:40;pointer-events:none}
 
 /* ---------- bands ---------- */
 main section{padding:var(--s7) var(--s5);border-bottom:1px dashed var(--line);position:relative}
@@ -196,22 +193,10 @@ a.pill:hover{color:var(--ink)}
 .clinks a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .clinks a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--bg))}
 
-/* ---------- currently building + orbit ---------- */
+/* ---------- currently building ---------- */
 .build{display:grid;gap:var(--s3)}
 .build h3{font-size:var(--t-lg)}
 .build p{margin:0;max-width:64ch;color:var(--soft)}
-.orbit{margin-top:var(--s3)}
-.orbit:fullscreen{display:flex;flex-direction:column;justify-content:center;padding:16px;background:#0a0a0a}
-.orbit:fullscreen canvas{width:min(100%,calc(78vh * 16 / 9));margin:0 auto}
-.orbit canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a0a0a;border:0;border-radius:var(--r-md);cursor:crosshair;touch-action:none}
-.orbit canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.orbit-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s4);font-size:var(--t-sm);color:var(--soft)}
-.orbit-ctl label{display:flex;align-items:center;gap:8px}
-.orbit-ctl input[type=range]{width:110px;accent-color:var(--gold)}
-.orbit-ctl input[type=checkbox]{width:16px;height:16px;accent-color:var(--gold)}
-.orbit-ctl select{font:400 var(--t-xs) var(--mono);color:var(--ink);background:var(--chip);border:0;border-radius:6px;padding:4px 8px}
-.orbit-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3) var(--s4);flex-wrap:wrap;margin-top:var(--s3);font-size:var(--t-xs);color:var(--subtle)}
-.orbit-btns{display:flex;flex-wrap:wrap;gap:6px}
 .mini{font:400 var(--t-xs) var(--mono);color:var(--soft);background:var(--chip);border:0;border-radius:999px;padding:var(--s1) var(--s3);cursor:pointer}
 .mini:hover{color:var(--ink)}
 .mini:disabled{opacity:.4;cursor:default}
@@ -221,7 +206,6 @@ a.pill:hover{color:var(--ink)}
 .tabs button{font:400 var(--t-xs) var(--mono);color:var(--subtle);background:none;border:0;border-radius:999px;padding:var(--s1) var(--s3);cursor:pointer}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed="true"]{color:var(--ink);background:var(--chip);box-shadow:inset 0 -2px 0 var(--gold)}
-.fadein{animation:fadein .2s ease}
 
 /* ---------- work ---------- */
 .count{margin:calc(-1 * var(--s3)) 0 var(--s4);font:400 var(--t-xs) var(--mono);color:var(--subtle);text-wrap:balance}
@@ -330,7 +314,7 @@ footer .foot p{margin:0}
 .toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 16px;font:500 13px var(--body)}
 .toast.show{opacity:1;animation:fadein .25s ease backwards}
 @keyframes party{to{filter:hue-rotate(360deg)}}
-html.party .gen canvas,html.party .orbit canvas{animation:party 1.2s steps(6) infinite}
+html.party .gen canvas{animation:party 1.2s steps(6) infinite}
 
 /* ---------- reveal on scroll (hook: .reveal, set visible by js/extras.js) ---------- */
 .js .reveal{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
@@ -366,17 +350,11 @@ a,button{touch-action:manipulation}
   .clinks a,.cmail{min-height:44px}
   .tabs button{min-height:var(--tap)}
   .mini{min-height:var(--tap);padding:0 var(--s4)}
-  .orbit-btns{gap:8px}
-  .orbit-ctl label{min-height:44px}
-  .orbit-ctl select{min-height:var(--tap);padding:0 var(--s3)}
-  .orbit-ctl input[type=range]{height:32px}
-  .orbit-ctl input[type=checkbox]{width:22px;height:22px}
   .links a{display:inline-flex;align-items:center;min-height:44px;padding:0}
   .conv summary{min-height:44px}
   .conv select,.conv input,.conv .mini{min-height:44px}
   .totop{display:inline-flex;align-items:center;min-height:44px}
   .more-menu a{min-height:44px;display:flex;align-items:center}
-  .shorts-nav button{width:var(--tap);height:var(--tap)}
   .to-top{width:var(--tap);height:var(--tap)}
   .count{text-wrap:balance}
 }
@@ -402,25 +380,6 @@ a,button{touch-action:manipulation}
   .proj:hover,.btn:not(.alt):hover,.btn:not(.alt):active{transform:none}
 }
 
-/* ---------- shorts (cards filled by shorts.mjs) ---------- */
-.shorts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,42%);gap:var(--s4);margin:var(--s5) 0 0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;padding:4px 4px var(--s3);scrollbar-width:thin;overscroll-behavior-x:contain;
-  /* edge fades say "there's more this way"; js toggles them off at either end. Mask is alpha-only, so it works in both themes. */
-  --fl:0px;--fr:56px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
-.shorts.at-start{--fl:0px}.shorts.mid-l{--fl:40px}.shorts.at-end{--fr:0px}
-.shorts-nav{display:flex;gap:var(--s2);margin-left:auto;align-self:center}
-.shorts-nav button{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 var(--t-sm)/1 var(--body);cursor:pointer;transition:border-color .15s,background-color .15s,opacity .15s}
-.shorts-nav button:hover:not(:disabled){border-color:var(--amber);background:var(--card)}
-.shorts-nav button:disabled{opacity:.35;cursor:default}
-@media (min-width:600px){.shorts{grid-auto-columns:minmax(160px,calc((100% - 3 * var(--s4)) / 4))}}
-.short{display:grid;gap:var(--s2);align-content:start;scroll-snap-align:start;min-width:0;padding:var(--s2) var(--s2) var(--s3);border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 45%,var(--bg));color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.sthumb{position:relative;display:block;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#0a0a0a}
-.sthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sthumb i{position:absolute;left:var(--s2);bottom:var(--s2);display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:rgba(15,15,15,.75);color:#ededed;font-style:normal;font-size:11px}
-.short b{font:500 var(--t-sm)/1.35 var(--body);padding:0 var(--s1);min-height:calc(2 * 1.35em);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.short small{font:400 var(--t-xs) var(--mono);color:var(--subtle);padding:0 var(--s1)}
-@media (hover:hover){.short:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--amber);border-color:var(--amber)}}
-@media (prefers-reduced-motion:reduce){.short{transition:none}.short:hover{transform:none}}
-
 /* Back-to-top button */
 .to-top{position:fixed;right:16px;bottom:16px;z-index:40;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 18px/1 var(--body);cursor:pointer;box-shadow:var(--shadow)}
 .to-top[hidden]{display:none}
@@ -436,8 +395,6 @@ a,button{touch-action:manipulation}
   .sh{margin-bottom:var(--s4)}
   .pills .pill{white-space:normal}
   .cta .btn{flex:1 1 auto}
-  .orbit-ctl{gap:var(--s2) var(--s4)}
-  .orbit-bar{flex-direction:column;align-items:flex-start}
   .conv-grid{grid-template-columns:1fr 1fr}
   footer .foot{padding:var(--s6) var(--s4) var(--s7)}
 }
