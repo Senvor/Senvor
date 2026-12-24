@@ -1,15 +1,8 @@
-// Homepage extras: pixel starfield behind the hero, typing line, live stats, scroll progress.
+// Homepage extras: pixel starfield behind the hero, typing line, live stats.
 // The command menu (Ctrl/Cmd+K or "/") lives in cmdk.js.
 (function () {
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
-
-  // ---------- scroll progress ----------
-  var bar = document.querySelector(".progress");
-  if (bar) {
-    var upd = function () { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")"; };
-    addEventListener("scroll", upd, { passive: true }); upd();
-  }
 
   // ---------- typing line ----------
   var typed = $("typed");

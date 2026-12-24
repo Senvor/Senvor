@@ -67,10 +67,10 @@ nav a.active::after,.more-btn.active::after{display:none}
 .btn.alt:hover{background:var(--glass-hi);border-color:var(--soft)}
 
 /* glass cards with a pointer-following glow (js/neo.js sets --mx / --my) */
-.proj,.lineage,.build,#about .bullets li,.clinks a,.short{position:relative;border:1px solid var(--line);border-radius:28px;background:var(--glass);
+.proj,.lineage,.build,#about .bullets li,.clinks a{position:relative;border:1px solid var(--line);border-radius:28px;background:var(--glass);
   -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
-.clinks a,.short{border-radius:18px}
+.clinks a{border-radius:18px}
 #about .bullets{list-style:none;padding:0;display:grid;gap:var(--s3)}
 #about .bullets li{border-radius:22px;padding:var(--s4) var(--s5) var(--s4) var(--s4)}
 .proj::before,.clinks a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
@@ -106,13 +106,13 @@ body::before{will-change:transform}
 @media (max-width:480px){.quote p{white-space:normal}}
 .sh h2,.proj h3,.id h1{text-wrap:balance}
 .stats b,#clock-t{font-variant-numeric:tabular-nums}
-.proj,.clinks a,.btn,.pill,.short{-webkit-tap-highlight-color:transparent}
+.proj,.clinks a,.btn,.pill{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline-color:var(--gold);border-radius:8px}
 .btn:focus-visible,.pill:focus-visible,nav a:focus-visible{border-radius:999px}
 ::selection{background:var(--gold);color:var(--on-gold)}
 /* phones: blur on every card is heavy, so keep it on the nav only */
 @media (hover:none),(max-width:700px){
-  .proj,.lineage,.build,#about .bullets li,.clinks a,.short,.pill,.tabs,.btn.alt{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--card) 82%,transparent)}
+  .proj,.lineage,.build,#about .bullets li,.clinks a,.pill,.tabs,.btn.alt{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--card) 82%,transparent)}
 }
 /* Windows high contrast: gradient text would vanish */
 @media (forced-colors:active){.id h1{background:none;color:CanvasText}}
@@ -135,11 +135,11 @@ html{overflow-x:clip}
 .proj:has(.links a:first-child:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
 
 /* short, eased-out, interruptible motion */
-.proj,.lineage,.build,#about .bullets li,.clinks a,.short{transition:transform .2s var(--ease-out),border-color .2s,box-shadow .2s,background-color .2s}
+.proj,.lineage,.build,#about .bullets li,.clinks a{transition:transform .2s var(--ease-out),border-color .2s,box-shadow .2s,background-color .2s}
 .js .reveal{transform:translateY(6px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
 
 /* press feedback, instant */
-.proj:active,.short:active{transform:scale(.985);transition-duration:.08s}
+.proj:active{transform:scale(.985);transition-duration:.08s}
 .clinks a:active,.cmail:active,.pill:active{transform:scale(.96);transition:transform .08s}
 .tabs button:active,nav a:active,.more-btn:active,.theme:active,.mini:active{transform:scale(.94)}
 .btn,.tabs button,.pill,.clinks a,.links a,nav a,.more-btn{-webkit-user-select:none;user-select:none}
@@ -183,7 +183,7 @@ footer .foot{padding-bottom:max(var(--s7),calc(env(safe-area-inset-bottom) + var
   nav a,.more-btn{padding:6px 8px}
   .theme{width:40px}
 }
-@media (prefers-reduced-motion:reduce){.avatar img,.avatar:active img{transition:none;scale:none}.proj:active,.short:active,.clinks a:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.avatar img,.avatar:active img{transition:none;scale:none}.proj:active,.clinks a:active{transform:none}}
 /* active filter: a solid pill instead of an underline, which curved on the round shape */
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
 /* featured card: art left, text and links stacked in one column on the right, so the text gets the full width */

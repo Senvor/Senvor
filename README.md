@@ -47,7 +47,8 @@ css/                     style.css (site), neo.css (theme), project.css (project
 js/                      theme.js, script.js, home.js, extras.js, neo.js, cmdk.js, github-status.js, project.js
 assets/                  favicon, touch icon, avatar, og.jpg
 assets/icons/            social and brand SVGs
-assets/pixel/            pixel-art card images for the Work section
+assets/pixel/            pixel-art set, made by scripts/pixel_art.py (not on the site right now)
+assets/og/               link-preview images for the project pages
 assets/projects/         project photos, renders and thumbnails
 CNAME, robots.txt, sitemap.xml, .github/
 ```
