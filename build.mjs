@@ -42,7 +42,7 @@ await Promise.all(projects.map((p, i) => {
     // No picture yet: a construction sign. Designed (has a picture): show it, even if still in progress.
     hero: !p.image
       ? `<div class="pj-hero soon" role="img" aria-label="Coming soon: ${esc(p.title)} is still being built">${soon(esc(p.slug))}<b>Coming soon</b><small>${p.status === "up next" ? "Just an idea so far" : "Still being built"}</small></div>`
-      : `<figure class="pj-hero"><img src="${esc(p.image)}" alt="${esc(p.title)}" data-zoom></figure>`,
+      : `<figure class="pj-hero"><img src="${esc(p.shot ?? p.image)}" alt="${esc(p.title)}" data-zoom></figure>`,
     statusText: esc(p.status ? p.status[0].toUpperCase() + p.status.slice(1) : "Shipped"),
     toolCount: p.stack.length ? String(p.stack.length) : "—",
     demo: p.live
