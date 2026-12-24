@@ -1,7 +1,7 @@
 [
   {
     "slug": "starbie",
-    "og": "/assets/og/starbie.jpg",
+    "og": "/assets/og/starbie.png",
     "title": "Starbie",
     "status": "",
     "repo": "Starbie",
@@ -36,7 +36,7 @@
   },
   {
     "slug": "devruler",
-    "og": "/assets/og/devruler.jpg",
+    "og": "/assets/og/devruler.png",
     "title": "DevRuler",
     "status": "",
     "repo": "DevRuler",
@@ -67,7 +67,7 @@
   },
   {
     "slug": "marbew",
-    "og": "/assets/og/marbew.jpg",
+    "og": "/assets/og/marbew.png",
     "title": "Marbew",
     "status": "in progress",
     "repo": "Marbew",
