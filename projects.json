@@ -277,6 +277,27 @@
     "image": "/assets/projects/sound-galaxy-zoom.webp"
   },
   {
+    "slug": "lemonade",
+    "og": "/assets/og/lemonade.jpg",
+    "title": "Lemonade",
+    "status": "in progress",
+    "repo": "Lemonade",
+    "live": "https://lemonade.senvor.dev",
+    "tagline": "A Hack Club YSWS for teen businesses: you ship a real business, we ship funding to grow it.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "built": "The landing page for Lemonade, a business YSWS (You Ship, We Ship) idea for Hack Club. You ship a real business with a working product or site and actual first customers; we ship funding to grow it, plus ad credits and free tools to get set up. Like a lemonade stand, but real. The page has the deal as a term sheet, how it works, a FAQ and a lemonade stand you can play with. Lemonade launches once the #lemonade channel on the Hack Club Slack reaches 100 members.",
+    "stuck": "",
+    "learned": "",
+    "category": "Web",
+    "gallery": [],
+    "image": "/assets/projects/lemonade-logo.webp",
+    "shot": "/assets/projects/lemonade-site.webp"
+  },
+  {
     "slug": "pocket-gravity-lab",
     "og": "/assets/og/pocket-gravity-lab.jpg",
     "title": "Pocket Gravity Lab",
