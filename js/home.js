@@ -28,9 +28,10 @@
   // ---------- pixel starfield in the hero (low-res canvas scaled up = chunky pixels) ----------
   var sky = $("sky");
   if (sky && sky.getContext) {
-    var c = sky.getContext("2d"), H = 80, W = 160, stars = [], shoot = null, mx = .5, my = .5;
-    // Buffer keeps the banner's aspect ratio (2/1 on phones, 12/5 on desktop) so pixels stay square.
-    var fit = function () { var r = sky.getBoundingClientRect(); if (r.height) { W = Math.max(80, Math.round(H * r.width / r.height)); sky.width = W; sky.height = H; } };
+    var c = sky.getContext("2d"), H = 80, W = 160, count = 90, stars = [], shoot = null, mx = .5, my = .5;
+    // Buffer keeps the banner's aspect ratio (2/1 on phones, 24/5 on desktop) so pixels stay square.
+    // Desktop's banner is half as tall, so it gets half the rows: same chunky pixel size, fewer stars.
+    var fit = function () { var r = sky.getBoundingClientRect(); if (r.height) { var wide = r.width / r.height > 3, h = wide ? 40 : 80; stars.forEach(function (s) { s.y *= h / H; }); H = h; count = wide ? 50 : 90; W = Math.max(80, Math.round(H * r.width / r.height)); sky.width = W; sky.height = H; } };
     fit(); addEventListener("resize", fit, { passive: true });
     for (var k = 0; k < 90; k++) stars.push({ x: Math.random() * 220, y: Math.random() * H, z: Math.random(), p: Math.random() * 6 });
     var cssv = function (n, d) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d; };
@@ -41,7 +42,7 @@
     var draw = function (ts) {
       var dt = Math.min((ts - last) / 1000 || 0, .05); last = ts; t += dt;
       c.clearRect(0, 0, W, H);
-      stars.forEach(function (s) {
+      stars.slice(0, count).forEach(function (s) {
         var ox = (mx - .5) * 8 * s.z, oy = (my - .5) * 5 * s.z;           // parallax: near stars move more
         s.x -= dt * (1 + s.z * 3); if (s.x < -2) { s.x = W + 2; s.y = Math.random() * H; }
         c.globalAlpha = (.25 + .5 * s.z) * (Math.sin(s.p + t * 2) > -.3 ? 1 : .4);
@@ -131,7 +132,7 @@
     var vis = {};
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { vis[x.target.id || "top"] = x.isIntersecting; });
-      var order = ["top", "about", "bloodline", "connect", "building", "work", "skills", "activity", "still"], cur = null;
+      var order = ["top", "about", "work", "bloodline", "building", "skills", "activity", "connect", "still"], cur = null;
       order.forEach(function (id) { if (vis[id] && !cur) cur = id; });
       mark(map[cur] || null);
     }, { rootMargin: "-45% 0px -50% 0px" });
