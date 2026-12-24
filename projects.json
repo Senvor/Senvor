@@ -317,35 +317,5 @@
     "gallery": [],
     "image": "/assets/projects/lemonade-logo.webp",
     "shot": "/assets/projects/lemonade-site.webp"
-  },
-  {
-    "slug": "pocket-gravity-lab",
-    "og": "/assets/og/pocket-gravity-lab.jpg",
-    "title": "Pocket Gravity Lab",
-    "status": "in progress",
-    "repo": "Pocket-Gravity-Lab",
-    "tagline": "A portable physics lab for exploring gravity and orbital mechanics through real-time simulations and physical controls.",
-    "stack": [
-      "KiCad",
-      "C++",
-      "Teensy 4.1"
-    ],
-    "built": "Early days. The goal is a portable, interactive physics lab for exploring gravity and orbital mechanics: real-time simulations, physical controls, and embedded hardware, written in C++ for the Teensy 4.1. The KiCad project is set up and the schematic is started, with a Waveshare 2.4\" LCD and the Teensy 4.1 placed. PCB layout and firmware come next.",
-    "stuck": "",
-    "learned": "",
-    "category": "Hardware"
-  },
-  {
-    "slug": "obsidian",
-    "og": "/assets/og/obsidian.jpg",
-    "title": "Obsidian",
-    "status": "up next",
-    "repo": "Obsidian",
-    "tagline": "An obsidian-themed keyboard project. Planned, not started yet.",
-    "stack": [],
-    "built": "An obsidian-themed custom mechanical keyboard. Planned, not started yet.",
-    "stuck": "",
-    "learned": "",
-    "category": "Hardware"
   }
 ]
