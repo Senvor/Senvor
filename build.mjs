@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 const SITE = "https://senvor.dev";
 const FIVERR = "https://www.fiverr.com/senvor/build-a-responsive-website-for-your-business-or-portfolio";
 const projects = JSON.parse(await readFile("projects.json", "utf8"));
-const template = await readFile("project.template.html", "utf8");
+// Windows checkouts use CRLF; normalise so the output is the same on every machine.
+const template = (await readFile("project.template.html", "utf8")).replace(/\r\n/g, "\n");
 
 // Escape text so a stray < or " can't break the HTML.
 const esc = (s) =>
@@ -88,9 +89,9 @@ await Promise.all(projects.map((p, i) => {
 // Each page's <lastmod> is the day its file last changed in git, so search engines
 // only recrawl pages that actually changed. Uncommitted edits count as today.
 const today = new Date().toISOString().slice(0, 10);
-const git = (...args) => { try { return execFileSync("git", args, { encoding: "utf8" }).trim(); } catch { return ""; } };
+const git = (...args) => { try { return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
 const lastmodOf = (file) =>
-  git("status", "--porcelain", "--", file) ? today : (git("log", "-1", "--format=%cs", "--", file) || today);
+  git("diff", "--shortstat", "HEAD", "--", file) ? today : (git("log", "-1", "--format=%cs", "--", file) || today);
 const pages = [
   { url: `${SITE}/`, file: "index.html" },
   ...projects.map((p) => ({ url: `${SITE}/projects/${p.slug}/`, file: `projects/${p.slug}/index.html` })),
