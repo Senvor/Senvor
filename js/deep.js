@@ -11,7 +11,7 @@ const make = (tag, more) => Object.assign(document.createElement(tag), more);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const box = h('div', { id: 'deep', hidden: true }), bar = h('header'), main = h('main'), $ = id => box.querySelector('#' + id);
 const canvas = h('canvas', { id: 'light', 'aria-hidden': 'true' }), paperEl = h('canvas', { id: 'paper', 'aria-hidden': 'true' }), paper = paperEl.getContext('2d');
-const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+let gl = null, lighting = null;          // opened when somebody comes near the button, not for everyone who reads the normal pages
 
 let open = false;                        // is this look on?
 let W = 1, H = 1, dpr = 1, top = 52;     // the window, and how much of it the bar covers
@@ -102,7 +102,7 @@ const addressOf = key => paths ? HOME + (PART[key] ?? `projects/${key}/`) : key 
 const nextOf = key => { const all = ['home', 'work', ...projects, 'about', 'contact'], i = all.indexOf(key); return i < 0 ? 'work' : all[(i + 1) % all.length]; };   // one long way through the whole site
 const aboveOf = key => ({ home: 'contact', work: 'home', about: 'work', contact: 'about' })[key] || 'work';
 function get(path) {
-  if (!asked.has(path)) asked.set(path, fetch(HOME + path).then(r => { if (!r.ok) throw Error(r.status); return r.text(); }).then(t => { texts.set(path, t); return t; }).catch(e => { asked.delete(path); throw e; }));
+  if (!asked.has(path)) asked.set(path, window.look.get(path).then(t => { texts.set(path, t); return t; }).catch(e => { asked.delete(path); throw e; }));
   return asked.get(path);
 }
 async function load(key) {
@@ -290,7 +290,7 @@ function frameWith(p) {                  // around the small page runs the code 
 const wallAt = [HERE * COL + COL / 2, MID];
 
 /* ---------- 6. WebGL ---------- */
-let wide = 1.5, tex = {}, prog = {}, ready = false;
+let wide = 1.5, tex = {}, prog = {}, ready = 0;   // 1: the water can be drawn, 2: everything can
 function build(src, def = '') {          // starts compiling; the graphics driver finishes on its own time
   const p = gl.createProgram(), parts = [[gl.VERTEX_SHADER, 'out vec2 at; void main(){ at = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.; gl_Position = vec4(at * 2. - 1., 0., 1.); }'], [gl.FRAGMENT_SHADER, src]].map(([type, s]) => { const h = gl.createShader(type); gl.shaderSource(h, '#version 300 es\n' + def + s); gl.compileShader(h); gl.attachShader(p, h); return h; });
   gl.linkProgram(p); return { p, parts };
@@ -314,12 +314,16 @@ async function light() {
   prog = { drop: build(GLASS, '#define LENS\n'), scene: build(GLASS), glow: build(GLOW), post: build(LENS) };
   tex = { page: texture(0, false, true), crop: texture(1, true), file: texture(2, true, false, true), tint: texture(3, false, true, true), type: texture(4, false, true), out: texture(5, false, true), picA: texture(6, false, true), picB: texture(7, false, true), glow: texture(8, false, false) };
   tex.fbo = gl.createFramebuffer(); tex.glowTo = gl.createFramebuffer(); shot = crop = framed = null;
+  const done = async q => { if (side) while (!gl.getProgramParameter(q.p, side.COMPLETION_STATUS_KHR)) await pause(20); finish(q); };
+  await done(prog.drop); ready = 1; if (open) { sizeLight(); wake(); }   // the water does not wait for the rest
   // the alphabet, 96 px wide per character
+  const mono = new FontFace('Cousine', await window.look.get('assets/fonts/cousine.woff2', 'arrayBuffer')); await mono.load(); document.fonts.add(mono);
   const c = make('canvas', { width: 1536, height: 960 }), g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1536, 960);
   g.fillStyle = '#fff'; g.font = '152px Cousine,monospace'; g.textBaseline = 'alphabetic'; g.textAlign = 'center';
   for (let k = 0; k < 95; k++) { g.save(); g.beginPath(); g.rect(k % 16 * 96, floor(k / 16) * 160, 96, 160); g.clip(); g.fillText(String.fromCharCode(32 + k), k % 16 * 96 + 48, floor(k / 16) * 160 + 121); g.restore(); }
   bind(tex.type); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
-  for (const q of Object.values(prog)) { if (side) while (!gl.getProgramParameter(q.p, side.COMPLETION_STATUS_KHR)) await pause(30); finish(q); }
+  for (const q of [prog.scene, prog.glow, prog.post]) await done(q);
+  ready = 2; if (open) sizeLight();
 }
 let shot = null, snap = null, snapR = 1;
 function photograph(n) {                 // the whole page as a picture, for the drop and for the small page in the code
@@ -644,7 +648,7 @@ function fromLink() {                    // #w-Hello and #c-ffaa00-Hello bring a
 /* ---------- 11. Moving ---------- */
 let slow = 0;                            // 1: this machine cannot keep up, so links just open their page
 try { slow = +sessionStorage.getItem('slow') || 0; } catch {}
-const plainly = () => still.matches || slow > 1 || !ready;
+const plainly = () => still.matches || slow > 1 || ready < 2;
 async function jump(key) {               // no fall, just the page
   const p = await load(key).catch(() => null); if (!p) { location.href = window.deep.address(key); return; }
   const n = (at ?? base) + 1; for (const k of [...route.keys()]) if (k >= n) { route.delete(k); forget(k); } route.set(n, key); p.el.scrollTop = 0; base = n; settle(n); wake();
@@ -779,17 +783,18 @@ function tick(now) {
   // slow machine? draw fewer pixels
   if (real < .6) { busy += real; if (++frames >= 14) { if (busy / frames > .034 && ready) { if (wide > .42) { wide = max(.4, wide * .72); sizeLight(); frame(0); } else if (at === null && busy / frames > .11 && ++slow > 1) try { sessionStorage.setItem('slow', 2); } catch {} } busy = frames = 0; } }
 }
-function wake() { if (asleep && !silent && open) { asleep = false; last = performance.now(); busy = frames = 0; requestAnimationFrame(tick); } }
+let pouring = false;                     // the new look is still running over the old one: nothing moves yet
+function wake() { if (asleep && !silent && open && !pouring) { asleep = false; last = performance.now(); busy = frames = 0; requestAnimationFrame(tick); } }
 
 /* ---------- 14. On and off. js/look.js calls these. ---------- */
 const icon = (id, title, inside, press) => { const b = make('button', { id, type: 'button', className: 'icon', title, onclick: press }); b.setAttribute('aria-label', title); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${inside}</svg>`; return b; };
-let made = null, lighting = null;
+let made = null;
 async function setUp() {                 // once: fonts, the bar, the label
-  const bytes = f => fetch(HOME + 'assets/fonts/' + f).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }), files = await Promise.all([bytes('tinos-bold.ttf'), bytes('tinos.ttf'), bytes('cousine.woff2')]);
-  const faces = [['Tinos', { weight: '700' }], ['Tinos', { weight: '400' }], ['Cousine', {}]].map(([n, o], i) => new FontFace(n, files[i].slice(0), o)); await Promise.all(faces.map(f => f.load())); faces.forEach(f => document.fonts.add(f)); [BOLD, PLAIN] = files.slice(0, 2).map(openFont);
+  const files = await Promise.all(['tinos-bold.ttf', 'tinos.ttf'].map(f => window.look.get('assets/fonts/' + f, 'arrayBuffer')));
+  const faces = [['Tinos', { weight: '700' }], ['Tinos', { weight: '400' }]].map(([n, o], i) => new FontFace(n, files[i].slice(0), o)); await Promise.all(faces.map(f => f.load())); faces.forEach(f => document.fonts.add(f)); [BOLD, PLAIN] = files.map(openFont);
   const button = (id, t, f) => { const b = make('button', { id, type: 'button', textContent: t, onclick: f }); b.setAttribute('aria-pressed', false); return b; };
   bar.append(h('nav', { 'aria-label': 'Main' }, [['home', 'Home'], ['work', 'Work'], ['about', 'About'], ['contact', 'Contact']].map(([k, t]) => h('a', { href: HOME + PART[k] }, t))),
-    h('div', { id: 'tools' }, gl && [button('fall', 'Fall', toggle), icon('sound', 'Sound', '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="on" d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/>', sound)],
+    h('div', { id: 'tools' }, [button('fall', 'Fall', toggle), icon('sound', 'Sound', '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="on" d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/>', sound)],
       icon('tone', 'Light or dark', '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', switchTone),
       icon('look-back', 'Back to the normal look', '<path class="full" d="M12 2.8c3.2 3.7 6.6 7.6 6.6 11.4a6.6 6.6 0 0 1-13.2 0c0-3.8 3.4-7.7 6.6-11.4z"/>', e => window.look.close(e.currentTarget))));
   steps = STOPS.slice(1).map((t, i) => { const a = h('a', { href: '#' + t.toLowerCase() }, t); a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (at === null) visitStage(i + 1); }); return a; });
@@ -798,24 +803,25 @@ async function setUp() {                 // once: fonts, the bar, the label
   main.addEventListener('load', e => { if (e.target.tagName === 'IMG') { const el = e.target.closest('.page'); if (el) fresh(el); } }, true);
   main.addEventListener('scroll', e => { const p = at === null ? null : pageAt(at); if (p && e.target === p.el && p.drop) { drop.state = 'away'; drop.t = -.5; if (shot === at) shot = null; sheets.delete(at); wake(); } }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden) hushSound(); else if (open) { if (audio) hear(); wake(); } });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; }); canvas.addEventListener('webglcontextrestored', () => light().then(() => { ready = true; reset(); return hang(); }));
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = 0; }); canvas.addEventListener('webglcontextrestored', () => light().then(() => { reset(); return hang(); }));
 }
 const hushSound = () => { audio?.ctx.suspend(); };
 window.deep = {
   async prepare(key) { await (made ??= setUp().catch(e => { made = null; throw e; })); try { await load(key); } catch { key = 'home'; await load(key); } return key; },   // all that can be done before anybody sees it
   show(key) {                            // the styles of this look are on now
-    open = true; box.hidden = false; history.scrollRestoration = 'manual'; for (const m of [route, sheets, spots, crops]) m.clear(); base = at = 0; depth = goal = 0; deepest = 0; landings = 0; route.set(0, key); pages.get(key).el.scrollTop = 0; fromLink(); reset(); settle(0); mouse.on = false; clock += .01;
+    open = pouring = true; box.hidden = false; history.scrollRestoration = 'manual'; for (const m of [route, sheets, spots, crops]) m.clear(); base = at = 0; depth = goal = 0; deepest = 0; landings = 0; route.set(0, key); pages.get(key).el.scrollTop = 0; fromLink(); reset(); settle(0); mouse.on = false; clock += .01;
   },
   async begin() {                        // it is on screen: get the lights ready
-    wake(); if (!gl) { if (window.look.heard) window.look.sound().suspend(); return; }
-    try { await (lighting ??= light().then(() => { ready = true; sizeLight(); })); } catch (e) { console.error(e); return; }
+    pouring = false; wake(); if (ready) sizeLight(); try { await this.lights(); } catch (e) { console.error(e); return; }
+    if (!gl) { $('fall').hidden = $('sound').hidden = true; if (window.look.heard) window.look.sound().suspend(); return; }
     box.classList.add('canfall'); if (window.look.heard) hear(); else $('sound').setAttribute('aria-pressed', loud); if (at !== null && keyAt(at) === 'home') { fit(pageAt(at)); fresh(pageAt(at).el); } wake();
     await Promise.allSettled(FILES.map(get)); await pause(250); hang();
   },
+  lights: () => lighting ??= (gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' })) ? light() : Promise.resolve(),   // everything the graphics card needs; safe to call early
   hide() { open = false; hushSound(); box.hidden = true; root.style.removeProperty('background'); $('mine')?.blur(); },
   key: () => at === null ? keyAt(way > 0 ? base + 1 : base) : keyAt(at), address: key => HOME + (PART[key] ?? `projects/${key}/`) + (paths || key in PART ? '' : 'index.html'),
   // for trying things out in the console
-  get depth() { return depth; }, get lap() { return LAP; }, get page() { return at === null ? null : keyAt(at); }, get ready() { return ready; }, get info() { return { at, wide, slow, base, auto, ride: !!ride, stage, shot, drop: drop.state, z: depth - base * LAP, spot: spots.get(base), route: [...route] }; },
+  get depth() { return depth; }, get lap() { return LAP; }, get page() { return at === null ? null : keyAt(at); }, get ready() { return ready > 1; }, get water() { return ready > 0; }, get info() { return { at, wide, slow, base, auto, ride: !!ride, stage, shot, drop: drop.state, z: depth - base * LAP, spot: spots.get(base), route: [...route] }; },
   stops: () => stopAt.map(f => f()), travel, leave, push, toggle, step, hush(v = true) { silent = v; if (!v) { asleep = true; wake(); } }, sharp(v) { wide = v; sizeLight(); },
   look(z, t = 0, [x, y, v] = []) { if (at !== null) leave(1, {}); depth = goal = base * LAP + z; clock += t; if (x != null) { eye.x0 = x; eye.y0 = y; eye.on = 1; speed = v || 0; } else eye.on = speed = 0; painted = ''; frame(0); }, drop, names, mouse, pages, load, read
 };
@@ -862,6 +868,7 @@ float box(vec2 p, vec2 b, float r){ vec2 d = abs(p) - b + r; return length(max(d
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
 float peek(vec2 s){ return uPeek.w <= 0. ? 0. : uPeek.w * smoothstep(1., .25, length(s - uPeek.xy) / uPeek.z); }   // s: css px from the target
 
+#ifndef LENS
 vec3 tint(int k){
   return k == 1 ? vec3(.20, .46, 1.) : k == 2 ? vec3(1., .24, .16) : k == 3 ? vec3(1., .72, .16)
        : k == 4 ? vec3(.10, .34, .17) : k == 5 ? vec3(.34, .42, .44) : vec3(.42, .95, .55);
@@ -906,6 +913,8 @@ vec3 wall(vec2 s){
   return c * (.62 + read + peek(s) * .5) + (c * 1.6 + vec3(.012, .015, .017) * lit) * lit * mix(.3, 1., uPaper.r);
 }
 
+#endif
+
 // ---------- one screen pixel: a number, then three lights, then eight bits ----------
 vec4 cells(vec2 q, vec2 s, float lc, float w, bool lens){
   vec2 ci = floor(q), f = q - ci;
@@ -926,6 +935,7 @@ vec4 cells(vec2 q, vec2 s, float lc, float w, bool lens){
   float edge = (.5 - sq) / w;
   c = mix(c, dot(v, vec3(.3, .59, .11)) > .5 ? l * .45 : l * .5 + .11, smoothstep(1.6, .4, edge) * smoothstep(3.6, 4.6, lc) * .55);
 
+#ifndef LENS
   // the number in each square
   float na = lens ? 0. : smoothstep(5.0, 5.5, lc) * (1. - smoothstep(6.45, 6.95, lc + look * 1.7));
   if(na > 0.){
@@ -939,6 +949,8 @@ vec4 cells(vec2 q, vec2 s, float lc, float w, bool lens){
       c = mix(c, vec3(dot(v, vec3(.3, .59, .11)) > .56 ? 0. : 1.), type(48 + d, vec2(fract(t.x), t.y), gw.x / w) * na);
     }
   }
+
+#endif
 
   // three lights
   float sp = lens ? 1. : smoothstep(0., 1., (lc + look * smoothstep(4.4, 5.2, lc) * 2.4 - 6.15 - min(away * .13, 1.1)) / .9);
@@ -958,6 +970,7 @@ vec4 cells(vec2 q, vec2 s, float lc, float w, bool lens){
     float rim = smoothstep(.020, .0, abs(d)) * max(0., (box(b + vec2(.008, .012), BAR, .040) - d) / .0144);
     vec3 body = vec3(.0016) + vec3(.016, .018, .022) * rim * smoothstep(7., 8.4, lc);
 
+#ifndef LENS
     // eight bits
     float bt = lens ? 0. : smoothstep(0., 1., (lc + peek((vec2(ci.x + (ch + .5) / 3., ci.y + .5) - uIn) * uC) * smoothstep(6.9, 7.6, lc) * 2.4 - 8.55) / 1.15);
     if(bt > 0. && d < .002){
@@ -974,6 +987,7 @@ vec4 cells(vec2 q, vec2 s, float lc, float w, bool lens){
       vec3 pane = hue * (val * .045 * round_ + .003) + hue * (on ? .26 : .04) * exp(-max(dd, 0.) * 62.) * calm; pane *= 1. - .8 * uWall;
       inside = mix(inside, mix(pane * lamp, face, ink), bt);
     }
+#endif
     c = mix(c, mix(body, inside, open), sp);
   }
   return vec4(c * a, a);
@@ -996,7 +1010,7 @@ float water(vec2 p, out vec2 n, out float R){
   }
   R = rr / s; n = g / max(length(g), 1e-5); return near - 6. * log(s);
 }
-vec3 picture(vec2 p){ p = p * .5 + .5; return lin(mix(texture(uPicA, p).rgb, texture(uPicB, p).rgb, uPic.y)); }
+vec3 picture(vec2 p, float l){ p = p * .5 + .5; return lin(mix(textureLod(uPicA, p, l).rgb, textureLod(uPicB, p, l).rgb, uPic.y)); }
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uView.y * uScale - gl_FragCoord.y) / uScale, n, m; float R, S, up = uLens.y;
   float d = water(px, n, R), r = 1. + d / R, e = .75 / uScale;
@@ -1019,8 +1033,8 @@ void main(){
       g = min(cells(q, vec2(0.), log2(wide), w, true).rgb * 1.25 + .012, 1.);
     }
     if(uPic.x > 0.){                      // a project seen through the water; the rim splits its colours a little
-      float k = .80 + .10 * r1 * r1 + .34 * pow(r1, 8.), t = .022 * r1 * r1 * r1;
-      g = mix(g, vec3(picture(u * k * (1. - t)).r, picture(u * k).g, picture(u * k * (1. + t)).b), uPic.x);
+      float k = .80 + .10 * r1 * r1 + .34 * pow(r1, 8.), t = .022 * r1 * r1 * r1, l = max(0., log2(float(textureSize(uPicB, 0).x) * .5 / (R * uScale)));   // the level of detail by hand: finding it inside a branch makes Windows drivers slow
+      g = mix(g, vec3(picture(u * k * (1. - t), l).r, picture(u * k, l).g, picture(u * k * (1. + t), l).b), uPic.x);
     }
     // a dark lip on the lit side, light collected on the far side, a window reflected in the water
     float dir = dot(n, vec2(-.6, -.8));
@@ -1044,7 +1058,7 @@ void main(){
   if(uWin.x > .4){
     vec2 a = abs(s) - uWin; float e = .6 / uScale, inn = smoothstep(e, -e, max(a.x, a.y)) * smoothstep(1.5, 5., uWin.x);
     vec2 at = s / (2. * uWin) + .5; float line = (uDrawn * 1.06 - at.y) * 2. * uWin.y;   // css px above the line being drawn
-    vec3 pg = mix(uPaper, lin(texture(uPage, at).rgb), step(0., line));
+    vec3 pg = mix(uPaper, lin(textureLod(uPage, at, max(0., log2(float(textureSize(uPage, 0).x) * .5 / (uWin.x * uScale)))).rgb), step(0., line));
     if(uDrawn > 0. && uDrawn < 1.) pg = mix(pg, mix(vec3(.35, .35, 1.), vec3(0., 0., .85), uPaper.r), smoothstep(1.4, .4, abs(line)));
     c = mix(c, vec4(pg * (1. - uHole), 1. - uHole), inn);
   }
@@ -1077,7 +1091,7 @@ void main(){
   if(a.a <= 0.){ o = vec4(0.); return; }
   vec3 c = a.rgb / a.a;
   float m = max(c.r, max(c.g, c.b)); vec2 on = smoothstep(uCard * 1.02 + 2. / uRes, uCard * .99, abs(at - uMid));
-  if(uBloom > 0.) c += (1. - .94 * on.x * on.y) * (1. - .72 * smoothstep(.06, .7, m)) * texture(uG, at).rgb * uBloom;
+  if(uBloom > 0.) c += (1. - .94 * on.x * on.y) * (1. - .72 * smoothstep(.06, .7, m)) * textureLod(uG, at, 0.).rgb * uBloom;
   m = max(c.r, max(c.g, c.b)); c = mix(c, vec3(m), smoothstep(1.3, 6., m) * .5 * uDark);
   float r = length((at - .5) * vec2(1.1, .9));
   c *= 1. - uDark * .55 * smoothstep(.42, .95, r);
