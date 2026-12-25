@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#07070c">
 <link rel="canonical" href="https://senvor.dev/">
 <script src="/js/theme.js"></script>
+<script src="/js/look.js"></script>
 
 <!-- Link preview (Discord, X, WhatsApp, iMessage, Slack) -->
 <meta property="og:type" content="website">
@@ -44,7 +45,7 @@
         <div class="more-menu" id="more-menu" hidden><a href="#about" data-sec="about">About</a><a href="#skills" data-sec="skills">Skills</a><a href="#building" data-sec="building">Currently building</a></div>
       </div>
       <button class="kbtn" id="kbtn" type="button" aria-label="Open command menu" title="Command menu (Ctrl+K)"><kbd>⌘K</kbd></button>
-      <button class="theme" id="theme" type="button" aria-label="Toggle light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="theme" id="theme" type="button" aria-label="Toggle light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="theme look" id="look" type="button" aria-label="Switch to the bottomless look" title="Switch to the bottomless look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c3.2 3.7 6.6 7.6 6.6 11.4a6.6 6.6 0 0 1-13.2 0c0-3.8 3.4-7.7 6.6-11.4z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -68,7 +69,7 @@
     </div>
     <p class="typed" aria-label="I build websites, PCBs, games and pixel art">I build <span id="typed">websites</span><i class="caret" aria-hidden="true"></i></p>
     <div class="cta"><a class="btn" href="https://www.fiverr.com/senvor/build-a-responsive-website-for-your-business-or-portfolio" target="_blank" rel="noopener">Hire me on Fiverr</a><a class="btn alt" href="#work">See my work ↓</a></div>
-    <p class="stats" aria-label="At a glance"><span><b id="st-shipped">10</b> shipped</span><span aria-hidden="true">·</span><span><b id="st-wip">4</b> in progress</span><span aria-hidden="true">·</span><span><b id="repos">16</b> public repos</span></p>
+    <p class="stats" aria-label="At a glance"><span><b id="st-shipped">10</b> shipped</span><span aria-hidden="true">·</span><span><b id="st-wip">3</b> in progress</span><span aria-hidden="true">·</span><span><b id="repos">16</b> public repos</span></p>
   </section>
 
   <section id="about" class="reveal">
@@ -77,7 +78,7 @@
       <li>I'm a 14 year old developer based in Bihar, India, and I'm self-taught: most of what I know came from getting stuck on real projects and finding a way through.</li>
       <li>I build websites, games (<a class="il" href="projects/evogen/">EvoGen</a> in Godot), desktop apps (<a class="il" href="projects/ember/">Ember</a>) and custom PCBs (<a class="il" href="projects/starbie/">Starbie</a>, <a class="il" href="projects/devruler/">DevRuler</a>).</li>
       <li>I do graphic design too: logos, layouts and visual identity.</li>
-      <li>Right now I'm building <a class="il" href="projects/starbie/">Starbie</a>, now that its PCBs have arrived, and <a class="il" href="projects/marbew/">Marbew</a>, a 3D-printed marble race. <a class="il" href="projects/pocket-gravity-lab/">Pocket Gravity Lab</a> and <a class="il" href="projects/evogen/">EvoGen</a> are in progress too.</li>
+      <li>Right now I'm building <a class="il" href="projects/starbie/">Starbie</a>, now that its PCBs have arrived, and <a class="il" href="projects/marbew/">Marbew</a>, a 3D-printed marble race. <a class="il" href="projects/evogen/">EvoGen</a> is in progress too.</li>
     </ul>
   </section>
 
@@ -235,25 +236,6 @@
           <p class="now" data-repo="Lemonade"></p>
         </div>
         <div class="links"><a href="projects/lemonade/">Details</a><a href="https://lemonade.senvor.dev" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Senvor/Lemonade" target="_blank" rel="noopener">Repository</a></div>
-      </article>
-      <article class="proj" data-cat="hardware">
-        <div class="media soon"><svg class="soon-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="soon-pocket-gravity-lab" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" style="fill:var(--bg,#0f0f0f)"/><rect width="20" height="40" style="fill:var(--line,#2a2a2a)"/></pattern></defs><rect width="320" height="180" fill="url(#soon-pocket-gravity-lab)"/><text x="160" y="90" dominant-baseline="central" text-anchor="middle" font-family="'Bricolage Grotesque',Inter,system-ui,sans-serif" font-weight="800" font-size="84" letter-spacing="4" style="fill:var(--ink,#ededed);fill-opacity:.07">SOON</text></svg><b>Coming soon</b></div>
-        <div class="body">
-          <div class="ptop"><h3>Pocket Gravity Lab</h3><span class="badge wip">In progress</span></div>
-          <p class="tagline">A portable physics lab for exploring gravity and orbital mechanics through real-time simulations and physical controls.</p>
-          <ul class="tech" aria-label="Built with"><li>KiCad</li><li>C++</li><li>Teensy 4.1</li></ul>
-          <p class="now" data-repo="Pocket-Gravity-Lab"></p>
-        </div>
-        <div class="links"><a href="projects/pocket-gravity-lab/">Details</a><a href="https://github.com/Senvor/Pocket-Gravity-Lab" target="_blank" rel="noopener">Repository</a></div>
-      </article>
-      <article class="proj next" data-cat="hardware">
-        <div class="media soon"><svg class="soon-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="soon-obsidian" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" style="fill:var(--bg,#0f0f0f)"/><rect width="20" height="40" style="fill:var(--line,#2a2a2a)"/></pattern></defs><rect width="320" height="180" fill="url(#soon-obsidian)"/><text x="160" y="90" dominant-baseline="central" text-anchor="middle" font-family="'Bricolage Grotesque',Inter,system-ui,sans-serif" font-weight="800" font-size="84" letter-spacing="4" style="fill:var(--ink,#ededed);fill-opacity:.07">SOON</text></svg><b>Coming soon</b></div>
-        <div class="body">
-          <div class="ptop"><h3>Obsidian</h3><span class="badge next">Up next</span></div>
-          <p class="tagline">An obsidian-themed keyboard project. Planned, not started yet.</p>
-          <p class="now" data-repo="Obsidian"></p>
-        </div>
-        <div class="links"><a href="projects/obsidian/">Details</a><a href="https://github.com/Senvor/Obsidian" target="_blank" rel="noopener">Repository</a></div>
       </article>
     </div>
   </section>

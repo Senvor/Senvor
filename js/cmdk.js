@@ -35,6 +35,7 @@
   }
   var actions = [
     { t: "Toggle theme", k: "Action", f: function () { var b = $("theme"); if (b) b.click(); } },
+    { t: "Bottomless look", k: "Action", f: function () { if (window.look) window.look.toggle(); } },
     { t: "Copy email", k: "Action", f: copyEmail }
   ];
   if (home) items = collect(document).concat(actions);
