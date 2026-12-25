@@ -44,6 +44,7 @@
     { t: "Toggle theme", k: "Action", f: function () { var b = $("theme"); if (b) b.click(); } },
     { t: "Bottomless look", k: "Action", f: function () { if (window.look) window.look.open($("looks-btn"), "deep"); } },
     { t: "Circuit board look", k: "Action", f: function () { if (window.look) window.look.open($("looks-btn"), "board"); } },
+    { t: "Marble run look", k: "Action", f: function () { if (window.look) window.look.open($("looks-btn"), "marble"); } },
     { t: "Copy email", k: "Action", f: copyEmail }
   ];
   if (home) items = collect(document).concat(actions);

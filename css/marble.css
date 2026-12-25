@@ -1,0 +1,196 @@
+/* The marble run look. The page is a wall: js/marble.js hangs the run on it, this file only places the printed text.
+   It is only switched on while the look is (js/look.js), and then the other stylesheets are off, so nothing here can touch the normal site.
+   Type: Jost by the Jost Project Authors, SIL Open Font License 1.1, see assets/fonts/OFL.txt. js/marble.js loads it. */
+html{height:100%;overflow:hidden;overscroll-behavior:none;background:#0b7f7a;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;height:100%;overflow:hidden}
+body>:not(#marble,#looks){display:none!important}
+#marble{--wall:#0b7f7a;--rail:#ff7a1f;--pin:#ffe9c4;--ink:#fff3dc;--dim:#bfe6dc;--dark:#073f3c;--paper:#fff4df;--side:clamp(18px,4.6vw,68px);--bar:52px;--s:clamp(15.5px,9px + .46vw,18.5px);position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--wall);color:var(--ink);font:450 clamp(17px,9.2px + .58vw,21px)/1.42 "Senvor Jost",Futura,"Century Gothic",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
+#marble *{box-sizing:border-box;min-width:0}
+#marble [hidden]{display:none}
+h1,h2,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-size:1em;font-weight:inherit}
+ul,ol{list-style:none}
+b{font-weight:600}
+i{font-style:normal}
+img{max-width:100%;height:auto;display:block}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:var(--rail)}
+a:hover{text-decoration-thickness:3px}
+cite{font-style:normal}
+:focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:4px}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wall,#flat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* The bar on top */
+#marble>header{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding:0 80px 0 var(--side);pointer-events:none}     /* on the right: room for the theme button (css/switch.css) */
+#marble>header>*{pointer-events:auto}
+header nav{display:flex;gap:clamp(14px,2vw,30px)}
+header nav a{display:flex;align-items:center;height:var(--bar);font-weight:550;text-decoration:none}
+header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--rail);text-decoration-thickness:3px;text-underline-offset:.36em}
+#tools{display:flex;gap:2px}
+.icon{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon:hover{background:#0002}
+.icon .wound{stroke:var(--rail);stroke-width:3.6}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#marble>header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wall);opacity:0;transition:opacity .2s}
+.moved>header::before{opacity:.94}
+#marble>header{transition:opacity .3s}
+.riding>header{opacity:0;pointer-events:none}
+#hud{position:absolute;left:var(--side);right:var(--side);bottom:22px;z-index:3;pointer-events:none;color:#fff;text-shadow:0 1px 3px #0007,0 2px 16px #0007}
+#goal{font-size:clamp(26px,3vw,42px);font-weight:600;line-height:1.1}
+#fact{max-width:34em;font-size:var(--s);line-height:1.35}
+
+/* Every page */
+.page{position:absolute;inset:0;z-index:1;overflow:hidden;padding:calc(var(--bar) + 10px) var(--side) 26px;outline:0;visibility:hidden;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
+.page.now{visibility:visible}
+.page p,.page a,.page h2{cursor:auto;-webkit-user-select:text;user-select:text}
+.page a{cursor:pointer}
+.run{color:transparent;white-space:pre;overflow:hidden}
+.drop{display:grid;justify-items:center;align-content:start;text-align:center;text-decoration:none}
+.hole{display:block;width:54px;height:54px;margin-bottom:12px;border-radius:50%}
+.drop b{font-size:clamp(20px,1.9vw,27px);line-height:1.15}
+.drop span{color:var(--dim);font-size:var(--s);line-height:1.32}
+.drop:hover b{text-decoration:underline;text-decoration-color:var(--rail);text-decoration-thickness:3px}
+.role{font-size:clamp(21px,1.9vw,28px);line-height:1.2;font-weight:600;margin-bottom:.4em}
+.says p+p{margin-top:.45em}
+.how{color:var(--dim)}
+
+/* Home */
+.home{display:grid;grid-template:"title title" auto "says drops" 1fr / minmax(0,22em) minmax(0,1fr);gap:0 clamp(28px,5vw,90px)}
+.home .run{grid-area:title}
+.home .says{grid-area:says;align-self:end}
+.home .drops{grid-area:drops;align-self:end;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,34px)}
+.face{display:none}
+
+.ball{visibility:hidden;border-radius:50%;object-fit:cover}
+
+/* Work: every project is a glass marble in a cup, its name is on a tag below */
+.work{display:grid;grid-template-rows:1fr auto;gap:10px;padding-top:calc(var(--bar) + 18px)}
+.balls{display:flex;flex-wrap:wrap;justify-content:center;align-content:space-evenly;gap:6px 0;--ball:clamp(64px,min(8.4vw,(100vh - 370px)/3),132px)}
+.balls li{flex:0 0 20%;display:grid;justify-items:center}
+.glassy{display:grid;justify-items:center;text-decoration:none;text-align:center}
+.glassy .ball{width:var(--ball);height:var(--ball)}
+.label{display:grid;justify-items:center;margin-top:26px;padding:0 4px;color:var(--dark);line-height:1.15}
+.label b{font-size:clamp(15.5px,1.3vw,19px);white-space:nowrap}
+.label small{font-size:clamp(12.5px,.95vw,14.5px);opacity:.78}
+#told{min-height:2.85em;max-width:62em;align-self:end}
+#told b{font-weight:600}
+
+/* A project */
+.project{display:grid;grid-template:"head sheet" auto "own sheet" 1fr "acts sheet" auto "drops sheet" auto/minmax(0,1fr) minmax(0,1.02fr);gap:clamp(8px,1.8vh,24px) clamp(84px,8vw,130px);padding-bottom:16px}
+.head{grid-area:head}
+.line-up{margin-top:46px;font-size:clamp(17px,1.4vw,21px);line-height:1.32;max-width:30em}
+.own{grid-area:own;align-self:center;display:flex;align-items:center;gap:clamp(22px,2.6vw,44px)}
+.own .ball{flex:none;width:clamp(96px,min(12vw,21vh),190px);height:auto;aspect-ratio:1}
+.own dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;line-height:1.25}
+.own dt{color:var(--dim)}
+.acts{grid-area:acts;display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;padding:6px 10px}
+.key,.key:hover{display:inline-flex;align-items:center;min-height:30px;padding:0 6px;border:0;background:none;color:var(--dark);font-weight:600;text-decoration:none;cursor:pointer;transition:transform .12s}
+.key:hover{text-decoration:underline;text-decoration-color:var(--rail);text-decoration-thickness:3px;text-underline-offset:.24em}
+.key:active{transform:translateY(2px)}
+.project .drops{grid-area:drops;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;padding-top:44px}
+.project .drop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 32px;justify-items:start;align-items:center;margin-left:clamp(24px,5vw,80px);text-align:left}
+.project .hole{grid-row:1/3;margin:0}
+.project .drop b{align-self:end;font-size:clamp(18px,1.6vw,23px);line-height:1.1;margin-top:8px}.project .drop span{align-self:start}
+.project .hole{width:44px;height:44px}
+.sheet{grid-area:sheet;height:calc(100vh - var(--bar) - 58px);margin-top:14px;padding:26px 30px 34px;overflow:hidden auto;overscroll-behavior:contain;background:var(--paper);color:var(--dark);border-radius:4px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--dark) 40%,transparent) transparent;cursor:auto;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+.sheet .hero{width:100%;max-height:44vh;object-fit:contain;background:#fff;border-radius:3px}
+.sheet a{text-decoration-color:var(--rail)}
+.part{margin-top:26px}
+.part h2,.now-on h2,.cups h2,.activity h2{font-size:1.3em;font-weight:600;line-height:1.2;margin-bottom:6px}
+.part ul:not([class]) li{position:relative;padding-left:1.35em}
+.part ul:not([class]) li+li{margin-top:.35em}
+.part ul:not([class]) li::before{content:"";position:absolute;left:.1em;top:.42em;width:.62em;height:.62em;border-radius:50%;background:var(--rail)}
+.sheet p+p{margin-top:.6em}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end}
+.shots button{display:block;width:100%;padding:0;border:0;border-radius:3px;background:none;cursor:zoom-in}
+.shots img{width:100%;border-radius:3px}
+.shots figcaption{margin-top:5px;font-size:var(--s)}
+.stage{overflow:hidden}
+.demo iframe{display:block;border:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
+.sheet button:not(.key):not([data-view]){min-height:42px;padding:0 18px;border:2px solid var(--rail);border-radius:21px;background:none;cursor:pointer;font-weight:600}
+.sheet button:not([data-view]):hover{background:var(--rail)}
+.sheet .acts{padding:8px 0 0;gap:10px 12px}
+.demo button{margin-top:10px}
+.commits{display:grid;gap:8px}.commits li{line-height:1.3}.commits span{display:block;font-size:var(--s);opacity:.75}
+.line{margin-top:.6em}
+.tree{display:flex;gap:10px;flex-wrap:wrap}.tree button{min-height:0!important;padding:3px!important;border-width:2px!important;border-color:transparent!important;border-radius:8px!important}.tree button[aria-pressed=true]{border-color:var(--rail)!important}.tree canvas{display:block;width:60px;height:60px;image-rendering:pixelated}
+.convert{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.convert label{display:grid;font-size:.85em}.convert input,.convert select{min-height:40px;padding:4px 10px;border:2px solid color-mix(in srgb,var(--dark) 35%,transparent);border-radius:8px;background:transparent}.answer{font-size:1.2em;font-weight:600}
+
+/* About */
+.about{display:grid;grid-template:"tale now" auto "days cups" auto/minmax(0,1.18fr) minmax(0,1fr);gap:clamp(20px,4.2vh,54px) clamp(80px,8vw,140px);align-content:space-between;padding-top:calc(var(--bar) + 44px)}
+.tale{grid-area:tale;font-size:clamp(20px,min(1.94vw,3.7vh),40px);line-height:1.32;text-wrap:pretty}
+.now-on{grid-area:now;align-self:start}
+.cups{grid-area:cups}
+.cups ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4em,1fr));gap:clamp(12px,2.2vh,20px) 10px;margin:16px 0 14px}
+.cups li{display:flex;align-items:center;gap:17px;line-height:1.1}
+.cup{flex:none;display:block;width:26px;height:26px}
+.soft,.key-to{color:var(--dim)}
+.key-to{font-size:var(--s);line-height:1.35}
+.activity{grid-area:days}
+.days{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,clamp(16px,2.1vh,24px));gap:4px;margin:14px 0 12px}
+.days i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--wall) 70%,#000);box-shadow:inset 0 1px 2px #0006}
+.days .l1{background:color-mix(in srgb,var(--rail) 45%,var(--wall))}.days .l2{background:color-mix(in srgb,var(--rail) 72%,var(--wall))}.days .l3{background:var(--rail)}.days .l4{background:var(--pin)}.days :is(.l1,.l2,.l3,.l4){box-shadow:inset 0 -2px 2px #0003,inset 0 2px 2px #fff5}.days .off{visibility:hidden}
+
+/* Contact */
+.contact{display:grid;grid-template:"mail galton" auto "says galton" 1fr/minmax(0,.8fr) minmax(0,1.2fr);gap:26px clamp(40px,5vw,80px)}
+.mail{grid-area:mail;padding-top:clamp(26px,7vh,70px)}
+.post{display:block;font-size:clamp(30px,3.7vw,60px);font-weight:600;line-height:1.02;letter-spacing:-.01em;text-decoration:none}
+.post span{display:block}
+.post:hover{text-decoration:underline;text-decoration-color:var(--rail);text-decoration-thickness:4px}
+.contact .acts{padding:26px 10px 0;gap:22px 42px}
+.contact .says{grid-area:says;align-self:end}
+.quote{font-size:1.15em}.quote cite{display:block;color:var(--dim);font-size:.8em}
+.made{color:var(--dim);font-size:var(--s)}
+.galton{grid-area:galton;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(560px,calc(100vh - 100px))}
+.bins{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));height:118px}
+.bins li{display:grid}
+.bin{display:flex;align-items:center;justify-content:flex-start;writing-mode:vertical-rl;padding-top:12px;font-size:clamp(15px,1.25vw,18px);font-weight:550;text-decoration:none;border-radius:4px}
+.bin:hover,.bin.won{color:var(--pin);text-decoration:underline;text-decoration-color:var(--rail);text-decoration-thickness:3px}
+.view{margin:auto;padding:0;border:12px solid var(--rail);border-radius:14px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow:hidden;background:var(--paper);color:var(--dark)}
+.view::backdrop{background:color-mix(in srgb,var(--wall) 45%,#000c)}
+.view img{display:block;max-width:calc(100vw - 56px);max-height:calc(100vh - 56px);object-fit:contain}
+.view form{position:absolute;right:10px;top:10px;display:flex;gap:8px}
+.view button{min-height:42px;padding:0 16px;border:0;border-radius:21px;background:var(--rail);color:var(--dark);font-weight:600;cursor:pointer}
+
+@media (max-height:560px) and (min-width:721px){.home .says,.home .drops{margin-top:104px}}
+@media (max-width:1060px) and (min-width:721px){.balls{--ball:clamp(54px,calc((100vh - 450px)/4),128px)}.balls li{flex-basis:25%}.label{margin-top:20px}}
+@media (max-width:720px){
+#marble{--side:18px;font-size:16.5px}
+#marble>header{padding:0 60px 0 var(--side)}
+header nav{gap:clamp(8px,2.9vw,14px);font-size:15.5px}
+.home{grid-template:"title" auto "drops" auto "says" 1fr/minmax(0,1fr)}
+.home .drops{margin-top:96px;gap:10px}
+.home .says{padding-top:20px}
+.hole{width:34px;height:34px;margin-bottom:8px}
+.drop span{font-size:13.5px}
+.role{font-size:20px}
+.page{overflow:hidden}
+.work{display:block}
+.balls{gap:26px 0;--ball:clamp(92px,28vw,130px)}
+.balls li{flex-basis:50%}
+#told{margin-top:26px}
+.project{display:block}
+.project>*{margin-bottom:26px}
+.line-up{margin-top:34px}
+.sheet{height:auto;margin:0 -4px 26px;padding:18px 16px 24px;overflow:visible;touch-action:none}
+.about{display:block;padding-top:calc(var(--bar) + 34px)}
+.about>*{margin-bottom:40px}
+.tale{font-size:21px}
+.days{gap:3px}
+.contact{display:block}
+.contact .says{margin-top:30px}
+.galton{min-height:430px;margin:26px -8px 0}
+.bin{font-size:14.5px}
+.project .drop{grid-template-columns:34px minmax(0,1fr);gap:0 26px;margin-left:20px}
+.project .drops{gap:8px}
+}
+@media (max-width:380px){
+#marble>header{padding-right:62px}
+#marble>header nav{gap:10px;font-size:15.5px}
+.icon{width:34px}
+.icon svg{width:22px;height:22px}
+.label b{font-size:14.5px}
+.label small{font-size:12px}
+}
+@media (max-width:340px){#marble>header nav{gap:8px;font-size:14px}.icon{width:30px}.label b{font-size:13px}}

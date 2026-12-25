@@ -1,14 +1,15 @@
 /* The theme button in the top right corner (js/switch.js). This sheet stays on in every theme, so everything here is about #looks only. */
-/* --liq is the liquid, --on what stands on it, --a --b --c the three beads while they are in it: one colour per theme */
-#looks{--liq:var(--ink,#f5f5fa);--on:var(--bg,#07070c);--shade:var(--bg,#07070c);--spot:0;--a:#7a4dff;--b:#000;--c:#dfa21f;--type:500 14px/1 Inter,system-ui,sans-serif;
+/* --liq is the liquid, --on what stands on it, --a --b --c --d the beads while they are in it: one colour per theme */
+#looks{--liq:var(--ink,#f5f5fa);--on:var(--bg,#07070c);--shade:var(--bg,#07070c);--spot:0;--a:#7a4dff;--b:#000;--c:#dfa21f;--d:#0a958d;--type:500 14px/1 Inter,system-ui,sans-serif;
   position:fixed;z-index:45;top:12px;right:16px;width:48px;height:48px;font:var(--type);view-transition-name:looks;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-html[data-theme="light"]:not(.deep,.board) #looks{--spot:.3;--a:#c8ff3d;--b:#fff;--c:#f0b429}
-html.deep #looks{--spot:.3;--a:#c8ff3d;--b:#fff;--c:#f0b429;--liq:#000;--on:#fff;--shade:#fff;--type:17px/1 Tinos,"Times New Roman",serif}
-html.deep:has(#deep.night) #looks{--spot:0;--a:#7a4dff;--b:#000;--c:#dfa21f;--liq:#fff;--on:#000;--shade:#000}
-html.board #looks{--spot:.45;--a:#5a2ee6;--b:#000;--c:#17553a;--liq:#e8b84c;--on:#191509;--shade:#0a0c0b;--type:16px/1 "Senvor Silk",sans-serif}
-html.board:has(#board.pale) #looks{--spot:.25;--a:#c8ff3d;--b:#fff;--c:#f0b429;--liq:#22261f;--on:#f1f2ec;--shade:#dfe1da}
+html[data-theme="light"]:not(.deep,.board,.marble) #looks{--spot:.3;--a:#c8ff3d;--b:#fff;--c:#f0b429;--d:#2fd3c6}
+html.deep #looks{--spot:.3;--a:#c8ff3d;--b:#fff;--c:#f0b429;--d:#2fd3c6;--liq:#000;--on:#fff;--shade:#fff;--type:17px/1 Tinos,"Times New Roman",serif}
+html.deep:has(#deep.night) #looks{--spot:0;--a:#7a4dff;--b:#000;--c:#dfa21f;--d:#0a958d;--liq:#fff;--on:#000;--shade:#000}
+html.board #looks{--spot:.45;--a:#5a2ee6;--b:#000;--c:#17553a;--d:#d8380f;--liq:#e8b84c;--on:#191509;--shade:#0a0c0b;--type:16px/1 "Senvor Silk",sans-serif}
+html.board:has(#board.pale) #looks{--spot:.25;--a:#c8ff3d;--b:#fff;--c:#f0b429;--d:#2fd3c6;--liq:#22261f;--on:#f1f2ec;--shade:#dfe1da}
+html.marble #looks{--spot:.5;--a:#4a22d6;--b:#000;--c:#17553a;--d:#fff;--liq:var(--rail,#ff7a1f);--on:var(--print,#2a1000);--shade:var(--wall,#0b7f7a);--type:550 17px/1 "Senvor Jost",Futura,sans-serif}
 #looks *{box-sizing:border-box}
-#looks::before{content:"";position:absolute;right:-16px;top:-12px;width:min(430px,100vw);height:330px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(farthest-side at 100% 0,color-mix(in srgb,var(--shade) 94%,transparent) 35%,transparent)}
+#looks::before{content:"";position:absolute;right:-16px;top:-12px;width:min(430px,100vw);height:392px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(farthest-side at 100% 0,color-mix(in srgb,var(--shade) 94%,transparent) 35%,transparent)}
 #looks.open::before{opacity:1}
 #looks.going::before{opacity:0;transition:none}
 #looks svg{display:block;overflow:visible;pointer-events:none}
@@ -26,6 +27,7 @@ html.board:has(#board.pale) #looks{--spot:.25;--a:#c8ff3d;--b:#fff;--c:#f0b429;-
 #looks-list [data-look]:nth-child(1){top:63px}
 #looks-list [data-look]:nth-child(2){top:125px}
 #looks-list [data-look]:nth-child(3){top:187px}
+#looks-list [data-look]:nth-child(4){top:249px}
 #looks.open [data-look]{pointer-events:auto}
 #looks:not(.open) .tag{visibility:hidden}
 #looks .disc{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;will-change:transform}
@@ -36,18 +38,22 @@ html.board:has(#board.pale) #looks{--spot:.25;--a:#c8ff3d;--b:#fff;--c:#f0b429;-
 #looks [data-look="deep"] .disc{color:#000;background:#fff;box-shadow:inset 0 0 0 2px #000}
 #looks [data-look="deep"] .disc path{fill:currentColor}
 #looks [data-look="board"] .disc{color:#f0c05a;background:radial-gradient(circle at 50% 30%,#2c3a30,#111612 75%);box-shadow:inset 0 0 0 2px #f0c05a}
+#looks [data-look="marble"] .disc{color:#ff8a2b;background:radial-gradient(circle at 32% 26%,#17aaa1,#0a6f6b 78%);box-shadow:inset 0 0 0 2px #ff8a2b}
+#looks [data-look="marble"] .disc circle{fill:#fff3dc;stroke:#fff3dc}
 #looks:not(.open) [data-look=""] .disc{background:var(--a)}
 #looks:not(.open) [data-look="deep"] .disc{background:var(--b)}
 #looks:not(.open) [data-look="board"] .disc{background:var(--c)}
+#looks:not(.open) [data-look="marble"] .disc{background:var(--d);box-shadow:none}
 
 #looks .tag{order:-1;padding:9px 13px;border-radius:999px;background:var(--liq);color:var(--on);white-space:nowrap;opacity:0;filter:blur(6px);transform:translateX(26px) scale(.7);transform-origin:100% 50%;transition:opacity .13s,filter .13s,transform .13s ease-in,visibility 0s .13s}
 #looks.open .tag{opacity:1;filter:none;transform:none;transition:opacity .25s,filter .3s,transform .55s cubic-bezier(.34,1.45,.64,1)}
-#looks .tip{position:absolute;right:62px;top:7px;padding:10px 13px;visibility:hidden}
+#looks .tip{position:absolute;right:62px;top:7px;padding:10px 13px;visibility:hidden;pointer-events:none}
 #looks.open .tip{opacity:0;visibility:hidden}
-@media (min-width:1240px){#looks.near:not(.open) .tip{visibility:visible;opacity:1;filter:none;transform:none;transition:opacity .25s,filter .3s,transform .55s cubic-bezier(.34,1.45,.64,1)}}
+@media (min-width:1240px){html:not(.deep,.board,.marble) #looks.near:not(.open) .tip{visibility:visible;opacity:1;filter:none;transform:none;transition:opacity .25s,filter .3s,transform .55s cubic-bezier(.34,1.45,.64,1)}}
 #looks.open [data-look]:nth-child(1) .tag{transition-delay:.1s}
 #looks.open [data-look]:nth-child(2) .tag{transition-delay:.15s}
 #looks.open [data-look]:nth-child(3) .tag{transition-delay:.2s}
+#looks.open [data-look]:nth-child(4) .tag{transition-delay:.25s}
 #looks.open [data-look].over .tag{transform:translateX(-5px);transition-delay:0s}
 #looks [aria-pressed="true"] .tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#22c55e;vertical-align:.06em}
 #looks.open [data-look].over .disc svg{animation:hop .5s cubic-bezier(.34,1.6,.64,1)}
@@ -57,6 +63,6 @@ html.board:has(#board.pale) #looks{--spot:.25;--a:#c8ff3d;--b:#fff;--c:#f0b429;-
 html.pouring::view-transition-old(looks){display:none}
 html.pouring::view-transition-new(looks){animation:none}
 
-@media (max-width:600px){#looks{top:max(13px,calc(env(safe-area-inset-top) + 3px));right:max(8px,env(safe-area-inset-right));width:46px;height:46px}#looks .liq{left:23px;top:23px}#looks-list [data-look]{right:0}#looks-list [data-look]:nth-child(1){top:62px}#looks-list [data-look]:nth-child(2){top:124px}#looks-list [data-look]:nth-child(3){top:186px}}
+@media (max-width:600px){#looks{top:max(13px,calc(env(safe-area-inset-top) + 3px));right:max(8px,env(safe-area-inset-right));width:46px;height:46px}#looks .liq{left:23px;top:23px}#looks-list [data-look]{right:0}#looks-list [data-look]:nth-child(1){top:62px}#looks-list [data-look]:nth-child(2){top:124px}#looks-list [data-look]:nth-child(3){top:186px}#looks-list [data-look]:nth-child(4){top:248px}}
 @media (prefers-reduced-motion:reduce){#looks *{animation:none!important;transition:none!important}}
 @media print{#looks{display:none}}

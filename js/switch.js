@@ -3,11 +3,12 @@
 // Quick way: press, slide to a theme, let go. The liquid is plain geometry, a few curves in one SVG path, so it costs next to nothing.
 (() => {
   const look = window.look; if (!look) return;
-  const THEMES = [['', 'Normal'], ['deep', 'Bottomless'], ['board', 'Circuit board']], { PI, sin, cos, hypot, atan2, acos, min, max, abs, exp } = Math;
+  const THEMES = [['', 'Normal'], ['deep', 'Bottomless'], ['board', 'Circuit board'], ['marble', 'Marble run']], { PI, sin, cos, hypot, atan2, acos, min, max, abs, exp } = Math;
   const ICON = {
     '': '<rect x="7.5" y="7.5" width="9" height="9" rx="1.5"/>',
     deep: '<path d="M12 3.2c3 3.5 6.2 7.2 6.2 10.8a6.2 6.2 0 0 1-12.4 0c0-3.6 3.2-7.3 6.2-10.8z"/>',
-    board: '<rect x="7.5" y="7.5" width="9" height="9" rx="1.2"/><path d="M10 7.5V4M14 7.5V4M10 20v-3.5M14 20v-3.5M7.5 10H4M7.5 14H4M20 10h-3.5M20 14h-3.5"/>'
+    board: '<rect x="7.5" y="7.5" width="9" height="9" rx="1.2"/><path d="M10 7.5V4M14 7.5V4M10 20v-3.5M14 20v-3.5M7.5 10H4M7.5 14H4M20 10h-3.5M20 14h-3.5"/>',
+    marble: '<circle cx="8.8" cy="9.2" r="4.1"/><path d="M3 12.9l18 6M15.2 6.6l5.8-2"/>'
   };
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), box = document.createElement('div'); box.id = 'looks';
   box.innerHTML = '<svg class="liq" aria-hidden="true"><path/><ellipse class="shine-spot" rx="6.5" ry="3.4"/></svg>' +
@@ -26,7 +27,7 @@
     return `M${p[0]}C${p.slice(1, 4).join()}C${p.slice(4, 7).join()}C${p.slice(7, 10).join()}C${p.slice(10).join()}Z`;
   };
   // What hangs between two drops: a neck with a waist that gets thinner, then it snaps, and both ends draw back into their drop
-  const ties = [{ tip: 0 }, { tip: 0 }, { tip: 0 }, { tip: 0 }], num = v => v.map(q => q.toFixed(2)).join(' ');
+  const ties = [...THEMES, 'feeler'].map(() => ({ tip: 0 })), num = v => v.map(q => q.toFixed(2)).join(' ');
   function neck(tie, a, b, ra, rb, reach) {
     const dx = b.x - a.x, dy = b.y - a.y, d = hypot(dx, dy); if (ra < 1 || rb < 1 || d <= abs(ra - rb) + .5) { tie.whole = d <= abs(ra - rb) + .5; return ''; }
     const ux = dx / d, uy = dy / d, gap = d - ra - rb, thick = 1 - max(0, gap) / reach, to = (o, along, side) => [o.x + ux * along - uy * side, o.y + uy * along + ux * side];
@@ -54,11 +55,11 @@
     const far = !open && mouse.near && !on ? min(BIG + 13, d - 12) : 0; pullTo(feeler, ux * far, uy * far, far ? 8.5 : 5, 150, 15, dt);   // it reaches for the pointer
     balls.forEach((b, i) => {
       if (open) { if (since < (balls.length - 1 - i) * .035) return; const push = over < 0 || over === i ? 0 : (i < over ? -1 : 1) * 4 / abs(i - over); pullTo(b, 0, STEP * (i + 1) + push, BALL + (over === i ? 3 : 0) + (chosen === i ? 4 + 2 * sin(clock * 12) : 0), 190, 15.5, dt); }   // the chosen one boils until its theme is there
-      else { const a = spin + i * 2 * PI / 3 - PI / 2; pullTo(b, heart.x + cos(a) * 8.6 + ux * lean * .5, heart.y + sin(a) * 8.6 + uy * lean * .5, BEAD, 330, 27, dt); }
+      else { const a = spin + i * 2 * PI / balls.length - PI / 2; pullTo(b, heart.x + cos(a) * 8.6 + ux * lean * .5, heart.y + sin(a) * 8.6 + uy * lean * .5, BEAD, 330, 27, dt); }
     });
   }
   function draw() {
-    const all = balls.map(b => b.r + RIM * min(1, b.r / 14)), reach = 8 + 54 * tack; let s = round(heart) + (feeler.r > .5 ? round(feeler) + neck(ties[3], heart, feeler, heart.r, feeler.r, 22) : '');
+    const all = balls.map(b => b.r + RIM * min(1, b.r / 14)), reach = 8 + 54 * tack; let s = round(heart) + (feeler.r > .5 ? round(feeler) + neck(ties.at(-1), heart, feeler, heart.r, feeler.r, 22) : '');
     if (open || balls.some(b => b.r > BEAD + 1.5)) balls.forEach((b, i) => { s += round(b, all[i] - b.r) + neck(ties[i], i ? balls[i - 1] : heart, b, i ? all[i - 1] : heart.r, all[i], reach); });
     path.setAttribute('d', s); spot.setAttribute('transform', `translate(${(heart.x - heart.r * .34).toFixed(1)} ${(heart.y - heart.r * .56).toFixed(1)}) rotate(-28) scale(${(heart.r / BIG).toFixed(2)})`);
     balls.forEach((b, i) => { discs[i].style.transform = `translate(${b.x.toFixed(2)}px,${(b.y - STEP * (i + 1)).toFixed(2)}px) scale(${(b.r / BALL).toFixed(3)})`; });

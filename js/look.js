@@ -1,12 +1,14 @@
 // The other looks of this site. The button in the top right corner (js/switch.js) switches to them and back:
 //   deep:  one text a page, as big as the screen, and no bottom
 //   board: the whole site is one circuit board, and you are the electricity
+//   marble: the whole site is one marble run on a wall
 // This file is all the normal look needs to know: it remembers the choice and fetches a look's own files when somebody wants it.
 (function () {
   var root = document.documentElement, home = document.currentScript.src.replace(/js\/look\.js.*$/, ''), here = location.pathname, coming = {}, on = '', busy = false, next = null;
   var LOOKS = {                          // name: its files, what else it needs at once, and the addresses that ask for it
     deep: { css: 'css/deep.css', js: ['js/deep-pages.js', 'js/deep.js'], need: [['assets/fonts/tinos-bold.ttf', 'arrayBuffer'], ['assets/fonts/tinos.ttf', 'arrayBuffer']], at: /^#(bottomless$|w-.|c-[0-9a-f]{6}-.)/i },   // or a link with somebody's own word
-    board: { css: 'css/board.css', js: ['js/deep-pages.js', 'js/board-pages.js', 'js/board.js'], need: [['assets/fonts/silk.woff2', 'arrayBuffer']], at: /^#circuit$/i }
+    board: { css: 'css/board.css', js: ['js/deep-pages.js', 'js/board-pages.js', 'js/board.js'], need: [['assets/fonts/silk.woff2', 'arrayBuffer']], at: /^#circuit$/i },
+    marble: { css: 'css/marble.css', js: ['js/deep-pages.js', 'js/marble-pages.js', 'js/marble.js'], need: [['assets/fonts/jost.woff2', 'arrayBuffer']], at: /^#marbles?$/i }
   };
   var saved = null; try { saved = localStorage.getItem('look'); } catch (e) {}
   var asked = Object.keys(LOOKS).filter(function (n) { return LOOKS[n].at.test(location.hash); })[0], first = asked || LOOKS[saved] && saved;   // senvor.dev/#bottomless, senvor.dev/#circuit
@@ -89,7 +91,7 @@
   // Get everything ready before anybody asks: the files and pages once the normal page is done and idle, the graphics when a pointer comes near a button.
   function warm(name, near) { return fetchLook(name, near).then(function (d) { return d.prepare(partNow()).then(function () { if (near) return d.lights(); }); }).catch(function () {}); }
   var line = navigator.connection || {}, spare = !line.saveData && !/2g/.test(line.effectiveType || ''), idle = function (f) { (window.requestIdleCallback || setTimeout)(f, { timeout: 3000 }); };
-  addEventListener('load', function () { if (spare && !on && !busy) setTimeout(function () { idle(function () { if (!on && !busy) warm('board').then(function () { idle(function () { if (!on && !busy) warm('deep'); }); }); }); }, 900); });
+  addEventListener('load', function () { if (spare && !on && !busy) setTimeout(function () { idle(function () { if (!on && !busy) warm('board').then(function () { idle(function () { if (!on && !busy) warm('deep').then(function () { idle(function () { if (!on && !busy) warm('marble'); }); }); }); }); }); }, 900); });
   document.addEventListener('DOMContentLoaded', function () { if (first) open(null, first, partAsked()); });
   // The new look changes the address without loading a page. Back in the normal look, an address of another file has to load for real.
   addEventListener('popstate', function () { if (!on && location.pathname !== here) location.reload(); });

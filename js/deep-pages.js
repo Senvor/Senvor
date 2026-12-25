@@ -143,7 +143,7 @@ function view(buttons) {
   buttons.forEach((b, i) => b.addEventListener('click', () => {
     let at = i; const img = h('img'), d = h('dialog', { class: 'view' }, h('form', { method: 'dialog' }, h('button', {}, 'Close')), img);
     const show = n => { at = (n + buttons.length) % buttons.length; const from = buttons[at].querySelector('img'); img.src = from.src; img.alt = from.alt; d.setAttribute('aria-label', from.alt); };
-    show(i); b.closest('#deep,#board').append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); b.focus(); });
+    show(i); b.closest('#deep,#board,#marble').append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); b.focus(); });
     d.addEventListener('click', e => { if (e.target === d || e.target === img) d.close(); });
     d.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
   }));
