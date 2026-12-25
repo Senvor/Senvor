@@ -30,6 +30,8 @@
 .pj-body h2{font-size:30px;margin-bottom:12px;display:flex;align-items:baseline;gap:12px}
 .pj-body h2 i{font:400 13px var(--mono);font-style:normal;color:var(--subtle)}
 .pj-body p{margin:0;max-width:64ch}
+.pj-body ul{margin:0;padding-left:1.2em;max-width:64ch}
+.pj-body li{margin-bottom:6px}
 .pj-side{position:sticky;top:84px;border:1px dashed var(--line);border-radius:8px;padding:18px;display:grid;gap:16px}
 .pj-side dt{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--subtle);margin-bottom:6px}
 .pj-side dd{margin:0}

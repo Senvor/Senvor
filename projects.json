@@ -15,9 +15,16 @@
       "OLED"
     ],
     "image": "/assets/projects/starbie-render.webp",
+    "why": "I made Starbie for HalfLife, following their Week 1 PCB design tutorial. Since this is my second hardware project, I wanted to build something a bit more interesting than my first one. Starbie is a tiny motion-controlled digital pet, basically a desktop Tamagotchi (totally not a Starboy). And yeah, I'm also trying to get that 3D printer prize lol. HalfLife gives me a reason to actually design, build and document my projects instead of leaving them as ideas.",
     "built": "A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom star-shaped PCB around the XIAO ESP32-C3. You tilt it to steer a radial menu (nap, play, feed, pet) with the MPU6050, shake it to play, and press two Gateron Milky Yellow Pro switches to pick actions or open the stats screen. An OLED shows the pet and its joy, energy and fullness bars, an RGB LED shows its mood, a DHT11 reads room temperature and humidity, and the stats are saved to flash so it remembers you after a reset. Schematic and PCB designed in KiCad, following a Week 1 PCB tutorial.",
     "stuck": "",
-    "learned": "My second hardware project, so I pushed for something more interesting than the first one, and HalfLife gave me a reason to actually design, build and document it instead of leaving it as an idea.",
+    "learned": [
+      "Importing custom symbols and footprints into KiCad, and assigning footprints to symbols",
+      "Getting the schematic into the PCB editor (through the project manager) and fixing DRC errors like overlapping edge cuts",
+      "Using vias to route on both layers instead of cramming everything onto the front copper",
+      "Sourcing a BOM across multiple suppliers when no single shop has everything",
+      "Swapping a part for one that's actually on the market and updating the PCB to match"
+    ],
     "category": "Hardware",
     "gallery": [
       [
@@ -46,9 +53,15 @@
       "JLCPCB"
     ],
     "image": "/assets/projects/devruler-renders.webp",
+    "why": "I have always loved watching hardware videos on YouTube, and one day I found a video showcasing a PCB ruler. I was instantly obsessed with the idea and decided to make my own custom PCB ruler. I started searching for a good Hack Club program to make it in, and after a while I found Forge, a really cool hardware-only HC program, and started working on my project.",
     "built": "An everyday ruler made for developers, designed from scratch in KiCad and made with JLCPCB. It packs hardware footprints for quick sizing, everyday commands for when your brain blanks, basic SI unit conversions and a little branding.",
     "stuck": "",
-    "learned": "I got hooked on the idea after seeing a PCB ruler in a hardware video, and designed the whole board myself.",
+    "learned": [
+      "Designing a PCB from scratch in KiCad",
+      "Using silkscreen for text, scales and graphics, so the board itself is the design",
+      "Getting a board ready for JLCPCB: Gerbers, the board outline, and checking everything before ordering",
+      "Taking a project through a Hack Club program, from an idea to a board in my hand"
+    ],
     "category": "Hardware",
     "gallery": [
       [
@@ -77,9 +90,15 @@
       "FeatureScript",
       "Python"
     ],
+    "why": "I wanted to make a desk toy that anyone with a 3D printer can make from just one spool of filament. I also didn't want anyone looking for glue halfway through building it, so I built the whole design around press-fit pegs.",
     "built": "A desk-sized marble race, about 36 x 40 x 22 cm, made only from printed parts and a few 12 mm steel balls. A funnel and tower with a tunnel through the centre, a double helix spiral around the tower, a long wavy track of 6 runs on 7 pillars, and a finish bowl, all joined with press-fit pegs. Modelled in Onshape, with Python scripts for model generation, fit checks and a marble physics sim where 10 marbles dropped in a row all reach the bowl. Not printed yet. The Onshape document is public, and the project is in review.",
     "stuck": "",
-    "learned": "",
+    "learned": [
+      "Modelling in Onshape and designing every joint around press-fit pegs",
+      "Generating parts with Python scripts instead of drawing each one by hand",
+      "Checking how parts fit together before printing anything",
+      "Writing a simple marble physics sim to make sure every marble reaches the bowl"
+    ],
     "category": "Hardware",
     "image": "/assets/projects/marbew-render.webp",
     "gallery": [
@@ -117,9 +136,15 @@
       "CSS",
       "JS"
     ],
+    "why": "I wanted to start something, then this movement started and I supported it too, so I built this to show my support.",
     "built": "A responsive archive site for the Cockroach Janta Party, an internet-born youth movement in India, with official website and petition links. I went for a papery, aesthetic look instead of a typical modern site.",
     "stuck": "",
-    "learned": "Advanced CSS layouts, responsive design techniques, visual storytelling through UI, and some JavaScript.",
+    "learned": [
+      "Advanced CSS layouts",
+      "Responsive design techniques",
+      "Visual storytelling through UI",
+      "Some JavaScript"
+    ],
     "category": "Web",
     "live": "https://cockroachjantaparty.senvor.dev",
     "image": "/assets/projects/cjp-logo.webp",
@@ -141,9 +166,16 @@
       "Node.js",
       "Express"
     ],
+    "why": "I wanted to build something with a real backend, not just a pretty page. A food ordering app felt perfect because it has everything: a menu to show, a cart to manage, a form to send and a server that has to trust nothing the browser says.",
     "built": "An online ordering site for a restaurant with 90 dishes across 6 categories: starters, burgers and wraps, pizza and pasta, Indian mains, breads and sides, and desserts and drinks. Tap dishes into a slide-in cart that saves itself in your browser, then check out and get an order number back. Orders go to a small Express server that looks up every price itself, so nobody can edit the page for a $0 pizza, and the restaurant sees them in an admin-locked orders view. Frontend on GitHub Pages, backend on Render. Made for Pixl's Order Up trial.",
     "stuck": "",
-    "learned": "Building a REST API with Express, validating data on the server instead of trusting the frontend, saving state in localStorage, CORS across two hosts, and auto-deploying with GitHub Actions.",
+    "learned": [
+      "Building a REST API with Express",
+      "Validating data on the server instead of trusting the frontend",
+      "Saving state in localStorage",
+      "CORS and splitting a frontend and backend across two hosts",
+      "Auto-deploying with GitHub Actions"
+    ],
     "category": "Web",
     "gallery": [],
     "image": "/assets/projects/tapdish-logo.webp",
@@ -168,9 +200,17 @@
     ],
     "image": "/assets/projects/ember-logo.webp",
     "shot": "/assets/projects/ember-site.webp",
+    "why": "The YouTube Music website is way too heavy for a low-end PC. I wanted a player that skips the browser and only grabs the audio, light enough to run smoothly on old hardware like a Celeron dual core with 4 GB of DDR2.",
     "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, playlist search, Radio, synced lyrics and Up next inside a full-screen player, real shuffle, and in v1.3.16, updates that are checked against a SHA-256 checksum before they install.",
     "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
-    "learned": "",
+    "learned": [
+      "Grabbing just the audio stream from YouTube Music and playing it with mpv",
+      "Keeping RAM use low enough for an old Celeron with 4 GB",
+      "Packaging a Python app into an exe with PyInstaller, and the files it forgets to include",
+      "Fixing crashes from a missing Vulkan driver by bundling the loader",
+      "Building a Daily Mix from what you actually play, all saved on your own PC",
+      "Building for Windows, macOS, Linux and Android with GitHub Actions"
+    ],
     "category": "App",
     "gallery": [],
     "live": "https://ember.senvor.dev"
@@ -189,9 +229,16 @@
     ],
     "image": "/assets/projects/purge-logo.webp",
     "shot": "/assets/projects/purge-site.webp",
+    "why": "My PC is old and kept running out of space. Most of it wasn't the apps I had. It was junk from apps I had uninstalled months ago, plus gigabytes of temp files. The usual cleaner apps are full of ads or want you to pay, so I wrote a small script that does the useful part and nothing else.",
     "built": "A single .bat file for Windows 10 and 11 that frees up space in one double-click. No installer, no account, nothing running in the background. It empties the Temp folders, C:\\Windows\\Temp, crash dumps and the DirectX shader cache, then goes through every other drive (D:, E:...) and clears its \\Temp and \\tmp folders. Other drives' Recycle Bins only get emptied if you say yes. After that it scans AppData, ProgramData and Program Files on every drive for leftover folders of any size, empty ones included, that don't match anything still installed, and lets you pick which ones go. It also clears installer and updater leftovers like SquirrelTemp and old NVIDIA and AMD driver installers. Anything you pick goes to the Recycle Bin, so you can always get it back, and it never touches your personal files or the registry. At the end it shows how much space you got back on each drive, and in total. I made it because my old PC kept running out of space, mostly from junk left by apps I'd uninstalled months ago, and the usual cleaner apps are full of ads or want you to pay.",
     "stuck": "",
-    "learned": "",
+    "learned": [
+      "Writing a real Windows batch script, and how weird batch syntax can get",
+      "Where Windows and apps actually hide junk: Temp, AppData, ProgramData and update caches",
+      "Matching leftover folders against installed apps (Store apps too) so nothing in use gets deleted",
+      "Using built-in tools like DISM, powercfg and Disk Cleanup safely",
+      "Always asking before deleting anything that can't come back"
+    ],
     "category": "App",
     "gallery": [],
     "live": "https://purge.senvor.dev"
@@ -208,9 +255,15 @@
       "GDScript",
       "Aseprite"
     ],
+    "why": "In most games, when you die you just respawn and nothing really changes. I wanted a game where death actually matters: you play as one character, they grow old, and if they have kids you carry on as the next generation. If your bloodline ends, that's it.",
     "built": "A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. It now has its own site at evogen.senvor.dev where you can play it in the browser, on a computer or a phone (a floating joystick, a big G button and full screen on mobile), next to a minimap of the world with its landmarks, a live character demo, the family tree, the bloodline rules and a devlog. There's also a tiny version in the Bloodline demo on my homepage.",
     "stuck": "",
-    "learned": "",
+    "learned": [
+      "Getting started with Godot and GDScript",
+      "Tile maps and directional player animations",
+      "Using custom Resources to store a character's data, like age, traits, parents and children",
+      "Building a simple aging and bloodline system that passes play to the next generation"
+    ],
     "category": "Game",
     "gallery": [],
     "live": "https://evogen.senvor.dev",
@@ -229,9 +282,16 @@
       "CSS",
       "JavaScript"
     ],
+    "why": "I made this for Hack Club Explorables, a program where you build an explorable essay, basically an essay you can play with. The topic I picked is something I think about a lot. India's education system is built around exams, and exams reward one kind of thinking: memorize, follow the steps, write the right answer. But some minds don't work in a straight line. They think in jumps, connect random things and go off on side quests, and the system mostly treats that as a problem instead of a strength. I didn't want to just write another rant about it. With small interactive simulations, you can actually play with the argument and see it for yourself instead of only reading it.",
     "built": "An interactive explorable that asks why India's education system is so bad for non-linear thinkers: a scrollable essay about how exam-first schooling treats minds that think in jumps, links and side quests, with small simulations you can play with along the way. Plain HTML, CSS and JavaScript on GitHub Pages, one file per simulation.",
     "stuck": "",
-    "learned": "",
+    "learned": [
+      "Turning an argument into small simulations people can play with",
+      "Writing an essay that people actually want to scroll through",
+      "Building each simulation as its own plain JavaScript file",
+      "Finding and citing real sources, like CBSE examiner instructions",
+      "Cutting stuff: removing extras made the whole thing clearer"
+    ],
     "category": "Web",
     "live": "https://nonlinearthinkers.senvor.dev",
     "gallery": [],
@@ -249,9 +309,15 @@
       "p5.js",
       "JavaScript"
     ],
+    "why": "I wanted to level up my programming and see what you can make with just code in a browser. Gravity felt perfect for that, because a few simple rules give you orbits, slingshots and crashes you never planned.",
     "built": "A gravity simulation in p5.js where every particle pulls on every other one based on mass and distance, so they sling each other around and form little chaotic solar systems in the browser. Built by following a Particle Physics workshop.",
     "stuck": "",
-    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
+    "learned": [
+      "Using vectors for position, velocity and acceleration for movement calculation",
+      "Newton's law of gravity in code, and softening it so particles that get close enough don't blow up",
+      "Using delta time so speed doesn't change with frame rate",
+      "Giving particles a starting spin so they orbit and move instead of aggregating"
+    ],
     "category": "Web",
     "live": "https://particlephysics.senvor.dev",
     "gallery": [],
@@ -268,9 +334,14 @@
       "HTML",
       "JavaScript"
     ],
+    "why": "I wanted to make something you can actually play with instead of just look at. Music already feels like it has colors and movement, so I tried to show that on screen.",
     "built": "Turns microphone input into a moving galaxy of particles in real time. Turn on your mic, play music, or shout, and the galaxy reacts. Built by following a Sound Galaxy workshop.",
     "stuck": "",
-    "learned": "Built to level up my programming and explore what modern web tools can do creatively.",
+    "learned": [
+      "How FFT splits sound into bass, mid and treble",
+      "Mic permissions work differently on phones, which is why you tap to start",
+      "Making the mic level adjust itself so it doesn't look dead or maxed out"
+    ],
     "category": "Web",
     "live": "https://soundgalaxy.senvor.dev",
     "gallery": [],
@@ -289,9 +360,16 @@
       "three.js",
       "Web Workers"
     ],
+    "why": "I always wondered how a computer actually works under all the layers, and I kept hearing that you can build the whole thing out of just one gate. So I tried it. I didn't want it to be just a diagram either. I wanted something you can see and poke at, so it became a 3D board you can zoom into until single gates fill the screen, slow down, and break on purpose.",
     "built": "A 16-bit computer simulated from 3,621 NAND gates and 124 flip-flops, shown as a 3D dev board in your browser. It plays Snake, draws fractals, burns fire and runs Conway's Life. Every piece of logic is made by one function, nand(a, b): the adder, shifter, multiplier, registers and decoder are built up from it, then sorted by depth and evaluated once per instruction. You can dive into the chip until single gates fill the screen, slow the clock to watch signals travel, fry a random gate to break the program, and write your own assembly for it. The computer runs in a web worker so the 3D view stays smooth.",
     "stuck": "",
-    "learned": "",
+    "learned": [
+      "How every other gate, an adder and a whole ALU can be built from just NAND",
+      "How flip-flops hold a bit, and how registers come out of them",
+      "Sorting gates by depth so the whole chip can be worked out once per instruction",
+      "Writing programs like Snake, fractals, fire and Life for my own CPU",
+      "Keeping thousands of gates running smoothly in Three.js"
+    ],
     "category": "Web",
     "gallery": [],
     "image": "/assets/projects/nand-machine-board.webp",
@@ -310,9 +388,15 @@
       "CSS",
       "JavaScript"
     ],
+    "why": "A lot of teens I know already sell stuff or want to start something, but most Hack Club programs are about code and hardware. I wanted a YSWS where the thing you ship is a real business with real customers, and you get funding to grow it. Like a lemonade stand, but real.",
     "built": "The landing page for Lemonade, a business YSWS (You Ship, We Ship) idea for Hack Club. You ship a real business with a working product or site and actual first customers; we ship funding to grow it, plus ad credits and free tools to get set up. Like a lemonade stand, but real. The page has the deal as a term sheet, how it works, a FAQ and a lemonade stand you can play with. Lemonade launches once the #lemonade channel on the Hack Club Slack reaches 100 members.",
     "stuck": "",
-    "learned": "",
+    "learned": [
+      "Writing a program pitch: rules, how it works, and a FAQ that answers questions before people ask",
+      "Laying out the deal like a term sheet so it's clear at a glance",
+      "Making a small playable lemonade stand in plain JavaScript",
+      "Setting up a custom domain on GitHub Pages"
+    ],
     "category": "Web",
     "gallery": [],
     "image": "/assets/projects/lemonade-logo.webp",

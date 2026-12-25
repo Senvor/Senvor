@@ -18,7 +18,7 @@ const soon = (id) => `<svg class="soon-art" viewBox="0 0 320 180" preserveAspect
 const cardMedia = (q) => q.image
   ? `<img src="${esc(q.image)}" alt="${esc(q.title)}"${q.category === "Hardware" ? "" : ' class="shot"'} loading="lazy" decoding="async">`
   : `<span class="tile soon">${soon(esc(q.slug))}<b>Coming soon</b></span>`;
-const has = (v) => v && v.trim() && v.trim() !== "TODO";
+const has = (v) => Array.isArray(v) ? v.length > 0 : v && v.trim() && v.trim() !== "TODO";
 
 await Promise.all(projects.map((p, i) => {
   const prev = projects[(i - 1 + projects.length) % projects.length];
@@ -27,7 +27,7 @@ await Promise.all(projects.map((p, i) => {
     p.live && `<a class="primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open live site ↗</a>`,
     `<a ${p.live ? "" : 'class="primary" '}href="https://github.com/Senvor/${esc(p.repo)}" target="_blank" rel="noopener">View repository ↗</a>`,
   ].filter(Boolean).join("");
-  const secs = [["What I built", p.built], ["Where I got stuck", p.stuck], ["What I learned", p.learned]].filter(([, v]) => has(v));
+  const secs = [["Why I built it", p.why], ["What I built", p.built], ["Where I got stuck", p.stuck], ["What I learned", p.learned]].filter(([, v]) => has(v));
   const n = secs.length;
   const values = {
     title: esc(p.title),
@@ -57,7 +57,7 @@ await Promise.all(projects.map((p, i) => {
           cardMedia(q) +
           `<b>${esc(q.title)}</b><small>${esc(q.tagline)}</small></a>`).join("") + `</div></section>`;
     })(),
-    sections: secs.map(([h, v], k) => `<section><h2><i>${String(k + 1).padStart(2, "0")}</i>${h}</h2><p>${esc(v)}</p></section>`).join("\n      "),
+    sections: secs.map(([h, v], k) => `<section><h2><i>${String(k + 1).padStart(2, "0")}</i>${h}</h2>${Array.isArray(v) ? `<ul>${v.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(v)}</p>`}</section>`).join("\n      "),
     gallery: p.gallery?.length
       ? `<section><h2>Gallery</h2><div class="pj-gallery" style="--n:${Math.min(p.gallery.length, 4)}">` +
         p.gallery.map(([src, cap]) => `<figure><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" data-zoom><figcaption>${esc(cap)}</figcaption></figure>`).join("") +
