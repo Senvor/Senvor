@@ -1,4 +1,5 @@
 Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos) Tinos-Italic.ttf: Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos) Tinos-Bold.ttf: Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos) Tinos-BoldItalic.ttf: Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)
+silk.woff2 (Senvor Silk) is a cut-down and renamed copy of Routed Gothic: Copyright (c) 2017, Darren Embry (https://webonastick.com/fonts/routed-gothic/), with Reserved Font Name Routed Gothic.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

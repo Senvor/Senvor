@@ -22,7 +22,7 @@ const tone = { night: false, paper: '#ffffff', ink: '#000000', link: '0,0,238', 
 try { tone.night = localStorage.getItem('deep-theme') === 'dark'; } catch {}
 function setTone(night) {
   Object.assign(tone, night ? { night, paper: '#000000', ink: '#ffffff', link: '158,158,255', g: 0 } : { night, paper: '#ffffff', ink: '#000000', link: '0,0,238', g: 255 }); BLANK = blank();
-  box.classList.toggle('night', night); root.style.setProperty('background', tone.paper, 'important'); $('tone')?.setAttribute('aria-pressed', night);
+  box.classList.toggle('night', night); if (open) root.style.setProperty('background', tone.paper, 'important'); $('tone')?.setAttribute('aria-pressed', night);
 }
 function switchTone() {
   const go = () => { setTone(!tone.night); try { localStorage.setItem('deep-theme', tone.night ? 'dark' : 'light'); } catch {} if (!inkOwn) $('ink').value = tone.ink; reset(); if (at !== null) { drop.state = 'away'; drop.t = -.4; } };
@@ -796,6 +796,7 @@ async function setUp() {                 // once: fonts, the bar, the label
   bar.append(h('nav', { 'aria-label': 'Main' }, [['home', 'Home'], ['work', 'Work'], ['about', 'About'], ['contact', 'Contact']].map(([k, t]) => h('a', { href: HOME + PART[k] }, t))),
     h('div', { id: 'tools' }, [button('fall', 'Fall', toggle), icon('sound', 'Sound', '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="on" d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/>', sound)],
       icon('tone', 'Light or dark', '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', switchTone),
+      icon('look-other', 'Switch to the circuit board look', '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V3.5M14.5 7V3.5M9.5 20.5V17M14.5 20.5V17M7 9.5H3.5M7 14.5H3.5M20.5 9.5H17M20.5 14.5H17"/>', e => window.look.open(e.currentTarget, 'board')),
       icon('look-back', 'Back to the normal look', '<path class="full" d="M12 2.8c3.2 3.7 6.6 7.6 6.6 11.4a6.6 6.6 0 0 1-13.2 0c0-3.8 3.4-7.7 6.6-11.4z"/>', e => window.look.close(e.currentTarget))));
   steps = STOPS.slice(1).map((t, i) => { const a = h('a', { href: '#' + t.toLowerCase() }, t); a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (at === null) visitStage(i + 1); }); return a; });
   box.append(bar, paperEl, main, canvas, h('aside', { id: 'label', hidden: true }, h('p', { id: 'tell' }), h('p', { id: 'size' }), h('nav', { id: 'steps', 'aria-label': 'Depth' }, steps))); document.body.append(box); setTone(tone.night); $('sound')?.setAttribute('aria-pressed', loud);
@@ -809,7 +810,7 @@ const hushSound = () => { audio?.ctx.suspend(); };
 window.deep = {
   async prepare(key) { await (made ??= setUp().catch(e => { made = null; throw e; })); try { await load(key); } catch { key = 'home'; await load(key); } return key; },   // all that can be done before anybody sees it
   show(key) {                            // the styles of this look are on now
-    open = pouring = true; box.hidden = false; history.scrollRestoration = 'manual'; for (const m of [route, sheets, spots, crops]) m.clear(); base = at = 0; depth = goal = 0; deepest = 0; landings = 0; route.set(0, key); pages.get(key).el.scrollTop = 0; fromLink(); reset(); settle(0); mouse.on = false; clock += .01;
+    open = pouring = true; box.hidden = false; root.style.setProperty('background', tone.paper, 'important'); history.scrollRestoration = 'manual'; for (const m of [route, sheets, spots, crops]) m.clear(); base = at = 0; depth = goal = 0; deepest = 0; landings = 0; route.set(0, key); pages.get(key).el.scrollTop = 0; fromLink(); reset(); settle(0); mouse.on = false; clock += .01;
   },
   async begin() {                        // it is on screen: get the lights ready
     pouring = false; wake(); if (ready) sizeLight(); try { await this.lights(); } catch (e) { console.error(e); return; }

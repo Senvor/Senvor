@@ -209,13 +209,27 @@ footer .foot{padding-bottom:max(var(--s7),calc(env(safe-area-inset-bottom) + var
 }
 @media (min-width:768px) and (pointer:coarse){.proj .conv{--row:44px}}
 
-/* ===== The water drop beside the light/dark button: switches to the bottomless look (js/look.js) ===== */
-.look path{fill:var(--sky);fill-opacity:0;transition:fill-opacity .2s}
-.look:hover path,.look.busy path{fill-opacity:.9}
+/* ===== The buttons beside the light/dark button switch to the other looks (js/look.js): a water drop and a chip ===== */
+.looks,.pick{display:contents}
+.look span{display:none}
+.look path,.look rect{fill:var(--sky);fill-opacity:0;transition:fill-opacity .2s}
+#look-board path,#look-board rect{fill:var(--gold)}
+.look:hover path,.look.busy path,.look:hover rect,.look.busy rect{fill-opacity:.9}
 .look.busy svg{animation:drip .45s ease-in-out infinite alternate}
 @keyframes drip{to{transform:translateY(3px) scale(.92,1.07)}}
 /* phones: the logo already goes home, so project pages drop their Home link like the home page does, and the drop fits */
 @media (max-width:600px){nav > a[href="/"]{display:none}}
-@media (max-width:380px){nav a,.more-btn{padding:6px 5px}.theme{width:34px}}
+/* and there is room for one of the two buttons: a tap opens it into both, with their names */
+@media (max-width:600px){
+  .looks{display:block;position:relative;width:40px;height:44px}
+  .pick{display:flex}
+  .looks:not(.open) .look + .look{display:none}
+  .looks.open .pick{position:absolute;right:-8px;top:0;height:44px;padding:0 4px;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:var(--shadow);animation:unfold .22s ease-out}
+  .looks.open .look{display:flex;align-items:center;gap:6px;width:auto;padding:0 12px 0 9px;border-radius:999px;font:500 14px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+  .looks.open .look span{display:inline}
+  .looks.open .look svg{flex:none}
+}
+@keyframes unfold{from{clip-path:inset(0 0 0 80% round 999px);opacity:.4}to{clip-path:inset(0 0 0 0 round 999px)}}
+@media (max-width:380px){nav a,.more-btn{padding:6px 5px}.theme,.looks{width:34px}}
 @media (max-width:340px){.logo{font-size:17px}nav a,.more-btn{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.look.busy svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.look.busy svg,.looks.open .pick{animation:none}}
