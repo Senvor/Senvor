@@ -16,8 +16,10 @@ try {
   for (const p of list) by[p.status] = (by[p.status] || 0) + 1;
   // Non-breaking spaces keep each stat on one line ("4 in progress"), so a narrow screen only wraps between stats.
   const nb = (t) => t.replace(/ /g, "\u00a0");
-  document.getElementById("project-count").textContent =
+  const line = document.getElementById("project-count"), text =
     [`${list.length} projects`, ...Object.entries(by).map(([s, n]) => `${n} ${s || "live"}`)].map(nb).join(" · ");
+  line.textContent = text;
+  motion.seen(line, () => motion.digits(line, line.textContent, true));
 } catch { /* leave empty */ }
 
 // Back-to-top button: appears after scrolling down a screen or so.

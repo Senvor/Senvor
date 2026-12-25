@@ -15,7 +15,7 @@
   // ---------- copy link ----------
   var share = document.querySelector(".pj-share");
   if (share) share.addEventListener("click", function () {
-    var done = function () { share.textContent = "Copied ✓"; setTimeout(function () { share.textContent = "Copy link"; }, 1600); };
+    var done = function () { if (window.motion) motion.copied(share); else share.textContent = "Copied"; };
     if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: document.title, url: location.href }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, done);
   });
@@ -47,8 +47,11 @@
       var f = document.createElement("iframe"), stage = document.createElement("div");
       f.src = box.dataset.src; f.title = "Live demo"; f.allow = "microphone; autoplay; fullscreen";
       stage.className = "pj-stage"; stage.appendChild(f);
+      // While it loads: a grey box with colour running along its edge. The demo fades through it when it is there.
+      var hold = document.createElement("div"), wait = document.createElement("div"), aura = document.createElement("i"); hold.className = "pj-hold"; hold.appendChild(stage); aura.className = "pj-aura"; wait.className = "pj-wait"; wait.innerHTML = '<span class="shine on">Loading the live demo</span>';
+      var here = function () { setTimeout(function () { box.classList.remove("wait"); }, 350); }; f.addEventListener("load", here); setTimeout(here, 12000);
       var open = document.createElement("a"); open.className = "pj-open"; open.href = box.dataset.src; open.target = "_blank"; open.rel = "noopener"; open.textContent = "Open full size ↗";
-      box.innerHTML = ""; box.appendChild(stage); box.appendChild(open); box.classList.add("on");
+      box.innerHTML = ""; box.append(aura, hold, wait, open); box.classList.add("on", "wait");
       var fit = function () { stage.style.transform = "scale(" + box.clientWidth / 1280 + ")"; };
       fit(); if ("ResizeObserver" in window) new ResizeObserver(fit).observe(box); else addEventListener("resize", fit);
     });
@@ -98,16 +101,20 @@
   }
   var stats = document.querySelector("[data-repo-stats]");
   if (stats) {
-    var repo = stats.dataset.repoStats, set = function (k, v) { var el = stats.querySelector('[data-gh="' + k + '"]'); if (el) el.textContent = v; };
+    var repo = stats.dataset.repoStats, asked = performance.now(), late = function () { return performance.now() - asked > 60; };
+    var set = function (k, v) { var el = stats.querySelector('[data-gh="' + k + '"]'); if (!el) return; el.textContent = v; if (late()) el.classList.add("arrive"); };
+    stats.querySelectorAll("[data-gh]").forEach(function (el) { el.innerHTML = '<span class="bone"></span>'; });
     gh(repo).then(function (r) {
-      set("pushed", ago(r.pushed_at)); set("language", r.language || "—"); set("stars", "★ " + r.stargazers_count);
+      set("pushed", ago(r.pushed_at)); set("language", r.language || "—"); set("stars", r.stargazers_count);
     }).catch(function () { set("pushed", "—"); set("language", "—"); set("stars", "—"); });
     var list = document.querySelector("[data-commits]");
+    if (list) list.innerHTML = [0, 1, 2, 3, 4].map(function (i) { return '<li class="bones" style="--i:' + i + '"><i class="bone"></i><i class="bone"></i></li>'; }).join("");
     if (list) gh(repo + "/commits?per_page=5").then(function (cs) {
       list.innerHTML = "";
       if (!cs.length) { list.innerHTML = '<li class="muted">No commits yet</li>'; return; }
-      cs.forEach(function (c) {
-        var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small");
+      cs.forEach(function (c, i) {
+        var li = document.createElement("li"); if (late()) { li.className = "arrive"; li.style.setProperty("--i", i); }
+        var a = document.createElement("a"), s = document.createElement("small");
         a.href = c.html_url; a.textContent = c.commit.message.split("\n")[0]; a.title = c.commit.message;
         s.textContent = ago(c.commit.author.date); li.appendChild(a); li.appendChild(s); list.appendChild(li);
       });

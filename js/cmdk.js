@@ -8,6 +8,13 @@
   var home = !!document.querySelector("main section[id] h2") && !!document.querySelector(".proj");
   var items = [];
 
+  // the × in the field: it appears once something is typed
+  var ask = document.createElement("div"), wipe = document.createElement("button");
+  ask.className = "pal-ask"; wipe.className = "pal-x"; wipe.type = "button"; wipe.setAttribute("aria-label", "Clear");
+  wipe.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+  q.parentNode.insertBefore(ask, q); ask.appendChild(q); ask.appendChild(wipe);
+  wipe.addEventListener("click", function () { if (window.motion) window.motion.dissolve(q, ask); q.value = ""; sel = 0; render(); q.focus(); });
+
   // Same list everywhere: read it from the homepage (this page, or a fetched copy of "/").
   // Links are root-relative so they work from any page.
   var collect = function (doc) {
@@ -35,8 +42,8 @@
   }
   var actions = [
     { t: "Toggle theme", k: "Action", f: function () { var b = $("theme"); if (b) b.click(); } },
-    { t: "Bottomless look", k: "Action", f: function () { if (window.look) window.look.open($("look"), "deep"); } },
-    { t: "Circuit board look", k: "Action", f: function () { if (window.look) window.look.open($("look-board"), "board"); } },
+    { t: "Bottomless look", k: "Action", f: function () { if (window.look) window.look.open($("looks-btn"), "deep"); } },
+    { t: "Circuit board look", k: "Action", f: function () { if (window.look) window.look.open($("looks-btn"), "board"); } },
     { t: "Copy email", k: "Action", f: copyEmail }
   ];
   if (home) items = collect(document).concat(actions);
@@ -51,7 +58,7 @@
 
   var sel = 0, shown = [];
   var render = function () {
-    var s = q.value.toLowerCase().trim();
+    var s = q.value.toLowerCase().trim(); ask.classList.toggle("full", !!q.value);
     shown = items.filter(function (it) { return !s || (it.t + " " + it.k).toLowerCase().indexOf(s) > -1; }).slice(0, 9);
     if (sel >= shown.length) sel = 0;
     ul.innerHTML = "";
@@ -81,7 +88,10 @@
       if (e.key === "Escape") close();
       else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); render(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); render(); }
-      else if (e.key === "Enter" && shown[sel]) { e.preventDefault(); run(shown[sel]); }
+      else if (e.key === "Enter" && document.activeElement !== wipe) {
+        e.preventDefault(); if (shown[sel]) return run(shown[sel]);
+        ul.firstChild.classList.add("wrong"); if (window.motion) window.motion.shake(ask);
+      }
     }
   });
   q.addEventListener("input", function () { sel = 0; render(); });

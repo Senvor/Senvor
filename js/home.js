@@ -1,5 +1,11 @@
 // Homepage extras: pixel starfield behind the hero, typing line, live stats.
 // The command menu (Ctrl/Cmd+K or "/") lives in cmdk.js.
+// The small animations come from js/motion.js. Should that file be missing, things simply change without them.
+var motion = window.motion || (function () {
+  var none = function () {}, set = function (el, t) { el.textContent = t; };
+  return { digits: set, label: set, copied: function (el) { set(el.querySelector("span") || el, "Copied"); }, shake: none, confetti: none, dissolve: none, toast: none, grow: function (b, p, o) { p.hidden = !o; }, seen: function (el, f) { f(); } };
+})();
+
 (function () {
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
@@ -61,10 +67,7 @@
   }
 
   // ---------- live stats ----------
-  var countUp = function (el, n) {
-    if (!el) return; if (reduce) { el.textContent = n; return; }
-    var s = performance.now(); (function f(ts) { var p = Math.min(1, (ts - s) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(s);
-  };
+  var countUp = function (el, n) { if (el) motion.digits(el, n, true, Math.max(0, 900 - performance.now())); };   // not before the line they are in has arrived
   fetch("projects.json").then(function (r) { return r.json(); }).then(function (list) {
     countUp($("st-shipped"), list.filter(function (p) { return !p.status; }).length);
     countUp($("st-wip"), list.filter(function (p) { return p.status === "in progress"; }).length);
@@ -85,9 +88,15 @@
   var ct = $("clock-t");
   if (ct) {
     var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
-    var tickClock = function () { ct.textContent = fmt.format(new Date()); setTimeout(tickClock, 60000 - Date.now() % 60000 + 50); };
+    var tickClock = function () { motion.digits(ct, fmt.format(new Date())); setTimeout(tickClock, 60000 - Date.now() % 60000 + 50); };
     tickClock();
   }
+
+  // the line above the filters counts what is on screen
+  var tally = function (box) {
+    var list = Array.prototype.filter.call(box.children, function (el) { return !el.hidden; }), wip = list.filter(function (el) { return el.querySelector(".badge.wip"); }).length, live = list.length - wip, out = $("project-count");
+    if (out) motion.digits(out, [list.length + (list.length === 1 ? " project" : " projects"), live && live + " live", wip && wip + " in progress"].filter(Boolean).map(function (t) { return t.replace(/ /g, "\u00a0"); }).join(" \u00b7 "));
+  };
 
   // filter tabs (Work and Skills)
   document.querySelectorAll(".tabs[data-for]").forEach(function (tabs) {
@@ -101,17 +110,18 @@
         el.hidden = !show;
         // no fade: filters get used a lot, and a repeated animation starts to feel slow
       });
+      if (box.id === "projects") tally(box);
     });
   });
 
   // "More" dropdown in the nav
   var mb = $("more-btn"), mm = $("more-menu");
   if (mb && mm) {
-    var setOpen = function (o) { mm.hidden = !o; mb.setAttribute("aria-expanded", o ? "true" : "false"); };
-    mb.addEventListener("click", function (e) { e.stopPropagation(); setOpen(mm.hidden); });
+    var shown = false, setOpen = function (o) { if (o === shown) return; shown = o; mb.setAttribute("aria-expanded", o ? "true" : "false"); motion.grow(mb, mm, o); };
+    mb.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!shown); });
     mm.addEventListener("click", function () { setOpen(false); });
-    document.addEventListener("click", function (e) { if (!mm.hidden && !mm.contains(e.target)) setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mm.hidden) { setOpen(false); mb.focus(); } });
+    document.addEventListener("click", function (e) { if (shown && !mm.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shown) { setOpen(false); mb.focus(); } });
   }
 
   // active section: 4px dot under its nav link
@@ -146,8 +156,8 @@
   // "Copy email" button in Still here?
   var ce = $("copy-email");
   if (ce) ce.addEventListener("click", function () {
-    var mail = "senvor@lazydeveloper.org", label = ce.textContent;
-    var done = function () { ce.textContent = "Copied"; setTimeout(function () { ce.textContent = label; }, 2000); };
+    var mail = "senvor@lazydeveloper.org";
+    var done = function () { motion.copied(ce); motion.confetti(ce); };
     var fb = function () { var ta = document.createElement("textarea"); ta.value = mail; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); done(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(done, fb); else fb();
   });
@@ -155,7 +165,7 @@
   // GitHub activity: May 24, 2026 to today, 7 rows, five shades; fails quietly
   var grid = $("cgrid"), load = $("cload"), tot = $("ctotal");
   if (grid) {
-    var fail = function () { if (load) load.textContent = "See my activity on GitHub"; };
+    var fail = function () { if (load) { load.textContent = "See my activity on GitHub"; load.classList.add("said"); } };
     var key = "gh:contrib2";
     var got = null;
     try { var c0 = JSON.parse(localStorage.getItem(key)); if (c0 && Date.now() - c0.t < 6 * 36e5) got = Promise.resolve(c0.d); } catch (e) {}
@@ -172,9 +182,9 @@
           var i = document.createElement("i"); i.className = "l" + Math.max(0, Math.min(4, x.level | 0));
           i.title = x.count + (x.count === 1 ? " contribution on " : " contributions on ") + x.date; frag.appendChild(i);
         });
-        grid.appendChild(frag); if (load) load.remove();
+        grid.appendChild(frag); grid.classList.add("arrive"); if (load) { load.style.opacity = 0; load.style.filter = "blur(6px)"; setTimeout(function () { load.remove(); }, 400); }
         var total = days.reduce(function (a, x) { return a + x.count; }, 0);
-        if (tot) tot.textContent = total + " contributions since May 24, 2026";
+        if (tot) { tot.innerHTML = "<b></b> contributions since May 24, 2026"; tot.firstChild.textContent = total; motion.seen(tot, function () { motion.digits(tot.firstChild, total, true); }); }
       }).catch(fail);
   }
 })();

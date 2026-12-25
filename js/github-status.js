@@ -27,8 +27,12 @@ function timeAgo(iso) {
 }
 
 document.querySelectorAll("[data-repo]").forEach(async (el) => {
+  const asked = performance.now();
+  el.classList.add("bone"); // a grey line holds the place until GitHub has answered
   try {
     const d = await getRepo(el.dataset.repo);
+    if (performance.now() - asked > 60) el.classList.add("arrive");
     el.textContent = `Last pushed ${timeAgo(d.pushed)}` + (d.stars ? ` · ★ ${d.stars}` : "");
   } catch { /* leave blank; the page works fine without it */ }
+  el.classList.remove("bone");
 });

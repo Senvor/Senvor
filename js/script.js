@@ -109,11 +109,8 @@
   document.querySelectorAll('[data-copy]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
-      var text=a.getAttribute('data-copy'),t=a.querySelector('span')||a,old=t.textContent;
-      function done(){
-        t.setAttribute('aria-live','polite');t.textContent='Copied!';
-        setTimeout(function(){t.textContent=old},1500);
-      }
+      var text=a.getAttribute('data-copy');
+      function done(){a.querySelector('span').setAttribute('aria-live','polite');window.motion.copied(a)}
       function fallback(){
         var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
         ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
@@ -126,16 +123,6 @@
     });
   });
 
-})();
-
-// ---------- Toast (small pixel notification) ----------
-(function(){
-  var el=null,timer;
-  window.senvorToast=function(msg){
-    if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
-    el.textContent=msg;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
-    clearTimeout(timer);timer=setTimeout(function(){el.classList.remove('show')},2400);
-  };
 })();
 
 // ---------- Easter egg: Konami code (or tap the name 5 times on a phone) ----------
@@ -180,19 +167,22 @@
     sel.value=pick;
   }
   function load(){var set=SETS[kind.value];fill(from,set,set.d[0]);fill(to,set,set.d[1]);calc()}
+  // digits that change pop in; a number that cannot be right turns red, and shakes its head once the visitor is done typing
+  function say(t,wrong){out.classList.toggle('wrong',!!wrong);val.classList.toggle('wrong',!!wrong);if(window.motion)window.motion.digits(out,t);else out.textContent=t}   // the first call comes before js/motion.js is there
   function calc(){
     var set=SETS[kind.value],raw=val.value.trim(),v=parseFloat(raw);
-    if(raw===''||!isFinite(v)){out.textContent='Enter a number to convert.';return}
+    if(raw===''||!isFinite(v)){say('Enter a number to convert.');return}
     var r,c;
     if(kind.value==='temp'){
       c=toC(v,from.value);
-      if(c<-273.15){out.textContent='That is below absolute zero.';return}
+      if(c<-273.15){say('That is below absolute zero.',true);return}
       r=fromC(c,to.value);
     }else r=v*factor(set,from.value)/factor(set,to.value);
-    out.textContent=fmt(v)+' '+from.value+' = '+fmt(r)+' '+to.value;
+    say(fmt(v)+' '+from.value+' = '+fmt(r)+' '+to.value);
   }
   kind.addEventListener('change',load);
   [val,from,to].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+  val.addEventListener('change',function(){if(!val.value.trim()||!isFinite(parseFloat(val.value))){say('Enter a number to convert.',true)}if(val.classList.contains('wrong'))window.motion.shake(val)});
   swap.addEventListener('click',function(){var a=from.value;from.value=to.value;to.value=a;calc()});
   load();
   box.hidden=false;

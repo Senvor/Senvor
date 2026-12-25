@@ -1,6 +1,6 @@
-// The other looks of this site. The buttons beside the light/dark button switch to them and back:
-//   deep:  one text a page, as big as the screen, and no bottom (the water drop)
-//   board: the whole site is one circuit board, and you are the electricity (the chip)
+// The other looks of this site. The button in the top right corner (js/switch.js) switches to them and back:
+//   deep:  one text a page, as big as the screen, and no bottom
+//   board: the whole site is one circuit board, and you are the electricity
 // This file is all the normal look needs to know: it remembers the choice and fetches a look's own files when somebody wants it.
 (function () {
   var root = document.documentElement, home = document.currentScript.src.replace(/js\/look\.js.*$/, ''), here = location.pathname, coming = {}, on = '', busy = false, next = null;
@@ -39,7 +39,7 @@
   }
   function dressAs(name) {               // one set of styles at a time; no name: the normal ones
     Array.prototype.forEach.call(document.styleSheets, function (s) { if (s.href && s.href.indexOf(home + 'css/') === 0 && !/-css$/.test(s.ownerNode.id)) s.disabled = !!name; });
-    Object.keys(LOOKS).forEach(function (n) { var link = document.getElementById(n + '-css'); if (link) link.media = n === name ? 'all' : 'not all'; root.classList.toggle(n, n === name); }); root.classList.remove('look-soon');
+    Object.keys(LOOKS).forEach(function (n) { var link = document.getElementById(n + '-css'); if (link) link.media = n === name ? 'all' : 'not all'; root.classList.toggle(n, n === name); }); root.classList.remove('look-soon'); document.dispatchEvent(new Event('look'));
   }
   // The new look spreads from the button like spilled water, and runs back into it.
   function pour(flip, button, out) {
@@ -84,26 +84,13 @@
   // Sound may only start inside a click, so the press on the button opens it. js/deep.js decides what is heard.
   var ear = null, sound = function () { if (!ear) ear = new (window.AudioContext || window.webkitAudioContext)(); return ear; };
 
-  window.look = { home: home, get: get, sound: sound, get heard() { return !!ear; }, open: open, close: close, get on() { return on; } };
+  window.look = { home: home, get: get, sound: sound, get heard() { return !!ear; }, open: open, close: close, warm: warm, get on() { return on; } };
   if (first) { root.classList.add('look-soon'); fetchLook(first, true).catch(function () {}); setTimeout(function () { root.classList.remove('look-soon'); }, 4000); }   // on a slow line, show the normal page meanwhile
   // Get everything ready before anybody asks: the files and pages once the normal page is done and idle, the graphics when a pointer comes near a button.
   function warm(name, near) { return fetchLook(name, near).then(function (d) { return d.prepare(partNow()).then(function () { if (near) return d.lights(); }); }).catch(function () {}); }
   var line = navigator.connection || {}, spare = !line.saveData && !/2g/.test(line.effectiveType || ''), idle = function (f) { (window.requestIdleCallback || setTimeout)(f, { timeout: 3000 }); };
   addEventListener('load', function () { if (spare && !on && !busy) setTimeout(function () { idle(function () { if (!on && !busy) warm('board').then(function () { idle(function () { if (!on && !busy) warm('deep'); }); }); }); }, 900); });
-  document.addEventListener('DOMContentLoaded', function () {
-    // On phones both buttons share one place: the first tap opens it, the second one chooses.
-    var box = document.querySelector('.looks'), small = matchMedia('(max-width:600px)'), shut = 0, main = document.querySelector('[data-look]'), label = main && main.getAttribute('aria-label');
-    function fold(wide) {
-      if (!box) return; wide = wide === true; clearTimeout(shut); box.classList.toggle('open', wide); if (wide) shut = setTimeout(fold, 7000);
-      if (small.matches) main.setAttribute('aria-expanded', wide); else main.removeAttribute('aria-expanded'); main.setAttribute('aria-label', small.matches && !wide ? 'Other looks' : label);
-    }
-    fold(); small.addEventListener('change', fold); document.addEventListener('click', function (e) { if (box && !box.contains(e.target)) fold(); });
-    document.querySelectorAll('[data-look]').forEach(function (b) {
-      var name = b.dataset.look; b.addEventListener('click', function () { if (box && small.matches && !box.classList.contains('open')) { fold(true); return; } fold(); try { if (localStorage.getItem(name + '-sound') !== 'off') sound().resume(); } catch (e) {} open(b, name); });
-      ['pointerenter', 'focus', 'touchstart'].forEach(function (t) { b.addEventListener(t, function () { warm(name, true); }, { passive: true, once: true }); });
-    });
-    if (first) open(null, first, partAsked());
-  });
+  document.addEventListener('DOMContentLoaded', function () { if (first) open(null, first, partAsked()); });
   // The new look changes the address without loading a page. Back in the normal look, an address of another file has to load for real.
   addEventListener('popstate', function () { if (!on && location.pathname !== here) location.reload(); });
 })();

@@ -24,8 +24,8 @@ await Promise.all(projects.map((p, i) => {
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
   const actions = [
-    p.live && `<a class="primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open live site ↗</a>`,
-    `<a ${p.live ? "" : 'class="primary" '}href="https://github.com/Senvor/${esc(p.repo)}" target="_blank" rel="noopener">View repository ↗</a>`,
+    p.live && `<a class="primary arrow up" href="${esc(p.live)}" target="_blank" rel="noopener">Open live site</a>`,
+    `<a class="${p.live ? "" : "primary "}arrow up" href="https://github.com/Senvor/${esc(p.repo)}" target="_blank" rel="noopener">View repository</a>`,
   ].filter(Boolean).join("");
   const secs = [["Why I built it", p.why], ["What I built", p.built], ["Where I got stuck", p.stuck], ["What I learned", p.learned]].filter(([, v]) => has(v));
   const n = secs.length;
@@ -54,7 +54,7 @@ await Promise.all(projects.map((p, i) => {
       const pool = [...same, ...projects.filter((q) => q.slug !== p.slug && q.category !== p.category)].slice(0, 3);
       return `<section class="pj-more"><h2>More ${same.length ? esc(p.category.toLowerCase()) + " " : ""}projects</h2><div class="pj-cards">` +
         pool.map((q) => `<a href="/projects/${q.slug}/">` +
-          cardMedia(q) +
+          `<span class="pic">${cardMedia(q)}</span>` +
           `<b>${esc(q.title)}</b><small>${esc(q.tagline)}</small></a>`).join("") + `</div></section>`;
     })(),
     sections: secs.map(([h, v], k) => `<section><h2><i>${String(k + 1).padStart(2, "0")}</i>${h}</h2>${Array.isArray(v) ? `<ul>${v.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(v)}</p>`}</section>`).join("\n      "),
@@ -67,7 +67,7 @@ await Promise.all(projects.map((p, i) => {
       ? `<dl><dt>Built with</dt><dd><ul class="chips">${p.stack.map((s) => `<li class="solid">${esc(s)}</li>`).join("")}</ul></dd></dl>`
       : "",
     hire: p.category === "Web"
-      ? `<div class="pj-hire"><p>Want a fast, responsive site like this for your business?</p><a href="${FIVERR}" target="_blank" rel="noopener">Hire me on Fiverr ↗</a></div>`
+      ? `<div class="pj-hire"><p>Want a fast, responsive site like this for your business?</p><a href="${FIVERR}" target="_blank" rel="noopener" class="arrow up">Hire me on Fiverr</a></div>`
       : "",
     prevNext:
       `<a rel="prev" href="/projects/${prev.slug}/"><small>← Previous</small><b>${esc(prev.title)}</b></a>` +

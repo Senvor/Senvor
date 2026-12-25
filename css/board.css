@@ -3,7 +3,7 @@
    Type: Senvor Silk, cut down from Routed Gothic by Darren Embry, SIL Open Font License 1.1, see assets/fonts/OFL.txt. js/board.js loads it. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0c0b;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;height:100%;overflow:hidden}
-body>:not(#board){display:none!important}
+body>:not(#board,#looks){display:none!important}
 #board{--mask:#0a0c0b;--silk:#f1f2ec;--dim:#a9ada4;--gold:#e8b84c;--side:clamp(18px,4.4vw,64px);--bar:52px;--s:clamp(15px,8.4px + .48vw,18px);--xs:clamp(13px,8.1px + .36vw,15.5px);color-scheme:dark;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--mask);color:var(--silk);font:clamp(17px,8.9px + .59vw,21px)/1.42 "Senvor Silk",ui-rounded,"Trebuchet MS",sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #board *{box-sizing:border-box;min-width:0}
 #board [hidden]{display:none}
@@ -24,7 +24,7 @@ cite{font-style:normal}
 #flat{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
 
 /* The edge connector on top */
-#board>header{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding:0 var(--side)}
+#board>header{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding:0 80px 0 var(--side)}     /* on the right: room for the theme button (css/switch.css) */
 header nav{display:flex;gap:clamp(14px,2vw,30px)}
 header nav a{display:flex;align-items:center;height:var(--bar);color:var(--silk);text-decoration:none}
 header nav a:hover,header nav a[aria-current]{color:var(--gold)}
@@ -201,7 +201,7 @@ button.icon{width:38px;height:38px;padding:0;display:grid;place-items:center;bor
 /* Phones: one column, and the page moves as a whole, together with the board under it */
 @media (max-width:720px){
 #board{--side:18px;font-size:16px}
-#board>header{padding:0 8px 0 var(--side)}
+#board>header{padding:0 60px 0 var(--side)}
 header nav{gap:clamp(8px,2.9vw,14px);font-size:15px}
 #tools{gap:0}
 button.icon{width:clamp(32px,8.9vw,36px)}

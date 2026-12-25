@@ -1,0 +1,191 @@
+/* ===== Motion: small answers to what a visitor does =====
+   Point, press, copy, type or wait, and the page answers. At rest everything looks the way it did before.
+   Loaded last, works together with js/motion.js. The number of each part is its number in the video these ideas come from. */
+:root{--out:cubic-bezier(.22,1,.36,1);--good:#22c55e;--bad:#ff5a5f;--bone:color-mix(in srgb,var(--ink) 10%,transparent)}
+:root[data-theme="light"]{--good:#15803d;--bad:#c81e2b}
+
+/* 1. 3D tilt: the picture leans towards the pointer, with a light under it */
+.proj .media,.pj-cards .pic,.avatar{transition:transform .7s var(--spring)}
+.proj .media.tilt,.pj-cards .pic.tilt,.avatar.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .14s ease-out}
+.avatar.tilt{transform:perspective(600px) rotateX(calc(var(--rx,0deg)*1.9)) rotateY(calc(var(--ry,0deg)*1.9))}
+.pj-cards .pic{display:block;position:relative;border-radius:6px;overflow:hidden}
+.avatar{position:relative}
+.proj .media::after,.pj-cards .pic::after,.avatar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.26),rgba(255,255,255,.07) 38%,transparent 62%),radial-gradient(560px circle at var(--gx,50%) var(--gy,50%),transparent 30%,rgba(0,0,0,.2))}
+.tilt::after{opacity:1!important}
+
+/* 2. Numbers: only the digits that changed move, one after the other */
+.dg{position:relative;display:inline-block}
+.dg>span{display:inline-block;animation:dg .55s var(--spring) backwards;animation-delay:calc(var(--i)*55ms + var(--w,0ms))}
+.dg[data-was]::before{content:attr(data-was);position:absolute;left:0;top:0;animation:dg-out .2s ease-in both;animation-delay:calc(var(--i)*55ms + var(--w,0ms))}
+@keyframes dg{from{opacity:0;filter:blur(4px);transform:translateY(.8em)}}
+@keyframes dg-out{to{opacity:0;filter:blur(4px);transform:translateY(-.8em)}}
+
+/* 3. Labels swap with a soft blur (js/motion.js does the moving) */
+.lab{display:inline-grid;white-space:nowrap}
+.lab>span{grid-area:1/1;justify-self:start;display:inline-flex;align-items:center;gap:.42em}
+.clinks a .lab>span,.cmail .lab>span,.clinks span:has(.lab),.cmail span:has(.lab),.clinks a .lab,.cmail .lab{overflow:visible}
+
+/* 7. The tick arrives blurred and turned, then draws itself */
+.tick{flex:none;width:1.1em;height:1.1em;overflow:visible;fill:none;stroke:var(--good);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:tick .5s var(--out) backwards}
+.tick path{stroke-dasharray:15;animation:draw .34s .14s ease-out backwards}
+@keyframes tick{from{opacity:0;filter:blur(8px);transform:translateY(.4em) scale(.5) rotate(-35deg)}}
+@keyframes draw{from{stroke-dashoffset:15}}
+.btn:not(.alt) .tick,.toast .tick{stroke:currentColor}
+
+/* 6. Icon swap: the sun and the moon trade places */
+:root[data-theme] #theme svg{grid-area:1/1;display:block;transition:opacity .22s,filter .22s,transform .5s var(--spring)}
+:root[data-theme="dark"] #theme .i-moon,:root[data-theme="light"] #theme .i-sun{opacity:0;filter:blur(3px);transform:scale(.25) rotate(-70deg)}
+.ci{transition:opacity .2s,filter .2s,transform .4s var(--spring)}
+.clinks a,.cmail{position:relative}
+.done>.ci{opacity:0;filter:blur(3px);transform:scale(.25)}
+.done>.tick{position:absolute;font-size:16px}
+
+/* 8. A row of skills: the one under the pointer rises and takes its neighbours along */
+.chips li{transition:transform .55s var(--spring)}
+.chips.lift li{transform:translateY(var(--up,0px)) scale(var(--big,1));transition:transform .28s var(--out)}
+
+/* 9. A pile of photos that fans out */
+.stack{position:relative;display:grid;place-items:center;height:clamp(230px,34vw,380px);margin-top:var(--s2);border-radius:16px;isolation:isolate}
+.stack img{grid-area:1/1;width:min(60%,400px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#0b0b10;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .75s var(--spring)}
+.stack img:nth-child(1){--x:-3.4%;--y:1.5%;--r:-4.5deg}
+.stack img:nth-child(2){--x:3.2%;--y:-1%;--r:3.6deg}
+.stack img:nth-child(3){z-index:1}
+.stack.fan img:nth-child(1){--x:-52%;--y:4%;--r:-8deg}
+.stack.fan img:nth-child(2){--x:52%;--y:4%;--r:8deg;transition-delay:.03s}
+.stack.fan img:nth-child(3){--y:-2.5%}
+@media (hover:hover){.stack:hover img:nth-child(1){--x:-52%;--y:4%;--r:-8deg}.stack:hover img:nth-child(2){--x:52%;--y:4%;--r:8deg;transition-delay:.03s}.stack:hover img:nth-child(3){--y:-2.5%}}
+@media (max-width:600px){.stack{height:56vw;margin-bottom:var(--s2)}.stack img{width:64%}.stack.fan img:nth-child(1){--x:-26%;--r:-9deg}.stack.fan img:nth-child(2){--x:26%;--r:9deg}}
+
+/* 10. Something is wrong: a shake that gets smaller */
+.shake{animation:shake .42s linear}
+@keyframes shake{0%,100%{transform:none}18%{transform:translateX(-8px)}40%{transform:translateX(6px)}62%{transform:translateX(-4px)}82%{transform:translateX(1.5px)}}
+.conv input.wrong{border-color:var(--bad);color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 22%,transparent)}
+.conv input.wrong:focus-visible{outline-color:var(--bad)}
+.conv-out.wrong,.pal-box li.none.wrong{color:var(--bad)}
+.conv input{transition:border-color .2s,color .2s,box-shadow .2s}
+
+/* 11. Clearing the search: the words come loose and drift away */
+.pal-ask{position:relative}
+.pal-box .pal-ask input{padding-right:52px}
+.pal-x{position:absolute;right:8px;top:50%;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer;opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .15s,transform .3s var(--spring),visibility .15s,background-color .15s}
+.pal-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.pal-ask.full .pal-x{opacity:1;visibility:visible;transform:none}
+.pal-x:hover{background:var(--card);color:var(--ink)}
+.pal-gone{position:absolute;inset:0;padding:14px 16px;font:400 16px var(--body);line-height:normal;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);display:flex;align-items:center}
+.pal-gone span{display:inline-block;white-space:pre;animation:drift .46s ease-in both;animation-delay:calc(var(--i)*38ms)}
+@keyframes drift{to{opacity:0;filter:blur(6px) drop-shadow(0 12px 5px rgba(0,0,0,.55));transform:translate(10px,-13px) scale(1.03)}}
+.pal-ask input::placeholder{transition:opacity .3s}
+.pal-ask.clearing input::placeholder{opacity:0;transition:none}
+
+/* 12. Waiting for GitHub: grey shapes in the right size, then the real thing fades through them */
+.bone,.now.bone:empty{display:block;border-radius:5px;background:var(--bone);animation:bone 1.1s ease-in-out infinite alternate}
+@keyframes bone{to{opacity:.38}}
+.now.bone:empty{width:11.5em;height:1em;margin:.3em 0}
+.pj-stats .bone{display:inline-block;width:3.6em;height:.95em;vertical-align:-.1em}
+.pj-commits .bones{border-left-color:transparent;gap:6px}
+.pj-commits .bone:first-child{width:calc(96% - var(--i)*9%);height:13px}
+.pj-commits .bone:last-child{width:5.2em;height:10px}
+.js .cload{font-size:0;color:transparent;transition:opacity .4s,filter .4s}
+.js .cload:not(.said){--c:color-mix(in srgb,var(--ink) 11%,var(--bg));background:conic-gradient(from 90deg at 3px 3px,var(--c) 90deg,transparent 0) -3px -3px/13px 13px;height:88px;width:min(100%,403px);animation:bone 1.1s ease-in-out infinite alternate}
+.js .cload.said{font-size:var(--t-xs);color:var(--subtle)}
+.arrive{animation:arrive .5s var(--out) backwards;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes arrive{from{opacity:0;filter:blur(7px);transform:translateY(5px)}}
+
+/* 13. Text arrives in order: the heading, then what belongs to it */
+.js .reveal{opacity:1;transform:none;transition:none}
+.js .reveal>*{opacity:0}
+.js .reveal.is-visible>*{opacity:1;animation:rise .65s var(--out) backwards}
+.js .reveal.is-visible>.sh{animation-name:rise-soft}
+.js .reveal.is-visible>:nth-child(2){animation-delay:.09s}
+.js .reveal.is-visible>:nth-child(3){animation-delay:.15s}
+.js .reveal.is-visible>:nth-child(n+4){animation-delay:.21s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes rise-soft{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+.who>*,.pills,.typed,.hero>.cta,.stats,.pj-kicker,.pj h1,.pj-tagline,.pj-actions{animation:rise-soft .7s var(--out) backwards}
+.role,.pj h1{animation-delay:.09s}
+.meta,.pj-tagline{animation-delay:.16s}
+.pills,.pj-actions{animation-delay:.23s}
+.typed{animation-delay:.28s}
+.hero>.cta{animation-delay:.33s}
+.stats{animation-delay:.38s}
+
+/* 14. A light sweeps across the words */
+@supports (background-clip:text) or (-webkit-background-clip:text){
+.shine{--lo:var(--soft);--hi:var(--ink);color:transparent;background:linear-gradient(100deg,var(--lo) 38%,var(--hi) 50%,var(--lo) 62%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 1.5s 1.3s ease-in-out backwards}
+}
+:root[data-theme="dark"] .pill .shine{--hi:var(--gold-light)}
+:root[data-theme="light"] .pill .shine{--hi:var(--gold-light)}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.shine.on{animation:shine 1.6s ease-in-out infinite}
+@media (hover:hover){a.pill:hover .shine{animation:shine-again 1.1s ease-in-out;--lo:var(--ink)}}
+@keyframes shine-again{from{background-position:100% 0}to{background-position:0 0}}
+@media (forced-colors:active){.shine{color:LinkText;background:none}}
+
+/* 15. The live demo is on its way: colour runs along the edge of the box */
+.pj-frame.on{overflow:visible;background:none;border-color:transparent}
+.pj-hold{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#000}
+.pj-wait{position:absolute;inset:0;z-index:1;border-radius:inherit;display:grid;place-items:center;background:var(--card);font:500 14px var(--body);transition:opacity .5s,filter .5s}
+.pj-aura{position:absolute;inset:-22px;z-index:-1;border-radius:28px;overflow:hidden;transition:opacity .5s;filter:blur(9px)}
+.pj-aura::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;margin:-70% 0 0 -70%;background:conic-gradient(#ff5fa2,#ffb74d 12%,transparent 27%,transparent 45%,#3dffb0 58%,#4dc3ff 70%,#9b5cff 84%,#ff5fa2);animation:turn 2.6s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.pj-frame.on:not(.wait)>.pj-wait{opacity:0;filter:blur(8px);pointer-events:none}
+.pj-frame.on:not(.wait)>.pj-aura{opacity:0}
+.pj-open{z-index:2}
+
+/* 16. The menu grows out of its button (js/motion.js) */
+.more-menu{transform-origin:100% 0}
+
+/* 17. A message comes with a spring and leaves faster than it came */
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;opacity:0;visibility:hidden;filter:blur(5px);transform:translateY(8px) scale(.96);transition:transform .16s ease-in,opacity .16s,filter .16s,visibility 0s .16s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;visibility:visible;filter:none;transform:none;animation:none;transition:transform .6s var(--spring),opacity .25s,filter .3s}
+@starting-style{.toast.show{opacity:0;filter:blur(5px);transform:translateY(26px) scale(.9)}}
+
+/* 18. A star instead of a heart, because this one counts: it opens the project on GitHub */
+.pj-stats .star{padding:0}
+.star a{display:grid;gap:2px;padding:14px 24px;color:inherit;text-decoration:none}
+.star b{display:flex;align-items:center;gap:7px;overflow:visible}
+.star .st{position:relative;width:16px;height:16px;flex:none}
+.star svg{display:block;width:16px;height:16px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;transition:fill .15s,stroke .15s}
+.star .st i{position:absolute;left:50%;top:50%;width:var(--d,4px);height:var(--d,4px);margin:calc(var(--d,4px)/-2);border-radius:50%;background:var(--gold);opacity:0}
+.star .st i:nth-child(3n){background:var(--sky)}
+.star .st i:nth-child(3n+1){background:#ff7ab8}
+.star a:is(:hover,:focus-visible) svg{fill:var(--gold);stroke:var(--gold);animation:star .6s var(--spring)}
+.star a:is(:hover,:focus-visible) .st i{animation:bits .62s var(--out)}
+@keyframes star{from{transform:scale(.3) rotate(-30deg)}}
+@keyframes bits{0%{opacity:0;transform:none}15%{opacity:1}60%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--f)) scale(.3)}}
+
+/* 19. The arrow opens up: a corner at rest, a whole arrow when you point at it */
+.links a::after,.links a:first-child::after,.arrow::after{content:"";display:inline-block;width:12px;height:10px;margin-left:5px;vertical-align:-.5px;opacity:.75;background:currentColor;--tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4-4 4'/%3E%3C/svg%3E");
+  -webkit-mask:var(--tip) right center/6px 10px no-repeat,linear-gradient(#000 0 0) right 1.4px top 50%/0 1.7px no-repeat;mask:var(--tip) right center/6px 10px no-repeat,linear-gradient(#000 0 0) right 1.4px top 50%/0 1.7px no-repeat;
+  transform:translateX(-5px);transition:-webkit-mask-size .28s var(--out),mask-size .28s var(--out),transform .28s var(--out),opacity .2s}
+.links a:not(:first-child)::after,.arrow.up::after{transform:translate(-4px,1px) rotate(-45deg)}
+.pj-actions .arrow::after{margin-left:-2px}
+.links a:is(:hover,:focus-visible)::after,.arrow:is(:hover,:focus-visible)::after,.proj:hover:not(:has(.links a:not(:first-child):hover)) .links a:first-child::after{opacity:1;transform:none;-webkit-mask-size:6px 10px,10px 1.7px;mask-size:6px 10px,10px 1.7px}
+.links a:not(:first-child):is(:hover,:focus-visible)::after,.arrow.up:is(:hover,:focus-visible)::after{transform:rotate(-45deg)}
+
+/* 20. What I learned: the boxes tick themselves off when you get there */
+.pj-body section>ul{list-style:none;padding:0}
+.pj-body section>ul>li{position:relative;padding-left:32px;margin-bottom:10px}
+.pj-body section>ul>li::before,.pj-body section>ul>li::after{content:"";position:absolute;left:0;top:.18em;width:20px;height:20px;border-radius:6px}
+.pj-body section>ul>li::before{background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);transition:background-color .2s,box-shadow .2s,transform .45s var(--spring);transition-delay:calc(var(--n,0)*.11s + .25s)}
+.pj-body section>ul>li::after{background:var(--on-gold);--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 10.4l3.2 3.2 6.4-7'/%3E%3C/svg%3E");-webkit-mask:var(--ok) center/100% no-repeat;mask:var(--ok) center/100% no-repeat;clip-path:inset(0);transition:clip-path .34s ease-out;transition-delay:calc(var(--n,0)*.11s + .36s)}
+.rv:not(.in)>ul>li::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transform:scale(.8)}
+.rv:not(.in)>ul>li::after{clip-path:inset(0 100% 0 0)}
+.pj-body li:nth-child(2){--n:1}.pj-body li:nth-child(3){--n:2}.pj-body li:nth-child(4){--n:3}.pj-body li:nth-child(5){--n:4}.pj-body li:nth-child(6){--n:5}.pj-body li:nth-child(7){--n:6}.pj-body li:nth-child(n+8){--n:7}
+
+/* The way back up pops in instead of just being there */
+.to-top{animation:popup .5s var(--spring)}
+@keyframes popup{from{opacity:0;transform:scale(.4)}}
+
+/* 4. Confetti is drawn on a canvas that lies over the button for two seconds */
+.confetti{position:absolute;z-index:65;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-delay:0s!important}
+  .js .reveal>*{opacity:1}
+  .shake,.toast{animation:none;transform:none}
+  .rv:not(.in)>ul>li::before{background:var(--gold);transform:none}
+  .rv:not(.in)>ul>li::after{clip-path:none}
+  .pj-aura{display:none}
+}
