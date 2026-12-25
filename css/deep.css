@@ -77,11 +77,8 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
 /* About: one paragraph */
 .tale{flex:1 0 auto;font-size:clamp(22px,2.4vw + 1.4vh,64px);line-height:1.17;margin-top:.15em}
 .tale img{float:left;width:3.36em;height:3.36em;margin:.18em .32em .1em 0}
-.three{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:start;margin-top:clamp(18px,3vh,34px)}
-.three p+p{margin-top:.35em}
-.days{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,12px);gap:2px;margin:7px 0 6px}
-.days i{aspect-ratio:1;background:color-mix(in srgb,var(--ink) 9%,var(--paper))}
-.days .l1{background:color-mix(in srgb,var(--ink) 32%,var(--paper))}.days .l2{background:color-mix(in srgb,var(--ink) 54%,var(--paper))}.days .l3{background:color-mix(in srgb,var(--ink) 76%,var(--paper))}.days .l4{background:var(--ink)}.days .off{background:none}
+.two{display:grid;grid-template-columns:1.25fr 1fr;align-items:start;margin-top:clamp(18px,3vh,34px)}
+.two p+p{margin-top:.35em}
 
 /* A project */
 .project{display:block;padding-bottom:0}
@@ -102,27 +99,9 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
 .shots button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .shots img{width:100%}
 .shots figcaption{margin-top:8px}
-.demo iframe{display:block;border:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
-.stage{overflow:hidden;border:1px solid var(--ink)}
-.demo button{min-height:44px;margin-top:10px}
-.commits li{display:flex;gap:6px 18px;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
-.commits li:last-child{border-bottom:1px solid var(--line)}
-.commits span{flex:none}
 .line{margin-top:clamp(16px,2.6vh,26px)}
 .door{margin-top:clamp(56px,12vh,130px);padding-bottom:clamp(20px,4vh,40px)}
 .door .big{margin:.06em 0 .13em}
-.tree{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
-.tree button{padding:8px;background:none;color:inherit}
-.tree button:hover{background:none;color:inherit;outline:1px solid var(--ink)}
-.tree [aria-pressed=true]{outline:3px solid var(--link)!important}
-.tree canvas{display:block;width:80px;height:80px;image-rendering:pixelated}
-.convert{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:14px}
-.convert label{display:grid;gap:3px}
-.convert input,.convert select,.convert button{height:44px;padding:0 10px;border:1px solid var(--ink);border-radius:0;background:var(--paper)}
-.convert button{padding:0 16px}
-.convert button:hover{background:var(--ink)}
-.convert input{width:8em}
-.part>div>.answer{font-size:28px;margin-top:14px}
 .view{position:fixed;inset:0;display:grid;place-items:center;width:100%;height:100%;max-width:none;max-height:none;padding:16px;border:0;color:var(--ink);background:var(--paper)}
 .view:not([open]){display:none}
 .view img{max-width:100%;max-height:calc(100vh - 100px);object-fit:contain}
@@ -152,8 +131,8 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
 
 @media(max-width:760px){
   #deep{font-size:17px}
-  .three,.lead,.part{grid-template-columns:minmax(0,1fr)}
-  .three{gap:18px}
+  .two,.lead,.part{grid-template-columns:minmax(0,1fr)}
+  .two{gap:18px}
   .part h2,.part>div>p,.part ul:not([class]){font-size:20px}
   .shots{grid-template-columns:minmax(0,1fr)}
   .links{columns:3 5em;column-gap:14px}

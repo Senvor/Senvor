@@ -27,12 +27,11 @@ function homePages(d, deep) {
     h('ul', { class: 'balls' }, cards.map(c => h('li', { 'data-state': c.state.replace(/\W+/g, '-') }, h('a', { class: 'glassy', href: c.href, 'data-line': c.line, 'data-made': list(c.made) }, h('img', { class: 'ball', src: c.pic, alt: '', width: 256, height: 256 }), h('span', { class: 'label' }, h('b', {}, c.name), h('small', {}, (({ web: 'web', hardware: 'hardware', games: 'game', apps: 'app' })[c.kind] || c.kind) + (c.state === 'live' ? '' : ', ' + c.state))))))),
     h('p', { class: 'says', id: 'told', 'data-says': `${cards.length} projects: ${tally}. ${touch.matches ? 'Tap a marble and ride along with it.' : 'Point at a marble to look into it, click it and ride along.'}` }));
 
-  const about = deep.about.el, contact = deep.contact.el, tale = about.querySelector('.tale'), [build, , activity] = all(about, '.foot > div'); tale.querySelector('img')?.remove();
+  const about = deep.about.el, contact = deep.contact.el, tale = about.querySelector('.tale'), [build] = all(about, '.foot > div'); tale.querySelector('img')?.remove();
   const chips = s => all(d, `#skills .chips .${s}`).map(say), legend = all(d, '#skills .legend b').map(say);
   const me = page('about', deep.about.title, h('h1', { class: 'hid' }, t('#about h2') || 'About'), h('p', { class: 'tale' }, ...copyOf(tale)),
     build && h('div', { class: 'now-on' }, ...copyOf(build)),
-    h('div', { class: 'cups' }, h('h2', {}, t('#skills h2')), h('ul', {}, chips('solid').map(s => h('li', {}, h('i', { class: 'cup full', 'aria-hidden': true }), s)), chips('learning').map(s => h('li', { class: 'soft' }, h('i', { class: 'cup', 'aria-hidden': true }), s))), h('p', { class: 'key-to' }, `A marble in the cup: ${(legend[0] || 'comfortable').toLowerCase()}. An empty cup: ${(legend[1] || 'still learning').toLowerCase()}.`)),
-    h('div', { class: 'activity' }, ...copyOf(activity)));
+    h('div', { class: 'cups' }, h('h2', {}, t('#skills h2')), h('ul', {}, chips('solid').map(s => h('li', {}, h('i', { class: 'cup full', 'aria-hidden': true }), s)), chips('learning').map(s => h('li', { class: 'soft' }, h('i', { class: 'cup', 'aria-hidden': true }), s))), h('p', { class: 'key-to' }, `A marble in the cup: ${(legend[0] || 'comfortable').toLowerCase()}. An empty cup: ${(legend[1] || 'still learning').toLowerCase()}.`)));
 
   const [who, where] = mail.split('@'), quote = d.querySelector('.quote');
   const reach = page('contact', deep.contact.title, h('h1', { class: 'hid' }, t('#connect h2') || 'Contact'),

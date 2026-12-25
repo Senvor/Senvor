@@ -31,13 +31,12 @@ function homePages(d, deep) {
     h('div', { class: 'lcd show', 'aria-hidden': true }, h('div', { class: 'glass' }, h('img', { alt: '' }), h('h2', {}), h('p', {}))),
     h('p', { class: 'says', id: 'tally' }, `${cards.length} projects: ${tally}. ${touch.matches ? 'Tap a chip to go to it.' : 'Point at a chip to see it, click it to go there.'}`));
 
-  const about = deep.about.el, contact = deep.contact.el, tale = about.querySelector('.tale'), [build, skills, activity] = all(about, '.foot > div');
+  const about = deep.about.el, contact = deep.contact.el, tale = about.querySelector('.tale'), [build] = all(about, '.foot > div');
   tale.querySelector('img')?.remove();
   const chips = s => all(d, `#skills .chips .${s}`).map(say), legend = all(d, '#skills .legend b').map(say);
   const me = page('about', deep.about.title, h('h1', { class: 'hid' }, t('#about h2') || 'About'), h('p', { class: 'tale' }, ...copyOf(tale)),
     build && h('div', { class: 'now' }, ...copyOf(build)),
-    h('div', { class: 'bom' }, h('h2', {}, t('#skills h2')), h('ul', {}, chips('solid').map(s => h('li', {}, h('i', { class: 'cap full', 'aria-hidden': true }), s)), chips('learning').map(s => h('li', { class: 'soft' }, h('i', { class: 'cap half', 'aria-hidden': true }), s))), h('p', { class: 'key-to' }, h('span', {}, h('i', { class: 'cap full' }), (legend[0] || 'Comfortable')), h('span', {}, h('i', { class: 'cap half' }), (legend[1] || 'Still learning')))),
-    h('div', { class: 'activity' }, ...copyOf(activity)));
+    h('div', { class: 'bom' }, h('h2', {}, t('#skills h2')), h('ul', {}, chips('solid').map(s => h('li', {}, h('i', { class: 'cap full', 'aria-hidden': true }), s)), chips('learning').map(s => h('li', { class: 'soft' }, h('i', { class: 'cap half', 'aria-hidden': true }), s))), h('p', { class: 'key-to' }, h('span', {}, h('i', { class: 'cap full' }), (legend[0] || 'Comfortable')), h('span', {}, h('i', { class: 'cap half' }), (legend[1] || 'Still learning')))));
 
   const [who, where] = mail.split('@'), quote = d.querySelector('.quote');
   const reach = page('contact', deep.contact.title, h('h1', { class: 'hid' }, t('#connect h2') || 'Contact'),

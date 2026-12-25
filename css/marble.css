@@ -97,7 +97,7 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-dec
 .sheet .hero{width:100%;max-height:44vh;object-fit:contain;background:#fff;border-radius:3px}
 .sheet a{text-decoration-color:var(--rail)}
 .part{margin-top:26px}
-.part h2,.now-on h2,.cups h2,.activity h2{font-size:1.3em;font-weight:600;line-height:1.2;margin-bottom:6px}
+.part h2,.now-on h2,.cups h2{font-size:1.3em;font-weight:600;line-height:1.2;margin-bottom:6px}
 .part ul:not([class]) li{position:relative;padding-left:1.35em}
 .part ul:not([class]) li+li{margin-top:.35em}
 .part ul:not([class]) li::before{content:"";position:absolute;left:.1em;top:.42em;width:.62em;height:.62em;border-radius:50%;background:var(--rail)}
@@ -106,20 +106,10 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-dec
 .shots button{display:block;width:100%;padding:0;border:0;border-radius:3px;background:none;cursor:zoom-in}
 .shots img{width:100%;border-radius:3px}
 .shots figcaption{margin-top:5px;font-size:var(--s)}
-.stage{overflow:hidden}
-.demo iframe{display:block;border:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
-.sheet button:not(.key):not([data-view]){min-height:42px;padding:0 18px;border:2px solid var(--rail);border-radius:21px;background:none;cursor:pointer;font-weight:600}
-.sheet button:not([data-view]):hover{background:var(--rail)}
-.sheet .acts{padding:8px 0 0;gap:10px 12px}
-.demo button{margin-top:10px}
-.commits{display:grid;gap:8px}.commits li{line-height:1.3}.commits span{display:block;font-size:var(--s);opacity:.75}
-.line{margin-top:.6em}
-.tree{display:flex;gap:10px;flex-wrap:wrap}.tree button{min-height:0!important;padding:3px!important;border-width:2px!important;border-color:transparent!important;border-radius:8px!important}.tree button[aria-pressed=true]{border-color:var(--rail)!important}.tree canvas{display:block;width:60px;height:60px;image-rendering:pixelated}
-.convert{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.convert label{display:grid;font-size:.85em}.convert input,.convert select{min-height:40px;padding:4px 10px;border:2px solid color-mix(in srgb,var(--dark) 35%,transparent);border-radius:8px;background:transparent}.answer{font-size:1.2em;font-weight:600}
 
 /* About */
-.about{display:grid;grid-template:"tale now" auto "days cups" auto/minmax(0,1.18fr) minmax(0,1fr);gap:clamp(20px,4.2vh,54px) clamp(80px,8vw,140px);align-content:space-between;padding-top:calc(var(--bar) + 44px)}
-.tale{grid-area:tale;font-size:clamp(20px,min(1.94vw,3.7vh),40px);line-height:1.32;text-wrap:pretty}
+.about{display:grid;grid-template:"tale now" 1fr "tale cups" auto/minmax(0,1.18fr) minmax(0,1fr);gap:clamp(20px,4.2vh,54px) clamp(80px,8vw,140px);align-content:space-between;padding-top:calc(var(--bar) + 44px)}
+.tale{grid-area:tale;font-size:clamp(20px,min(2.5vw,4.6vh),52px);line-height:1.32;text-wrap:pretty}
 .now-on{grid-area:now;align-self:start}
 .cups{grid-area:cups}
 .cups ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4em,1fr));gap:clamp(12px,2.2vh,20px) 10px;margin:16px 0 14px}
@@ -127,10 +117,6 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-dec
 .cup{flex:none;display:block;width:26px;height:26px}
 .soft,.key-to{color:var(--dim)}
 .key-to{font-size:var(--s);line-height:1.35}
-.activity{grid-area:days}
-.days{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,clamp(16px,2.1vh,24px));gap:4px;margin:14px 0 12px}
-.days i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--wall) 70%,#000);box-shadow:inset 0 1px 2px #0006}
-.days .l1{background:color-mix(in srgb,var(--rail) 45%,var(--wall))}.days .l2{background:color-mix(in srgb,var(--rail) 72%,var(--wall))}.days .l3{background:var(--rail)}.days .l4{background:var(--pin)}.days :is(.l1,.l2,.l3,.l4){box-shadow:inset 0 -2px 2px #0003,inset 0 2px 2px #fff5}.days .off{visibility:hidden}
 
 /* Contact */
 .contact{display:grid;grid-template:"mail galton" auto "says galton" 1fr/minmax(0,.8fr) minmax(0,1.2fr);gap:26px clamp(40px,5vw,80px)}
@@ -177,7 +163,6 @@ header nav{gap:clamp(8px,2.9vw,14px);font-size:15.5px}
 .about{display:block;padding-top:calc(var(--bar) + 34px)}
 .about>*{margin-bottom:40px}
 .tale{font-size:21px}
-.days{gap:3px}
 .contact{display:block}
 .contact .says{margin-top:30px}
 .galton{min-height:430px;margin:26px -8px 0}

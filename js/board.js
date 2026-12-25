@@ -2,7 +2,7 @@
 // js/look.js loads this file when somebody presses the chip. Without WebGL 2 the look still works, its links just open the page.
 (() => {
 'use strict';
-const root = document.documentElement, HOME = window.look.home, { h, dress, visit } = window.deepPages, pagesFrom = window.boardPages.build;   // HOME: the address of the site itself
+const root = document.documentElement, HOME = window.look.home, { h, dress } = window.deepPages, pagesFrom = window.boardPages.build;   // HOME: the address of the site itself
 const { min, max, abs, floor, ceil, round, exp, sqrt, hypot, sign, sin, cos, tan, atan2, PI } = Math;
 const clamp = (x, a, b) => min(b, max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -352,7 +352,7 @@ const plans = {
     ports(p, el, 5); buttons(p, el); lamps(p, el); p.viaSize = 5.2; solder(p, w); p.bundles.push(...w.strokes);
   },
   about(p, el) {                         // what is mastered is soldered in; what is still being learned is an open hole
-    ports(p, el, 5); matrix(p, el); lamps(p, el); buttons(p, el); el.querySelectorAll('.cap').forEach(e => { const r = place(e); p.via(r.cx, r.cy, 5.6); if (e.classList.contains('full')) p.dotAt(r.cx, r.cy, 4.3, 4.3, 4.3, 0, TIN); });
+    ports(p, el, 5); lamps(p, el); buttons(p, el); el.querySelectorAll('.cap').forEach(e => { const r = place(e); p.via(r.cx, r.cy, 5.6); if (e.classList.contains('full')) p.dotAt(r.cx, r.cy, 4.3, 4.3, 4.3, 0, TIN); });
   },
   contact(p, el) {
     const all = [...el.querySelectorAll('.pins .pin')], at = all.map(place), l = at.filter((_, i) => i % 2 === 0), r = at.filter((_, i) => i % 2); if (l.length && r.length) {
@@ -377,10 +377,6 @@ function screen_(p, lcd) {               // a display on its own little board: f
   p.shadow(g.cx, g.cy, r.w / 2, r.h / 2, 5, 15); p.solid('box', g.cx, g.cy, -4, g.w / 2 + 2, g.h / 2 + 2, 4.4, M.glass, { bevel: .1, text: 1 });
   for (const d of [-1, 1]) { p.solid('box', g.cx, g.cy + d * (r.h / 2 - 4), 0, r.w / 2, 4.2, 6, M.blue, { bevel: 1 }); p.solid('box', g.cx + d * (r.w / 2 - 4), g.cy, 0, 4.2, r.h / 2, 6, M.blue, { bevel: 1 }); p.solid('box', g.cx, g.cy + d * (g.h / 2 + 2.6), 0, g.w / 2 + 5.4, 2.7, 11, M.dark, { bevel: 1.2 }); p.solid('box', g.cx + d * (g.w / 2 + 2.6), g.cy, 0, 2.7, g.h / 2 + 5.4, 11, M.dark, { bevel: 1.2 }); }
   for (const x of [-1, 1]) for (const y of [-1, 1]) p.solid('cyl', g.cx + x * (r.w / 2 - 6.5), g.cy + y * (r.h / 2 - 6.5), 5, 4.6, 4.6, 3, M.steel, { bevel: 1.2 }); return r;
-}
-function matrix(p, el) {                 // one light a day
-  const C = [[0, 0, 0], [.05, .34, .12], [.06, .55, .17], [.08, .85, .24], [.16, 1, .36]], all = el.querySelector('.days'); if (!all?.firstElementChild) return; const q = place(all); p.taken.push([q.x, q.y, q.r, q.b]);
-  el.querySelectorAll('.days i:not(.off)').forEach(e => { const r = place(e), l = +(/l(\d)/.exec(e.className) || [0, 0])[1], q = r.w / 2; p.solid('box', r.cx, r.cy, .4, q, q, 3, M.dark, { bevel: .6 }); p.solid('box', r.cx, r.cy, 1.6, q * .74, q * .74, 2.6, M.light, { tint: 1, seed: [0, .16, .36, .7, 1.25][l], bevel: .8 }); if (l > 1) p.light(r.cx, r.cy, 5, r.w * 1.5, C[l], .22 * l); });
 }
 
 /* ---------- 9. The board of a page is built once for a window size, and again when the page changed. ---------- */
@@ -542,7 +538,7 @@ function settle(key, scroll = 0) {       // stand on a page
   const p = now = pages.get(key); at = key; ride = null; pull = 0; pan.v = 0; box.classList.remove('riding'); $('hud').hidden = true; for (const q of pages.values()) q.el.classList.toggle('now', q === p); p.el.scrollTop = scroll; document.title = p.title; if (been.at(-2) === key) been.pop(); else if (been.at(-1) !== key) been.push(key);
   for (const a of bar.querySelectorAll('nav a')) { const k = keyOf(a.href); if (k === key) a.setAttribute('aria-current', 'page'); else if (k === 'work' && !(key in PART)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
   if (keyOf(location.href) !== key) try { if (paths) history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(key)); else location.hash = addressOf(key); } catch {}
-  if (ready) boardOf(p); else if (dead) plain(p); if (landings++ && keys) p.el.focus({ preventScroll: true }); visit(p.el).then(changed => { if (changed) fresh(p); }); wake(); setTimeout(() => { if (!ride) rest(); }, 1600);
+  if (ready) boardOf(p); else if (dead) plain(p); if (landings++ && keys) p.el.focus({ preventScroll: true }); wake(); setTimeout(() => { if (!ride) rest(); }, 1600);
   setTimeout(() => { if (now === p && !ride) for (const k of [nextOf(key), lastOf(key)]) load(k).catch(() => {}); }, 700);
 }
 const linkTo = (p, key) => [...p.el.querySelectorAll('.port,.chips .ic,a[href]')].find(a => !a.target && keyOf(a.href) === key && a.offsetWidth > 1);
@@ -553,7 +549,7 @@ async function go(key, link = null, back = false) {   // a click, or the wheel. 
   if (back) start(plot(key, from, linkTo(p, from), 1), -1); else start(plot(from, key, link && main.contains(link) ? link : linkTo(now, key))); rides++;
 }
 function start(R, way = 1) {
-  if (!R) return; if (arc) { drop(arc.scene); arc = null; } ride = R; R.way = way; R.pace = rides > 2 ? 1.2 : 1; now.el.dispatchEvent(new Event('leave')); now = null; at = null; hot = null; box.classList.add('riding'); const px = R.out.way.len + R.road.way.len, m = px * .0254 / 96, ns = m / 1.65e8 * 1e9;   // a css pixel is 1/96 of an inch; on a board a signal runs at a bit over half the speed of light
+  if (!R) return; if (arc) { drop(arc.scene); arc = null; } ride = R; R.way = way; R.pace = rides > 2 ? 1.2 : 1; now = null; at = null; hot = null; box.classList.add('riding'); const px = R.out.way.len + R.road.way.len, m = px * .0254 / 96, ns = m / 1.65e8 * 1e9;   // a css pixel is 1/96 of an inch; on a board a signal runs at a bit over half the speed of light
   $('fact').textContent = `This road is ${m.toFixed(1)} m of copper. A real signal is through in ${ns.toFixed(0)} billionths of a second.`; $('hud').hidden = false; $('hud').style.opacity = 0; R.read = -1; tell(R, R.words, way > 0 ? 0 : R.words.length); hear(); wake();
 }
 function tell(R, t, n) {                 // which letter of the address goes by, and its seven bits

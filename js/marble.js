@@ -2,7 +2,7 @@
 // js/look.js loads this file when somebody picks the theme. Without WebGL 2 the look still works, only nothing rolls.
 (() => {
 'use strict';
-const root = document.documentElement, HOME = window.look.home, { h, dress, visit } = window.deepPages, pagesFrom = window.marblePages.build;   // HOME: the address of the site itself
+const root = document.documentElement, HOME = window.look.home, { h, dress } = window.deepPages, pagesFrom = window.marblePages.build;   // HOME: the address of the site itself
 const { min, max, abs, floor, ceil, round, exp, sqrt, hypot, sign, sin, cos, tan, atan2, acos, PI } = Math;
 const clamp = (x, a, b) => min(b, max(a, x)), mix = (a, b, t) => a + (b - a) * t, any = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -52,7 +52,7 @@ function trace(pts, closed, R) {         // [ax, ay, bx, by] is a straight piece
 /* ---------- 3. The field: how far it is from every point of the wall to the nearest piece of plastic. The graphics card draws from it, and the marbles feel their way with it. ---------- */
 const FAR = 34, RAIL = 0, PIN = 1, CAP = 2, PLATE = 3;   // four kinds of plastic: high rails, lower pins and extra rails, caps to press, thin plates
 class Field {
-  constructor(w, tall) { const m = this.m = min(2, 2600 / w, 4000 / tall, sqrt(1.5e6 / (w * tall))); this.w = ceil(w * m) + 1; this.h = ceil(tall * m) + 1; this.d = new Float32Array(this.w * this.h * 4).fill(FAR); }
+  constructor(w, tall) { const m = this.m = min(2, 2600 / w, 4000 / tall, sqrt(1.5e6 / (w * tall))); this.w = ceil(w * m) + 1; this.h = ceil(tall * m) + 1; this.d = new Float32Array(this.w * this.h * 4).fill(FAR); this.r = new Float32Array(this.w * this.h).fill(FAR); }   // r: the rails as the marbles feel them, with the ways in and out of the letters
   window(x0, y0, x1, y1) { const m = this.m, a = clamp(floor(x0 * m), 0, this.w), b = clamp(floor(y0 * m), 0, this.h), c = clamp(ceil(x1 * m) + 1, 0, this.w), d = clamp(ceil(y1 * m) + 1, 0, this.h); return { x: a, y: b, w: max(0, c - a), h: max(0, d - b) }; }
   near(prims, reach) {                   // distance to the middle of a path, in a window around it
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const box = prims.map(p => { const b = p.length === 4 ? [min(p[0], p[2]), min(p[1], p[3]), max(p[0], p[2]), max(p[1], p[3])] : [p[0] - p[2], p[1] - p[2], p[0] + p[2], p[1] + p[2]]; x0 = min(x0, b[0]); y0 = min(y0, b[1]); x1 = max(x1, b[2]); y1 = max(y1, b[3]); return b; });
@@ -63,16 +63,17 @@ class Field {
       else { const [cx, cy, r, mx, my, sn, cs] = p; for (let y = Y0; y < Y1; y++) { const py = y / m - cy; let k = (y - v.y) * v.w + X0 - v.x; for (let x = X0; x < X1; x++, k++) { const px = x / m - cx, u = abs(px * my - py * mx), w = px * mx + py * my; let d; if (cs * u > sn * w) { const ex = u - sn * r, ey = w - cs * r; d = sqrt(ex * ex + ey * ey); } else d = abs(sqrt(px * px + py * py) - r); if (d < buf[k]) buf[k] = d; } } }
     }); return v;
   }
-  put(ch, v, f) { const { d, w } = this; for (let y = 0; y < v.h; y++) for (let x = 0, k = y * v.w, i = ((v.y + y) * w + v.x) * 4 + ch; x < v.w; x++, k++, i += 4) { const q = f(v.buf[k], k); if (q < d[i]) d[i] = q; } return v; }
+  put(ch, v, f, gone = null) { const { d, r, w } = this; for (let y = 0; y < v.h; y++) for (let x = 0, k = y * v.w, j = (v.y + y) * w + v.x, i = j * 4 + ch; x < v.w; x++, k++, j++, i += 4) { let q = f(v.buf[k], k); if (q < d[i]) d[i] = q; if (ch === RAIL) { if (gone && -gone[k] > q) q = -gone[k]; if (q < r[j]) r[j] = q; } } return v; }
   solid(ch, prims, half) { return this.put(ch, this.near(prims, half + FAR), q => q - half); }
-  shell(ch, prims, half, thick, cuts = []) {   // two walls along a path. cuts: where they are open
+  shell(ch, prims, half, thick, cuts = []) {   // two walls along a path. cuts: where they let marbles through. They are drawn whole, or the letters look broken
     const v = this.near(prims, half + thick + FAR), gone = new Float32Array(v.buf.length).fill(1e4);
     for (const [ax, ay, bx, by, more = 1] of cuts) { const inner = (half - thick / 2 - .6) * more; const dx = bx - ax, dy = by - ay, ll = dx * dx + dy * dy || 1, m = this.m; for (let y = 0, k = 0; y < v.h; y++) for (let x = 0; x < v.w; x++, k++) { const px = (x + v.x) / m - ax, py = (y + v.y) / m - ay, t = clamp((px * dx + py * dy) / ll, 0, 1), q = hypot(px - dx * t, py - dy * t) - inner; if (q < gone[k]) gone[k] = q; } }
-    return this.put(ch, v, (q, k) => max(abs(q - half) - thick / 2, -gone[k]));
+    return this.put(ch, v, q => abs(q - half) - thick / 2, gone);
   }
   disc(ch, x, y, r, hole = 0) { const v = this.window(x - r - FAR, y - r - FAR, x + r + FAR, y + r + FAR), m = this.m; v.buf = { length: v.w * v.h }; return this.put(ch, v, (_, k) => { const q = hypot((v.x + k % v.w) / m - x, (v.y + floor(k / v.w)) / m - y); return hole ? abs(q - (r + hole) / 2) - (r - hole) / 2 : q - r; }); }
   slab(ch, x, y, hx, hy, r = 6) { const v = this.window(x - hx - FAR, y - hy - FAR, x + hx + FAR, y + hy + FAR), m = this.m; v.buf = { length: v.w * v.h }; return this.put(ch, v, (_, k) => { const px = abs((v.x + k % v.w) / m - x) - hx + r, py = abs((v.y + floor(k / v.w)) / m - y) - hy + r; return min(max(px, py), 0) + hypot(max(px, 0), max(py, 0)) - r; }); }
-  settle() { const { d } = this, s = this.s = new Float32Array(d.length / 4); for (let i = 0, k = 0; k < s.length; k++, i += 4) s[k] = min(d[i], d[i + 1], d[i + 2]); return this; }   // what marbles bump into
+  solidAt(k) { return min(this.r[k], this.d[k * 4 + PIN], this.d[k * 4 + CAP]); }
+  settle() { const s = this.s = new Float32Array(this.r.length); for (let k = 0; k < s.length; k++) s[k] = this.solidAt(k); return this; }   // what marbles bump into
   kindAt(x, y) { const k = (clamp(round(y * this.m), 0, this.h - 1) * this.w + clamp(round(x * this.m), 0, this.w - 1)) * 4, d = this.d; return d[k + PIN] < d[k] && d[k + PIN] < d[k + CAP] ? PIN : d[k] <= d[k + CAP] ? RAIL : CAP; }
   feel(x, y, out) {                      // the distance at a point, and which way leads out
     const { m, w, h, s } = this, fx = clamp(x * m, 0, w - 1.001), fy = clamp(y * m, 0, h - 1.001), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, k = j * w + i, a = s[k], b = s[k + 1], c = s[k + w], d = s[k + w + 1];
@@ -89,7 +90,7 @@ const RUN = {
   N: { path: [[[.12, 1.36], [.12, .06]], [[.12, .06], [.88, 1.36]], [[.88, .06], [.88, 1.36]]], open: [[.12, .06, 0, -1, 1.2], [.88, .06, 0, -1, 1.2], [.12, 1.36, 0, 1], [.88, 1.36, 0, 1], [.70, .72, .3, .45, 1.3]] },   // the last one lets marbles out of the corner in the middle
   V: { path: [[[.06, .06], [.5, 1.36], [.94, .06]]], open: [[.06, .06, 0, -1, 1.2], [.94, .06, 0, -1, 1.2], [.5, .82, 0, .5, 1.3], [.5, 1.27, 0, 1, 2]], r: .1 },
   O: { path: [[[.12, .06], [.88, .06], [.88, 1.36], [.12, 1.36]]], closed: true, open: [[.5, .06, 0, -1, 1.2], [.5, 1.36, 0, 1, 1.2]], r: .38 },
-  R: { path: [[[.12, 1.36], [.12, .06], [.88, .12], [.88, .64], [.12, .76]], [[.40, .72], [.92, 1.36]]], open: [[.12, .06, 0, -1, 1.3], [.62, .1, 0, -1, 1.2], [.12, 1.36, 0, 1], [.92, 1.36, 0, 1]] }
+  R: { path: [[[.12, 1.36], [.12, .06], [.88, .12], [.88, .64], [.12, .76]], [[.40, .72], [.92, 1.36]]], open: [[.22, .1, 0, -1, 1.5], [.62, .1, 0, -1, 1.2], [.12, 1.36, 0, 1], [.92, 1.36, 0, 1]] }
 };
 // The other letters, for the titles of the projects. Here y goes up and 1 is the height.
 const DRAIN = { H: [[.33, .5, 0, 1], [.33, .5, 0, -1]], M: [[.49, .34, 0, 1], [.49, .34, 0, -1]], N: [[.66, 0, 0, 1], [.50, .49, .3, .45]], U: [[.33, 0, 0, 1], [.33, 0, 0, -1]], V: [[.37, 0, 0, 1], [.37, .42, 0, .5]], W: [[.27, 0, 0, 1], [.79, 0, 0, 1], [.27, .46, 0, .5], [.79, .46, 0, .5]], J: [[.33, 0, 0, 1], [.33, 0, 0, -1]], K: [[.16, .68, 0, .5]], X: [[.35, .74, 0, .5]], Y: [[.36, .76, 0, .5]] };   // where marbles would collect there is a way out
@@ -160,14 +161,14 @@ const plans = {
   },
   about(plan, el) {
     plan.size = 9 * HZ; for (const c of el.querySelectorAll('.cup')) { const q = place(c), r = q.w / 2; plan.socket(q.cx, q.cy, r); if (c.matches('.full')) { const g = glassy[plan.stay.length % glassy.length]; plan.stay.push({ x: q.cx, y: q.cy, z: 14 * HZ, r: r * .92, q: spin(), c1: g[0], c2: g[1], slot: 0, kind: 0, grow: 1 }); } }
-    const tale = place(el.querySelector('.tale')), now = place(el.querySelector('.now-on')), cups = place(el.querySelector('.cups')), days = place(el.querySelector('.activity'));
+    const tale = place(el.querySelector('.tale')), now = place(el.querySelector('.now-on')), cups = place(el.querySelector('.cups'));
     if (now.x > tale.r) { const lane = [tale.r + 14, now.x - 14], mid = (lane[0] + lane[1]) / 2; plan.rail([[max(8, tale.x - 20), tale.y - 34 * HZ], [lane[0] + 4, tale.y - 14 * HZ]]); plan.rail([[W - 10, now.y - 34 * HZ], [lane[1] - 4, now.y - 14 * HZ]]); const g = (lane[1] - lane[0]) / 2.2, y0 = now.b + 40 * HZ, room = cups.y - 34 * HZ - y0, R = min(room / 2, 74 * HZ), x0 = lane[0] - 4, x1 = min(W - 60 * HZ, now.r) - R;
       if (room > 120 * HZ) {               // there is a free place on the right: once across and back
         const slope = 26 * HZ, top_ = y0 - slope; plan.pins(lane[0] + 6, tale.y + 40, lane[1], top_ - 40 * HZ, g); plan.pins(lane[0] + 6, cups.y + 20 * HZ, lane[1], plan.tall - 30, g);
         plan.rail([[x0, top_ - 14 * HZ], [lane[1] + 10, top_ + 8 * HZ], [x1, y0]], 5 * HZ, RAIL, 60); plan.rail([[x1 + 4 * HZ, y0 - 44 * HZ], [x1 + R, y0 - 44 * HZ], [x1 + R, y0 + room], [x1 - 30, y0 + room], [lane[0] + 34 * HZ, y0 + room + slope]], 5 * HZ, RAIL, R);
         const x = (lane[1] + x1) / 2, y = y0 + room * .5 - 2 * HZ, r = min(room * .5 - 18 * HZ, 60 * HZ); if (r > 26 * HZ) for (const k of [-1, 0, 1]) plan.wheel(x + k * (x1 - lane[1]) * .30, y + k * -6 * HZ, r * .8, { arms: 6 });
       } else plan.pins(lane[0] + 6, tale.y + 40, lane[1], plan.tall - 30, g); plan.feeds.push({ x: tale.x + 60, y: -30, every: 1.5, wait: 1.2 }, { x: now.r - 40, y: -30, every: 2.1, wait: 1.6 }); }
-    else for (const q of [tale, now, cups, days]) plan.rail([[10, q.y - 26 * HZ], [W - 40, q.y - 12 * HZ]], 5 * HZ), plan.feeds.length || plan.feeds.push({ x: 60, y: -30, every: 1.6, wait: 1.2 });
+    else for (const q of [tale, now, cups]) plan.rail([[10, q.y - 26 * HZ], [W - 40, q.y - 12 * HZ]], 5 * HZ), plan.feeds.length || plan.feeds.push({ x: 60, y: -30, every: 1.6, wait: 1.2 });
   },
   contact(plan, el) {                    // a Galton board: at every pin a marble goes left or right, and in the end they pile up into a hill
     for (const k of el.querySelectorAll('.key')) plan.label(k, 10); const g = place(el.querySelector('.galton')), bins = [...el.querySelectorAll('.bin')].map(a => ({ a, ...place(a) })), n = bins.length, step = bins[0].w, floor_ = bins[0].y - 8, x0 = bins[0].x, x1 = bins[n - 1].r, deep = clamp(g.h * .25, 84, 150); plan.size = min(step * .29, 11 * HZ); plan.most = W < 700 ? 60 : 84; plan.keep = true;
@@ -280,9 +281,9 @@ function seal(plan) {                    // hands a plan to the graphics card
   const f = plan.field.settle(), t = texture(0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, f.w, f.h, 0, gl.RGBA, gl.FLOAT, f.d); plan.tex = t; const c = plan.free, u = plan.freeTex = texture(3, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, c.w, c.h, 0, gl.RED, gl.UNSIGNED_BYTE, c.d); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); return plan;
 }
 function patch(plan, v) {                // only a part of it changed
-  if (flat) { for (let y = v.y; y < v.y + v.h; y++) for (let x = v.x, k = y * plan.field.w + x, f = plan.field; x < v.x + v.w; x++, k++) f.s[k] = min(f.d[k * 4], f.d[k * 4 + 1], f.d[k * 4 + 2]); clearTimeout(plan.soon); plan.soon = setTimeout(() => { bake(plan); wake(); }, 60); return; }
+  if (flat) { for (let y = v.y; y < v.y + v.h; y++) for (let x = v.x, k = y * plan.field.w + x, f = plan.field; x < v.x + v.w; x++, k++) f.s[k] = f.solidAt(k); clearTimeout(plan.soon); plan.soon = setTimeout(() => { bake(plan); wake(); }, 60); return; }
   const f = plan.field; bind(plan.tex); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, f.w); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, v.x); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, v.y); gl.texSubImage2D(gl.TEXTURE_2D, 0, v.x, v.y, v.w, v.h, gl.RGBA, gl.FLOAT, f.d); for (const k of [gl.UNPACK_ROW_LENGTH, gl.UNPACK_SKIP_PIXELS, gl.UNPACK_SKIP_ROWS]) gl.pixelStorei(k, 0);
-  for (let y = v.y; y < v.y + v.h; y++) for (let x = v.x, k = y * f.w + x; x < v.x + v.w; x++, k++) f.s[k] = min(f.d[k * 4], f.d[k * 4 + 1], f.d[k * 4 + 2]); stale = true;
+  for (let y = v.y; y < v.y + v.h; y++) for (let x = v.x, k = y * f.w + x; x < v.x + v.w; x++, k++) f.s[k] = f.solidAt(k); stale = true;
 }
 const drop = plan => { if (plan?.tex) { if (plan.tex.t) gl.deleteTexture(plan.tex.t); if (plan.freeTex.t) gl.deleteTexture(plan.freeTex.t); plan.tex = null; } };
 
@@ -330,7 +331,8 @@ function picture_(plan, sc, ex, ey, age, out, rolling) {   // paints a page as s
   if (plan.moving.length) { plan.moving.forEach((q, i) => stock.set([q.x, q.y, q.r, q.half, q.a, q.arms, q.kind, q.up * min(1, max(0, (wave - q.x * .55 - q.y * .4) / 460))], i * BALL)); fill(plan.moving.length); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); run(prog.part, vao.ball, plan.moving.length); }
   const n = gather(plan, rolling); if (n) { gl.blendFunc(gl.ONE, gl.SRC_ALPHA); run(prog.shade, vao.ball, n); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); bind(tex.pics); run(prog.ball, vao.ball, n); } gl.disable(gl.BLEND); gl.bindVertexArray(null);
 }
-const eyeAt = () => [round((W / 2 + eye.x * W * .62) / 3) * 3, round((H / 2 + eye.y * H * .62) / 3) * 3];   // in small steps: nobody sees them, and the wall is painted only when one is made
+let resting = false;                     // a slow machine: the eye keeps still, so the wall is painted only once and can stay sharp
+const eyeAt = () => resting ? [W / 2, H / 2] : [round((W / 2 + eye.x * W * .62) / 3) * 3, round((H / 2 + eye.y * H * .62) / 3) * 3];   // in small steps: nobody sees them, and the wall is painted only when one is made
 function frame(dt) {
   clock += dt; if (!ready) return; if (ride) { drawRide(ride); return; } if (!now?.plan?.tex) return; const plan = now.plan, sc = now.el.scrollTop, age = still.matches ? 99 : clock - born;
   if (age > .9) { feed(plan); physics(dt, plan); if (plan.bins) slots_(plan, dt); }
@@ -339,7 +341,7 @@ function frame(dt) {
   }
   const k = 1 - exp(-dt * 6), tx = mouse.on ? mouse.x / W - .5 : .36 * cos(clock * .21), ty = mouse.on ? mouse.y / H - .5 : .24 * sin(clock * .29); if (!still.matches) { eye.x += (tx - eye.x) * k; eye.y += (ty - eye.y) * k; }
   if (flat) { paintFlat(plan, sc); return; }
-  const [ex, ey] = eyeAt(); picture_(plan, sc, ex, ey + sc, still.matches ? 99 : clock - max(born, inked), null, true);
+  const [ex, ey] = eyeAt(); picture_(plan, sc, ex, ey + sc, still.matches || resting ? 99 : clock - max(born, inked), null, true);
 }
 
 /* ---------- 9b. Without WebGL 2, or on a very slow machine: the same wall, shaded once by the processor, and marbles drawn by the ordinary canvas ---------- */
@@ -525,7 +527,7 @@ function turnOf(x, y, z) {               // three directions as one rotation
   const t = x[0] + y[1] + z[2]; let q; if (t > 0) { const s = .5 / sqrt(t + 1); q = [(y[2] - z[1]) * s, (z[0] - x[2]) * s, (x[1] - y[0]) * s, .25 / s]; } else if (x[0] > y[1] && x[0] > z[2]) { const s = 2 * sqrt(max(1e-6, 1 + x[0] - y[1] - z[2])); q = [.25 * s, (y[0] + x[1]) / s, (z[0] + x[2]) / s, (y[2] - z[1]) / s]; } else if (y[1] > z[2]) { const s = 2 * sqrt(max(1e-6, 1 + y[1] - x[0] - z[2])); q = [(y[0] + x[1]) / s, .25 * s, (z[1] + y[2]) / s, (z[0] - x[2]) / s]; } else { const s = 2 * sqrt(max(1e-6, 1 + z[2] - x[0] - y[1])); q = [(z[0] + x[2]) / s, (z[1] + y[2]) / s, .25 * s, (x[1] - y[0]) / s]; } const l = hypot(...q) || 1; return q.map(v => v / l);
 }
 function start(R) {
-  if (!R) return; ride = R; now.el.dispatchEvent(new Event('leave')); now = null; at = null; hot = null; hand = null; box.classList.add('riding'); for (const q of pages.values()) q.el.classList.remove('now'); const drop_ = R.drop * .8, v = sqrt(10 / 7 * 9.81 * drop_ / 100);   // the marbles are 16 mm across, like the ones you can buy
+  if (!R) return; ride = R; now = null; at = null; hot = null; hand = null; box.classList.add('riding'); for (const q of pages.values()) q.el.classList.remove('now'); const drop_ = R.drop * .8, v = sqrt(10 / 7 * 9.81 * drop_ / 100);   // the marbles are 16 mm across, like the ones you can buy
   $('goal').textContent = R.way > 0 ? R.b.el.querySelector('h1').textContent : R.a.el.querySelector('h1').textContent; $('fact').textContent = `This track drops ${drop_.toFixed(0)} cm. A 16 mm glass marble reaches ${v.toFixed(1)} m/s on it, and a heavier one would be no faster.`; $('hud').hidden = false; hear(); wake();
 }
 function move(dt) {                      // the ride goes on
@@ -544,8 +546,8 @@ function settle(key, scroll = 0) {       // stand on a page
   const p = now = pages.get(key); at = key; ride = null; pull = 0; pan.v = 0; pan.to = null; M.n = 0; held.i = -1; hand = null; hot = null; box.classList.remove('riding'); $('hud').hidden = true; for (const q of pages.values()) q.el.classList.toggle('now', q === p); p.el.scrollTop = scroll; document.title = p.title; if (been.at(-2) === key) been.pop(); else if (been.at(-1) !== key) been.push(key);
   for (const a of bar.querySelectorAll('nav a')) { const k = keyOf(a.href); if (k === key) a.setAttribute('aria-current', 'page'); else if (k === 'work' && !(key in PART)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
   if (keyOf(location.href) !== key) try { if (paths) history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(key)); else location.hash = addressOf(key); } catch {}
-  const told = p.el.querySelector('#told'); if (told) told.textContent = says(told); wallOf(p); for (const f of p.plan.feeds) f.next = undefined; for (const b of p.plan.stay) b.gone = false; stale = true; if (landings++ && keys) p.el.focus({ preventScroll: true }); visit(p.el).then(changed => { if (changed) fresh(p); }); touched = clock; wake();
-  setTimeout(() => { if (now === p && !ride) for (const k of [nextOf(key), lastOf(key)]) load(k).catch(() => {}); }, 700);
+  const told = p.el.querySelector('#told'); if (told) told.textContent = says(told); wallOf(p); for (const f of p.plan.feeds) f.next = undefined; for (const b of p.plan.stay) b.gone = false; stale = true; if (landings++ && keys) p.el.focus({ preventScroll: true }); touched = clock; wake();
+  setTimeout(() => { if (now === p && !ride) for (const k of [nextOf(key), lastOf(key)]) load(k).catch(() => {}); }, 700); if (ready && wide < SOFT) sharp(SOFT);   // the ride is over
 }
 const says = e => still.matches || flat ? e.dataset.says.replace(/,? (click it )?and ride along.*$/, ', $1to open it.').replace('marble, to', 'marble to') : e.dataset.says;   // no ride, no promise
 const linkTo = (p, key) => [...p.el.querySelectorAll('.glassy,.drop,a[href]')].find(a => !a.target && keyOf(a.href) === key && a.offsetWidth > 1);
@@ -564,7 +566,7 @@ function point(a, byFinger) {
   if (a === hot) return; hot = a; const told = $('told'); if (told && at === 'work' && !byFinger) { const g = a?.matches('.glassy') ? a : null; told.replaceChildren(...(g ? [h('b', {}, g.querySelector('b').textContent), ' ' + g.dataset.line + (g.dataset.made ? ' Made with ' + g.dataset.made + '.' : '')] : [says(told)])); } if (a?.matches('.drop') && !byFinger && now?.plan && ready && !still.matches && M.n < now.plan.most) { const o = now.plan.holes.find(q => q.a === a); if (o) put(o.x + any(-8, 8), o.y - 96 * HZ, now.plan.size, { z: 120 * HZ, vz: -120, own: 1 }); }   // point at a funnel and a marble falls in
   if (a) { const k = keyOf(a.href); if (k) setTimeout(() => { if (hot === a) load(k).catch(() => {}); }, 90); } wake();
 }
-const linkAt = e => e.target.closest?.('.glassy,.drop,.bin') || null, bare = t => !!t.closest?.('#marble') && !t.closest('a,button,input,select,label,dialog,.sheet,header,p,h2,dt,dd,.cups li,.days');   // the wall itself, not a text or a button
+const linkAt = e => e.target.closest?.('.glassy,.drop,.bin') || null, bare = t => !!t.closest?.('#marble') && !t.closest('a,button,input,select,label,dialog,.sheet,header,p,h2,dt,dd,.cups li');   // the wall itself, not a text or a button
 box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) point(linkAt(e)); }); box.addEventListener('focusout', () => point(null));
 const scrolls = (el, d) => d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1.5 : el.scrollTop > 0;
 const pan = { to: null, v: 0 }; let pull = 0, pulled = 0, since = 0;
@@ -673,6 +675,7 @@ function reset() {
   if (flat) { flat.width = round(W * dpr); flat.height = round(H * dpr); } else { canvas.width = round(W * dpr * wide); canvas.height = round(H * dpr * wide); } if (now) wallOf(now); stale = true; wake();
 }
 let asleep = true, last = 0, silent = false, busy = 0, frames = 0, easy = 0, tries = 0, crawl = 0;
+const SOFT = .7;                         // fewer dots than this and the letters look broken; only a ride may go lower, there everything moves
 function sharp(v) { if (flat) return; wide = v; canvas.width = round(W * dpr * wide); canvas.height = round(H * dpr * wide); stale = true; frame(0); }
 function step(dt) { move(dt); glide(dt); if (audio) drone(); frame(dt); }
 const quiet = () => !ride && !hand && pan.to === null && abs(pan.v) < .02 && clock - born > (still.matches ? .5 : 4) && (still.matches || clock - touched > LONG) && !stir;   // nobody has touched anything for a while and the last marble has rolled out
@@ -680,7 +683,7 @@ const LONG = 24; let stir = 0;
 function tick(t) {
   if (!open || silent || document.hidden || quiet()) { asleep = true; if (open && still.matches) frame(.001); return; } requestAnimationFrame(tick); const real = (t - last) / 1000 || .016; last = t; step(clamp(real, .001, .05));
   if (real > .6) return; busy += real; if (++frames < 14) return; const each = busy / frames; busy = frames = 0; if (!ready) return;   // slow machine? draw fewer dots. Fast again? Try more, twice
-  if (each > .034) { easy = 0; if (wide > .45) sharp(max(.42, wide * .75)); else if (!ride && !flat && each > .085 && ++crawl > 4) flatten(); else if (ride && each > .11 && ++slow > 1) try { sessionStorage.setItem('marble-slow', 2); } catch {} } else if (each < .0175 && wide < 1 && !ride && tries < 2 && ++easy > 8) { easy = 0; tries++; sharp(min(1, wide / .75)); }
+  if (each > .034) { easy = 0; if (!ride && !resting && !flat) { resting = stale = true; return; } if (wide > (ride ? .45 : SOFT + .01)) sharp(max(ride ? .42 : SOFT, wide * .8)); else if (!ride && !flat && each > .07 && ++crawl > 4) flatten(); else if (ride && each > .11 && ++slow > 1) try { sessionStorage.setItem('marble-slow', 2); } catch {} } else if (each < (resting ? .021 : .0175) && wide < 1 && !ride && tries < 3 && ++easy > (resting ? 3 : 8)) { easy = 0; tries++; sharp(resting ? 1 : min(1, wide / .75)); }
 }
 function wake() { if (asleep && open && !silent && ready && !pouring) { asleep = false; last = performance.now(); busy = frames = 0; requestAnimationFrame(tick); } }
 let pouring = false;                     // the new look still runs over the old one

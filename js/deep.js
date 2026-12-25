@@ -413,7 +413,7 @@ function leave(dir, from = {}) {         // from: where to fall in, and optional
     for (const k of [...route.keys()]) if (k > n) { route.delete(k); forget(k); } route.set(n + 1, to); spots.set(n, spot); base = n;
     if (pages.has(to)) pages.get(to).el.scrollTop = 0;
   } else base = n - 1;
-  p.el.dispatchEvent(new Event('leave')); clearTimeout(resting); listen(); way = dir; at = null; will = 0; waited = 0; painted = ''; box.classList.add('falling'); load(keyAt(dir > 0 ? n + 1 : n - 1)).catch(() => { waited = 99; });
+  clearTimeout(resting); listen(); way = dir; at = null; will = 0; waited = 0; painted = ''; box.classList.add('falling'); load(keyAt(dir > 0 ? n + 1 : n - 1)).catch(() => { waited = 99; });
 }
 
 const pan = { x: 0, y: 0 };

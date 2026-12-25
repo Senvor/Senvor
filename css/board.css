@@ -126,22 +126,6 @@ button.icon{width:38px;height:38px;padding:0;display:grid;place-items:center;bor
 .shots button{display:block;width:100%;padding:0;border:0;border-radius:2px;cursor:zoom-in}
 .shots img{width:100%}
 .shots figcaption{margin-top:5px;font-size:var(--s);color:#b6bab1}
-.stage{overflow:hidden}
-.demo iframe{display:block;border:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
-.demo button{margin-top:10px;min-height:44px}
-.commits li{display:flex;gap:4px 16px;justify-content:space-between;padding:7px 0;border-top:1px solid #2a2d29;font-size:var(--s)}
-.commits span{flex:none;color:#b6bab1}
-.line{margin-top:12px}
-.tree{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
-.tree button{padding:7px;border-radius:3px}
-.tree [aria-pressed=true]{outline:2px solid var(--gold)}
-.tree canvas{display:block;width:64px;height:64px;image-rendering:pixelated}
-.glass .acts{margin-top:12px;gap:10px}
-.convert{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:12px}
-.convert label{display:grid;gap:3px;font-size:14px}
-.convert input,.convert select,.convert button{height:42px;padding:0 10px;border:1px solid #5d625a;border-radius:3px;background:#111312;color:inherit}
-.convert input{width:7em}
-.glass .answer{font-size:22px;margin-top:12px}
 
 @media (max-height:700px) and (min-width:721px){.part-of{align-self:end;margin-bottom:11px}.big{height:98px}.project>.ports{padding-top:52px}
 .chips .ic{font-size:15px}
@@ -164,14 +148,11 @@ button.icon{width:38px;height:38px;padding:0;display:grid;place-items:center;bor
 .view button{background:#030404;border-color:#5d625a}
 
 /* About */
-.about{display:grid;grid-template:"tale now" auto "days bom" auto/minmax(0,1.35fr) minmax(0,1fr);align-content:space-between;gap:24px clamp(40px,5.4vw,90px)}
+.about{display:grid;grid-template:"tale now" 1fr "tale bom" auto/minmax(0,1.35fr) minmax(0,1fr);align-content:space-between;gap:24px clamp(40px,5.4vw,90px)}
 .tale{font-size:clamp(18px,1.02vw + 1.5vh,29px);line-height:1.36;grid-area:tale}
 .now{grid-area:now}
 .about h2{font-size:1.3em;margin-bottom:6px}
 .bom{grid-area:bom}
-.activity{grid-area:days}
-.days{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,17px);gap:4px;margin:12px 0 10px}
-.days i{aspect-ratio:1}
 .bom ul{display:flex;flex-wrap:wrap;gap:3px 20px}
 .cap{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-.06em}
 .key-to{display:flex;gap:20px;margin-top:10px;color:var(--dim)}
@@ -227,8 +208,7 @@ button.icon{width:clamp(32px,8.9vw,36px)}
 .project .glass{padding:16px 16px 22px}
 .project>.ports{gap:46px}
 .project .port .fingers,.contact .port .fingers{width:45px;height:16px}
-.about{grid-template:"tale" auto "now" auto "days" auto "bom" auto/minmax(0,1fr);gap:28px}
-.days{gap:3px}
+.about{grid-template:"tale" auto "now" auto "bom" auto/minmax(0,1fr);gap:28px}
 .contact{grid-template:"mail" auto "pins" auto "says" auto "ports" auto "made" auto/minmax(0,1fr);gap:26px}
 .post{font-size:clamp(28px,9.2vw,44px)}
 .pins{gap:0 96px;margin:6px 0}
