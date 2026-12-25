@@ -95,7 +95,9 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
 .hero img{max-height:86vh;width:auto}
 .part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 48px;margin-top:clamp(36px,7vh,76px)}
 .part h2{font-size:22px;line-height:1.35}
-.part>div>p{font-size:22px;line-height:1.45;max-width:33em}
+.part>div>p,.part ul:not([class]){font-size:22px;line-height:1.45;max-width:33em}
+.part ul:not([class]){padding-left:1.05em;list-style:disc}
+.part ul:not([class]) li+li{margin-top:.35em}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 28px;align-items:end}
 .shots button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .shots img{width:100%}
@@ -152,7 +154,7 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
   #deep{font-size:17px}
   .three,.lead,.part{grid-template-columns:minmax(0,1fr)}
   .three{gap:18px}
-  .part h2,.part>div>p{font-size:20px}
+  .part h2,.part>div>p,.part ul:not([class]){font-size:20px}
   .shots{grid-template-columns:minmax(0,1fr)}
   .links{columns:3 5em;column-gap:14px}
   .links li{line-height:2}
@@ -167,6 +169,7 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
   #mine{width:7em}
   #steps{gap:0 11px}
 }
-@media(max-width:380px){header nav{gap:0 9px;font-size:16px;padding-right:4px}#tools{gap:5px}button.icon{width:33px}}
+@media(max-width:430px){header nav{gap:0 9px;font-size:16px;padding-right:2px}#tools{gap:3px;padding-left:2px}button.icon{width:32px}}   /* four buttons beside the menu */
+@media(max-width:370px){header nav{gap:0 7px}button.icon{width:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{html,body,#deep{height:auto;overflow:visible;position:static}canvas,#deep>header,#label,#own{display:none!important}.page{display:none;position:static;overflow:visible}.page.now{display:block;visibility:visible}}

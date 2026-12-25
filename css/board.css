@@ -118,6 +118,9 @@ button.icon{width:38px;height:38px;padding:0;display:grid;place-items:center;bor
 .glass .hero{width:100%;max-height:44vh;object-fit:contain;background:#000;border-radius:2px}
 .part{margin-top:26px}
 .part h2{font-size:1.24em;margin-bottom:6px}
+.part ul:not([class]) li{position:relative;padding-left:1.15em}
+.part ul:not([class]) li+li{margin-top:.35em}
+.part ul:not([class]) li::before{content:"";position:absolute;left:.1em;top:.5em;width:.44em;height:.44em;background:var(--gold)}
 .glass p{line-height:1.5}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end}
 .shots button{display:block;width:100%;padding:0;border:0;border-radius:2px;cursor:zoom-in}
