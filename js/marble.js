@@ -637,7 +637,7 @@ function hear() {                        // browsers allow sound only after a cl
   $('sound')?.setAttribute('aria-pressed', loud); if (!loud || !open || !window.look.heard && !navigator.userActivation?.isActive) { if (!loud) audio?.ctx.suspend(); return; }
   if (!audio) try {
     const ctx = window.look.sound(), out = ctx.createGain(), limit = ctx.createDynamicsCompressor(); out.gain.value = .85; out.connect(limit).connect(ctx.destination);
-    const n = ctx.sampleRate, buf = ctx.createBuffer(1, n, ctx.sampleRate), b = buf.getChannelData(0); for (let i = 0; i < n; i++) b[i] = Math.random() * 2 - 1; const air = ctx.createBufferSource(), band = ctx.createBiquadFilter(), roll_ = ctx.createGain(); air.buffer = buf; air.loop = true; band.type = 'bandpass'; band.Q.value = .7; roll_.gain.value = 0; air.connect(band).connect(roll_).connect(out); air.start(); audio = { ctx, out, buf, band, roll: roll_, busy: 0 };
+    const n = ctx.sampleRate, buf = ctx.createBuffer(1, n, ctx.sampleRate), b = buf.getChannelData(0); for (let i = 0; i < n; i++) b[i] = Math.random() * 2 - 1; const air = ctx.createBufferSource(), band = ctx.createBiquadFilter(), roll_ = ctx.createGain(); air.buffer = buf; air.loop = true; band.type = 'lowpass'; band.Q.value = .3; roll_.gain.value = 0; air.connect(band).connect(roll_).connect(out); air.start(); audio = { ctx, out, buf, band, roll: roll_, busy: 0 };
   } catch { loud = false; return; }
   audio.busy = max(audio.busy, audio.ctx.currentTime + .5); if (audio.ctx.state !== 'running') audio.ctx.resume().catch(() => {});
 }
@@ -652,10 +652,10 @@ function clink(x, v, r, own) { v = min(1, v / 900); if (!may()) return; const k 
 function plop(x, own) { if (!may()) return; const k = soft(own); tone(330, .16 * k, .16, x, { to: 120 }); puff(700, .09 * k, .10, x, { to: 240, q: 1.2 }); }
 function knock() { hear(); if (sounding()) { puff(2300, .16, .022); tone(250, .12, .05, W / 2, { type: 'triangle' }); } }
 function thud(v) { if (!sounding()) return; puff(1300, .30 * v, .05, W / 2, { to: 500 }); tone(170, .28 * v, .14, W / 2, { to: 90, type: 'triangle' }); [0, 4, 7].forEach((n, i) => tone(scaleOf(n + 5), .03 * v, .7, W * (.3 + i * .2), { wait: .02 + i * .05 })); }
-function whoosh() { if (sounding()) puff(420, .30, .26, W / 2, { to: 1700, q: 1.1 }); }
+function whoosh() { if (sounding()) puff(300, .12, .3, W / 2, { to: 800, q: 1.1 }); }
 function drone() {                       // marbles that roll make a noise, and on the ride it is loud. Called every frame
-  const t = audio.ctx.currentTime, on = sounding(); let v = 0, f = 500; if (ride && on) { const R = ride, u = ease(R.tl * .9, R.tl + .1, R.t) * (1 - ease(R.te - .02, R.te + .05, R.t)), q = spot(R.T, clamp(along(R, R.t), 0, R.T.len)); v = u * (q.open ? .25 : 1) * min(1.4, R.pace); f = 260 + (q.v || 40) * 9; } else if (on) { v = min(.22, rolling / 14 / 5200 * .5); f = 700; } rolling = 0;
-  audio.roll.gain.setTargetAtTime(v * .42, t, .05); audio.band.frequency.setTargetAtTime(f, t, .08); if (v > .003) audio.busy = t + .4; if (audio.ctx.state === 'running' && !ride && audio.busy + 2.5 < t) audio.ctx.suspend(); else if (on === false && loud && open && (v || M.n) && audio.ctx.state === 'suspended' && (window.look.heard || navigator.userActivation?.hasBeenActive) && !document.hidden) { audio.ctx.resume().catch(() => {}); audio.busy = t + .5; }
+  const t = audio.ctx.currentTime, on = sounding(); let v = 0, f = 220; if (ride && on) { const R = ride, u = ease(R.tl * .9, R.tl + .1, R.t) * (1 - ease(R.te - .02, R.te + .05, R.t)), q = spot(R.T, clamp(along(R, R.t), 0, R.T.len)); v = u * (q.open ? .25 : 1) * min(1.4, R.pace); f = min(380, 170 + (q.v || 40) * 2); } else if (on) { v = min(.22, rolling / 14 / 5200 * .5); f = 260; } rolling = 0;
+  audio.roll.gain.setTargetAtTime(v * .2, t, .12); audio.band.frequency.setTargetAtTime(f, t, .15);   // a soft low rumble: louder or higher and it hisses, which hurts if (v > .003) audio.busy = t + .4; if (audio.ctx.state === 'running' && !ride && audio.busy + 2.5 < t) audio.ctx.suspend(); else if (on === false && loud && open && (v || M.n) && audio.ctx.state === 'suspended' && (window.look.heard || navigator.userActivation?.hasBeenActive) && !document.hidden) { audio.ctx.resume().catch(() => {}); audio.busy = t + .5; }
 }
 function sound() { loud = !loud; try { localStorage.setItem('marble-sound', loud ? 'on' : 'off'); } catch {} hear(); if (loud) setTimeout(() => sounding() && [0, 4, 7].forEach((n, i) => tone(scaleOf(n + 3), .06, .7, W * (.3 + i * .2), { wait: i * .07 })), 60); }
 
