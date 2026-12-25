@@ -90,8 +90,10 @@ await Promise.all(projects.map((p, i) => {
 // only recrawl pages that actually changed. Uncommitted edits count as today.
 const today = new Date().toISOString().slice(0, 10);
 const git = (...args) => { try { return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
-const lastmodOf = (file) =>
-  git("diff", "--shortstat", "HEAD", "--", file) ? today : (git("log", "-1", "--format=%cs", "--", file) || today);
+const lastmodOf = (file) => {
+  const seconds = git("log", "-1", "--format=%ct", "--", file);   // both days in UTC, so the time zone never shifts them
+  return !seconds || git("diff", "--shortstat", "HEAD", "--", file) ? today : new Date(seconds * 1000).toISOString().slice(0, 10);
+};
 const pages = [
   { url: `${SITE}/`, file: "index.html" },
   ...projects.map((p) => ({ url: `${SITE}/projects/${p.slug}/`, file: `projects/${p.slug}/index.html` })),

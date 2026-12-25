@@ -2,7 +2,9 @@
 
 Programming is one of my profound interests, and recently I heard about [Hack Club](https://hackclub.com/), a community for teens, by teens, where everyone gets to make cool projects.
 
-It really inspired me to start making cool and useful things of my own. So far, I'm still pretty new to this field and I haven't made any great projects yet, just a few small ones. But I'm excited to keep learning, building, and seeing what I can create.
+It really inspired me to start making cool and useful things of my own. I'm still pretty new to this field, and I'm excited to keep learning, building, and seeing what I can create.
+
+**My best project so far: [Nand Machine](https://nandmachine.senvor.dev)**, a 16-bit computer built from 3,621 NAND gates, on a 3D board in your browser. Play Snake on it, zoom in until you see single gates, or fry one and watch it break. ([code](https://github.com/Senvor/Nand-Machine))
 
 
 [![Portfolio](https://img.shields.io/badge/portfolio-E0632B?style=for-the-badge)](https://senvor.dev/)
@@ -43,9 +45,11 @@ project.template.html    template for project pages
 projects.json            project data (order matches the home page)
 build.mjs                node build.mjs → projects/*/index.html + sitemap.xml
 projects/<slug>/         generated project pages (don't edit by hand)
-css/                     style.css (site), neo.css (theme), project.css (project pages)
+css/                     style.css (site), neo.css (theme), project.css (project pages), deep.css (second look)
 js/                      theme.js, script.js, home.js, extras.js, neo.js, cmdk.js, github-status.js, project.js
+                         look.js (switches to the second look), deep.js, deep-pages.js (the second look itself)
 assets/                  favicon, touch icon, avatar, og.jpg
+assets/fonts/            fonts for the second look
 assets/icons/            social and brand SVGs
 assets/pixel/            pixel-art set, made by scripts/pixel_art.py (not on the site right now)
 assets/og/               link-preview images for the project pages

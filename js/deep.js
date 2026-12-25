@@ -674,7 +674,7 @@ let wheeled = 0;
 addEventListener('wheel', e => {
   if (!open || e.target.closest?.('dialog,select')) return; const p = at === null ? null : pageAt(at), now = performance.now(), gap = now - wheeled; wheeled = now; idle = 0; wake();
   const d = clamp((e.ctrlKey ? -e.deltaY * 5 : e.deltaY) * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1), -260, 260) * .0036; if (gap > 170) held = false;
-  if (p) { if (e.ctrlKey && !p.drop) return; if (!e.ctrlKey && scrolls(p.el, d)) { held = true; return; } }   // the page has more to show, or the browser wants to zoom
+  if (p) { if (e.ctrlKey && (!p.drop || plainly())) return; if (!e.ctrlKey && scrolls(p.el, d)) { held = true; return; } }   // the page has more to show, or the browser wants to zoom
   e.preventDefault(); if (held || !d || plainly()) return; push(d);
 }, { passive: false });
 
