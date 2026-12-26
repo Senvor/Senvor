@@ -141,6 +141,7 @@ button.icon{width:38px;padding:0;display:grid;place-items:center}
   #told{min-height:8.4em}
 }
 @media(max-width:560px){
+  #deep>header{background:var(--paper)}     /* one bar, so nothing shows between the menu and the buttons */
   /* no room for this one beside the menu: it waits until somebody falls, then it stands in the bottom corner, in line with the stages */
   #deep>#fall{display:none;position:absolute;right:var(--side);bottom:calc(clamp(8px,1.6vh,18px) - 2px);z-index:5;min-height:44px}
   #deep.falling>#fall{display:block}

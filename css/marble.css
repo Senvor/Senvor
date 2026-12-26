@@ -33,7 +33,7 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-dec
 .icon .wound{stroke:var(--rail);stroke-width:3.6}
 #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
 #marble>header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wall);opacity:0;transition:opacity .2s}
-.moved>header::before{opacity:.94}
+#marble.moved>header::before{opacity:1}
 #marble>header{transition:opacity .3s}
 .riding>header{opacity:0;pointer-events:none}
 #hud{position:absolute;left:var(--side);right:var(--side);bottom:22px;z-index:3;pointer-events:none;color:#fff;text-shadow:0 1px 3px #0007,0 2px 16px #0007}
