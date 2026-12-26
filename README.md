@@ -45,11 +45,16 @@ project.template.html    template for project pages
 projects.json            project data (order matches the home page)
 build.mjs                node build.mjs → projects/*/index.html + sitemap.xml
 projects/<slug>/         generated project pages (don't edit by hand)
-css/                     style.css (site), neo.css (theme), project.css (project pages), deep.css (second look)
+css/                     style.css (site), neo.css (theme), project.css (project pages)
+                         deep.css (Bottomless), board.css (Circuit board), marble.css (Marble run)
+                         switch.css (theme button, on in every theme), motion.css (small motion details)
 js/                      theme.js, script.js, home.js, extras.js, neo.js, cmdk.js, github-status.js, project.js
-                         look.js (switches to the second look), deep.js, deep-pages.js (the second look itself)
+                         switch.js (theme button), look.js (switches themes), motion.js (small motion details)
+                         deep.js, deep-pages.js (Bottomless)
+                         board.js, board-pages.js (Circuit board)
+                         marble.js, marble-pages.js (Marble run)
 assets/                  favicon, touch icon, avatar, og.jpg
-assets/fonts/            fonts for the second look
+assets/fonts/            fonts for the extra themes (Tinos, Cousine, Silk, Jost)
 assets/icons/            social and brand SVGs
 assets/pixel/            pixel-art set, made by scripts/pixel_art.py (not on the site right now)
 assets/og/               link-preview images for the project pages
