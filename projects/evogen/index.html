@@ -39,14 +39,14 @@
 <main id="top" tabindex="-1"><div class="wrap pj">
   <a class="crumb" href="/#work">← Back to all work</a>
   <div class="pj-head">
-    <div class="pj-kicker"><span>Game</span><span class="pill">in progress</span></div>
+    <div class="pj-kicker"><span>Game</span></div>
     <h1>EvoGen</h1>
     <p class="pj-tagline">Generational life-sim where inheritance replaces respawning.</p>
     <div class="pj-actions"><a class="primary arrow up" href="https://evogen.senvor.dev" target="_blank" rel="noopener">Open live site</a><a class="arrow up" href="https://github.com/Senvor/EvoGen" target="_blank" rel="noopener">View repository</a><button class="pj-share" type="button">Copy link</button></div>
   </div>
   <figure class="pj-hero"><img src="/assets/projects/evogen-site.webp" alt="EvoGen" data-zoom></figure>
   <ul class="pj-stats" data-repo-stats="EvoGen">
-    <li><small>Status</small><b>In progress</b></li>
+    <li><small>Status</small><b>Shipped</b></li>
     <li><small>Type</small><b>Game</b></li>
     <li><small>Tools</small><b>3</b></li>
     <li><small>Last push</small><b data-gh="pushed">…</b></li>
@@ -56,10 +56,10 @@
   <div class="pj-grid">
     <div class="pj-body">
       <section><h2><i>01</i>Why I built it</h2><p>In most games, when you die you just respawn and nothing really changes. I wanted a game where death actually matters: you play as one character, they grow old, and if they have kids you carry on as the next generation. If your bloodline ends, that's it.</p></section>
-      <section><h2><i>02</i>What I built</h2><p>A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. It now has its own site at evogen.senvor.dev where you can play it in the browser, on a computer or a phone (a floating joystick, a big G button and full screen on mobile), next to a minimap of the world with its landmarks, a live character demo, the family tree, the bloodline rules and a devlog. There's also a tiny version in the Bloodline demo on my homepage.</p></section>
-      <section><h2><i>03</i>What I learned</h2><ul><li>Getting started with Godot and GDScript</li><li>Tile maps and directional player animations</li><li>Using custom Resources to store a character's data, like age, traits, parents and children</li><li>Building a simple aging and bloodline system that passes play to the next generation</li></ul></section>
+      <section><h2><i>02</i>What I built</h2><p>A generational life-sim in Godot where inheritance replaces respawning. v1 is out and runs in your browser (you need a keyboard). You explore a world that's new every run, with a village, ruins, caves and a desert, and collect energy before you grow old. For 100 energy you can have a baby at the BioTech site: you name it, pick a trait to boost (speed, long life or energy saver), and carry on as the child, who inherits your traits, sometimes with a mutation. A family tree keeps every life, with its traits, what happened in it and how it ended, and the game saves by itself. Die of old age without a child and the bloodline ends. The tiles and the BioTech site are still placeholder art. Its site at evogen.senvor.dev also has a quick demo that works on phones, a map of the world with its landmarks and a devlog, and there's a tiny version in the Bloodline demo on my homepage.</p></section>
+      <section><h2><i>03</i>What I learned</h2><ul><li>Getting started with Godot and GDScript</li><li>Tile maps and directional player animations</li><li>Using custom Resources to store a character's data, like age, traits, parents and children</li><li>Building a simple aging and bloodline system that passes play to the next generation</li><li>Trait inheritance with random mutation</li><li>Saving and loading game state to a file</li><li>Procedurally generating a new map every run</li><li>Menus, scene transitions and exporting a Godot game to the web</li></ul></section>
       <section class="pj-demo"><h2><i>04</i>Try it live</h2><div class="pj-frame" data-src="https://evogen.senvor.dev"><button type="button">▶ Load the live demo</button><small>Runs evogen.senvor.dev right here.</small></div></section>
-
+      <section><h2>Gallery</h2><div class="pj-gallery" style="--n:2"><figure><img src="/assets/projects/evogen-biotech.webp" alt="Naming a baby and picking a trait at the BioTech site" loading="lazy" data-zoom><figcaption>Naming a baby and picking a trait at the BioTech site</figcaption></figure><figure><img src="/assets/projects/evogen-tree.webp" alt="The family tree, with every life in it" loading="lazy" data-zoom><figcaption>The family tree, with every life in it</figcaption></figure></div></section>
     </div>
     <aside class="pj-side">
       <dl>

@@ -17,7 +17,7 @@
     ],
     "image": "/assets/projects/starbie-render.webp",
     "why": "I made Starbie for HalfLife, following their Week 1 PCB design tutorial. Since this is my second hardware project, I wanted to build something a bit more interesting than my first one. Starbie is a tiny motion-controlled digital pet, basically a desktop Tamagotchi (totally not a Starboy). And yeah, I'm also trying to get that 3D printer prize lol. HalfLife gives me a reason to actually design, build and document my projects instead of leaving them as ideas.",
-    "built": "A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom star-shaped PCB around the XIAO ESP32-C3. The home screen has real physics: tilt it and Starbie slides off its feet, shake it and it bounces off the walls, and bonk it ten times and it gets angry. You steer a radial menu by tilting to feed it a cookie, play ball, pet it or put it to bed, and two Gateron Milky Yellow Pro switches open the menu, the stats, the settings and Star Catch, a tilt game. An OLED shows the pet, an RGB LED shows its mood, and its level and stats are saved so it remembers you after a reset. It also has its own site with a remote, and a practice pet you can play with even without the board. Next up are the last LED resistors and a DHT11 for temperature and humidity.",
+    "built": "A tiny motion-controlled digital pet, basically a desktop Tamagotchi, on a custom star-shaped PCB around the XIAO ESP32-C3. The home screen has real physics: tilt it and Starbie slides off its feet, shake it and it bounces off the walls, and bonk it ten times and it gets angry. You steer a radial menu by tilting to feed it a cookie, play ball, pet it or put it to bed, and two Gateron Milky Yellow Pro switches open the menu, the stats, the settings and Star Catch, a tilt game. An OLED shows the pet, an RGB LED shows its mood, and its level and stats are saved so it remembers you after a reset. It also has its own site: a remote over Bluetooth or USB that shows its real screen live, an installer that puts the code on a board straight from the browser, and a practice pet you can play with even without the board. It's online too, so anyone with my link can feed it, pet it or write on its screen from anywhere. You can teach it your own moves: do a twist 5 times, and a tiny neural network on the chip learns that a twist means food. With Wi-Fi it shows the time and the weather, and when it rains outside, it rains on its screen too. Next up are the last LED resistors and a DHT11 for temperature and humidity.",
     "stuck": "",
     "learned": [
       "Importing custom symbols and footprints into KiCad, and assigning footprints to symbols",
@@ -26,7 +26,8 @@
       "Sourcing a BOM across multiple suppliers when no single shop has everything",
       "Swapping a part for one that's actually on the market and updating the PCB to match",
       "Soldering: heating the pin and the ring together, and what loose pins do to a display",
-      "Reading a chip's ID, because my \"MPU6050\" turned out to be an MPU6500 and the library refused to talk to it"
+      "Reading a chip's ID, because my \"MPU6050\" turned out to be an MPU6500 and the library refused to talk to it",
+      "Wi-Fi, Bluetooth and an encrypted connection together eat almost all of the ESP32-C3's memory, so going online needed a lighter connection"
     ],
     "category": "Hardware",
     "gallery": [
@@ -208,7 +209,7 @@
     "image": "/assets/projects/ember-logo.webp",
     "shot": "/assets/projects/ember-site.webp",
     "why": "The YouTube Music website is way too heavy for a low-end PC. I wanted a player that skips the browser and only grabs the audio, light enough to run smoothly on old hardware like a Celeron dual core with 4 GB of DDR2.",
-    "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. Ships as a single Ember.exe. There's now a native Android app too, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, playlist search, Radio, synced lyrics and Up next inside a full-screen player, real shuffle, and in v1.3.16, updates that are checked against a SHA-256 checksum before they install.",
+    "built": "A desktop YouTube Music player made to run smoothly on an old Celeron with 4 GB of RAM. It streams audio only through mpv, so no video is ever downloaded. You can search, build and reorder a queue, save playlists, and get a Daily Mix and New Finds built from what you actually play: songs you play past 30 seconds count as liked, quick skips count against them, and it all stays on your PC. The next song's link is fetched while the current one plays so skipping is quick, the UI uses a frosted glass look tinted by the current album art, and it checks GitHub Releases on launch and updates itself in one click. On Windows it comes as an installer, or as a zip if you don't want to install anything, and there are Linux and macOS builds too. There's also a native Android app, with background playback, lock-screen controls and one-tap updates. Recent versions added search suggestions while you type, a Senvor's Picks shelf I update from the repo without a new release, animated icons, playlist search, Radio, synced lyrics and Up next inside a full-screen player, real shuffle, updates that are checked against a SHA-256 checksum before they install, a sleep timer, playlists you can save to a file, your system's own media controls, and in v1.3.20, a whole new desktop look with faster lists.",
     "stuck": "The first builds crashed on my PC because libmpv needed a Vulkan driver my old graphics doesn't have, so the build now bundles the Vulkan loader. Search also broke in the exe until PyInstaller was told to include ytmusicapi's locale files.",
     "learned": [
       "Grabbing just the audio stream from YouTube Music and playing it with mpv",
@@ -237,7 +238,7 @@
     "image": "/assets/projects/purge-logo.webp",
     "shot": "/assets/projects/purge-site.webp",
     "why": "My PC is old and kept running out of space. Most of it wasn't the apps I had. It was junk from apps I had uninstalled months ago, plus gigabytes of temp files. The usual cleaner apps are full of ads or want you to pay, so I wrote a small script that does the useful part and nothing else.",
-    "built": "A single .bat file for Windows 10 and 11 that frees up space in one double-click. No installer, no account, nothing running in the background. It empties the Temp folders, C:\\Windows\\Temp, crash dumps and the DirectX shader cache, then goes through every other drive (D:, E:...) and clears its \\Temp and \\tmp folders. Other drives' Recycle Bins only get emptied if you say yes. After that it scans AppData, ProgramData and Program Files on every drive for leftover folders of any size, empty ones included, that don't match anything still installed, and lets you pick which ones go. It also clears installer and updater leftovers like SquirrelTemp and old NVIDIA and AMD driver installers. Anything you pick goes to the Recycle Bin, so you can always get it back, and it never touches your personal files or the registry. At the end it shows how much space you got back on each drive, and in total. I made it because my old PC kept running out of space, mostly from junk left by apps I'd uninstalled months ago, and the usual cleaner apps are full of ads or want you to pay.",
+    "built": "A single .bat file for Windows 10 and 11 that frees up space in one double-click. No installer, no account, nothing running in the background. It empties the Temp folders, C:\\Windows\\Temp, crash dumps and the DirectX shader cache, then checks your Recycle Bins and your other drives (D:, E:...) for old temp files, and asks before it deletes any of that. After that it scans AppData, ProgramData and Program Files, on other drives too if you say yes, for leftover folders of any size, empty ones included, that don't match anything still installed. It shows what's inside them and lets you pick which ones go. Anything you pick goes to the Recycle Bin, so you can usually get it back, and it doesn't clean the registry. The last step asks about extra space one thing at a time: Windows Update leftovers, browser and developer caches, and installer leftovers like SquirrelTemp and old NVIDIA and AMD driver installers. At the end it shows how much space you got back on each drive, and in total. I made it because my old PC kept running out of space, mostly from junk left by apps I'd uninstalled months ago, and the usual cleaner apps are full of ads or want you to pay.",
     "stuck": "",
     "learned": [
       "Writing a real Windows batch script, and how weird batch syntax can get",
@@ -254,7 +255,7 @@
     "slug": "evogen",
     "og": "/assets/og/evogen.jpg",
     "title": "EvoGen",
-    "status": "in progress",
+    "status": "",
     "repo": "EvoGen",
     "tagline": "Generational life-sim where inheritance replaces respawning.",
     "stack": [
@@ -263,16 +264,29 @@
       "Aseprite"
     ],
     "why": "In most games, when you die you just respawn and nothing really changes. I wanted a game where death actually matters: you play as one character, they grow old, and if they have kids you carry on as the next generation. If your bloodline ends, that's it.",
-    "built": "A generational life-sim in Godot where inheritance replaces respawning. So far there's a walkable player with directional animations on a tile map, a Character resource (name, generation, age, energy, traits, parent and children), and a bloodline system: each character ages over time, lives 60 to 90 years, and can have offspring for 100 energy, which passes play to the next generation. Die of old age with no children and the bloodline ends. A HUD shows the current character's name, generation, age and energy. It now has its own site at evogen.senvor.dev where you can play it in the browser, on a computer or a phone (a floating joystick, a big G button and full screen on mobile), next to a minimap of the world with its landmarks, a live character demo, the family tree, the bloodline rules and a devlog. There's also a tiny version in the Bloodline demo on my homepage.",
+    "built": "A generational life-sim in Godot where inheritance replaces respawning. v1 is out and runs in your browser (you need a keyboard). You explore a world that's new every run, with a village, ruins, caves and a desert, and collect energy before you grow old. For 100 energy you can have a baby at the BioTech site: you name it, pick a trait to boost (speed, long life or energy saver), and carry on as the child, who inherits your traits, sometimes with a mutation. A family tree keeps every life, with its traits, what happened in it and how it ended, and the game saves by itself. Die of old age without a child and the bloodline ends. The tiles and the BioTech site are still placeholder art. Its site at evogen.senvor.dev also has a quick demo that works on phones, a map of the world with its landmarks and a devlog, and there's a tiny version in the Bloodline demo on my homepage.",
     "stuck": "",
     "learned": [
       "Getting started with Godot and GDScript",
       "Tile maps and directional player animations",
       "Using custom Resources to store a character's data, like age, traits, parents and children",
-      "Building a simple aging and bloodline system that passes play to the next generation"
+      "Building a simple aging and bloodline system that passes play to the next generation",
+      "Trait inheritance with random mutation",
+      "Saving and loading game state to a file",
+      "Procedurally generating a new map every run",
+      "Menus, scene transitions and exporting a Godot game to the web"
     ],
     "category": "Game",
-    "gallery": [],
+    "gallery": [
+      [
+        "/assets/projects/evogen-biotech.webp",
+        "Naming a baby and picking a trait at the BioTech site"
+      ],
+      [
+        "/assets/projects/evogen-tree.webp",
+        "The family tree, with every life in it"
+      ]
+    ],
     "live": "https://evogen.senvor.dev",
     "image": "/assets/projects/evogen-character.webp",
     "shot": "/assets/projects/evogen-site.webp"
