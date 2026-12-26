@@ -666,9 +666,9 @@ function push(d) {                       // a scroll or a swipe, in doublings
   if (auto && d * auto < 0) { auto = 0; will = 0; goal = depth; } will = d * will < 0 ? d : will + d; touchedAt = clock; goal = clamp(goal + d, base * LAP, (base + 1) * LAP);
   if (abs(will) > .75) auto = sign(will); buttons(); wake();
 }
-function buttons() { const b = $('fall'); if (!b) return; const go = at === null && auto; b.textContent = go ? 'Stop' : still.matches ? 'Look inside' : 'Fall'; b.setAttribute('aria-pressed', !!go); }
+function buttons() { const b = $('fall'); if (!b) return; const go = at === null && auto; b.textContent = go ? 'Stop' : still.matches ? at === null ? 'Deeper' : 'Look inside' : 'Fall'; b.setAttribute('aria-pressed', !!go); }
 function toggle() {
-  if (still.matches) { const n = at === null ? stage + 1 : 1; if (at !== null) leave(1, under()); if (n > 6) { goal = depth = (base + 1) * LAP; settle(base + 1); wake(); } else { depth = goal = base * LAP + stopAt[n](); wake(); } return; }
+  if (still.matches) { const n = at === null ? stage + 1 : 1; if (at !== null) leave(1, under()); if (n > 6) { goal = depth = (base + 1) * LAP; settle(base + 1); wake(); } else { depth = goal = base * LAP + stopAt[n](); wake(); } buttons(); return; }
   if (ride && !ride.stage) return; if (at === null && auto) { auto = 0; goal = depth; } else { if (at !== null) leave(1, under()); ride = null; auto = 1; } buttons(); wake();
 }
 function visitStage(i) { const to = base * LAP + stopAt[i](); if (still.matches) { depth = goal = to; wake(); return; } begin(to, clamp(abs(to - depth) * .3, .8, 3)); ride.stage = true; buttons(); }
@@ -797,7 +797,9 @@ async function setUp() {                 // once: fonts, the bar, the label
     h('div', { id: 'tools' }, [button('fall', 'Fall', toggle), icon('sound', 'Sound', '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="on" d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/>', sound)],
       icon('tone', 'Light or dark', '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', switchTone)));
   steps = STOPS.slice(1).map((t, i) => { const a = h('a', { href: '#' + t.toLowerCase() }, t); a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (at === null) visitStage(i + 1); }); return a; });
-  box.append(bar, paperEl, main, canvas, h('aside', { id: 'label', hidden: true }, h('p', { id: 'tell' }), h('p', { id: 'size' }), h('nav', { id: 'steps', 'aria-label': 'Depth' }, steps))); document.body.append(box); setTone(tone.night); $('sound')?.setAttribute('aria-pressed', loud);
+  box.append(bar, paperEl, main, canvas, h('aside', { id: 'label', hidden: true }, h('p', { id: 'tell' }), h('p', { id: 'size' }), h('nav', { id: 'steps', 'aria-label': 'Depth' }, steps))); document.body.append(box); setTone(tone.night);
+  const small = matchMedia('(max-width:560px)'), seat = () => small.matches ? box.append($('fall')) : $('tools').prepend($('fall')); seat(); small.addEventListener('change', seat);   // on a phone it stands at the bottom, where the thumb is; the bar has no room for it
+  $('sound')?.setAttribute('aria-pressed', loud);
   let later = 0; const again = () => { clearTimeout(later); later = setTimeout(() => open && reset(), 90); }; addEventListener('resize', again); new ResizeObserver(() => { if (open && bar.offsetHeight !== top) again(); }).observe(bar);
   main.addEventListener('load', e => { if (e.target.tagName === 'IMG') { const el = e.target.closest('.page'); if (el) fresh(el); } }, true);
   main.addEventListener('scroll', e => { const p = at === null ? null : pageAt(at); if (p && e.target === p.el && p.drop) { drop.state = 'away'; drop.t = -.5; if (shot === at) shot = null; sheets.delete(at); wake(); } }, true);
