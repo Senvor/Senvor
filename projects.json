@@ -3,7 +3,6 @@
     "slug": "starbie",
     "og": "/assets/og/starbie.jpg",
     "title": "Starbie",
-    "status": "in progress",
     "repo": "Starbie",
     "live": "https://starbie.senvor.dev",
     "tagline": "A motion-controlled desktop pet on a custom PCB.",
@@ -94,7 +93,6 @@
     "slug": "marbew",
     "og": "/assets/og/marbew.jpg",
     "title": "Marbew",
-    "status": "in progress",
     "repo": "Marbew",
     "tagline": "A fully 3D-printed marble race that snaps together with press-fit pegs. No glue, no screws, no tape.",
     "stack": [
