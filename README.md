@@ -36,7 +36,16 @@ It really inspired me to start making cool and useful things of my own. I'm stil
 
 ## `Site Files`
 
-This repo also hosts [senvor.dev](https://senvor.dev/) via GitHub Pages.
+This repo also hosts [senvor.dev](https://senvor.dev/) on GitHub Pages. The button in the top right corner switches between four themes. Normal is the default, and the other three fetch their own files only when they are wanted.
+
+| Theme | What it is | Files |
+|---|---|---|
+| Normal | the regular site, dark or light | `css/style.css`, `neo.css`, `motion.css`, `project.css` and `js/theme.js`, `script.js`, `home.js`, `extras.js`, `neo.js`, `motion.js`, `cmdk.js`, `github-status.js`, `project.js` |
+| Bottomless (`deep`) | one text a page, as big as the screen, and no bottom | `css/deep.css`, `js/deep-pages.js`, `js/deep.js`, fonts Tinos and Cousine |
+| Circuit board (`board`) | the whole site is one circuit board, and you are the electricity | `css/board.css`, `js/board-pages.js`, `js/board.js`, font Silk |
+| Marble run (`marble`) | the whole site is one marble run on a wall | `css/marble.css`, `js/marble-pages.js`, `js/marble.js`, font Jost |
+
+`js/switch.js` and `css/switch.css` are the theme button, on in every theme. `js/look.js` does the switching and remembers your pick. The three extra themes also use `js/deep-pages.js` to read their pages from the normal ones.
 
 ```
 index.html               home page
@@ -45,19 +54,15 @@ project.template.html    template for project pages
 projects.json            project data (order matches the home page)
 build.mjs                node build.mjs → projects/*/index.html + sitemap.xml
 projects/<slug>/         generated project pages (don't edit by hand)
-css/                     style.css (site), neo.css (theme), project.css (project pages)
-                         deep.css (Bottomless), board.css (Circuit board), marble.css (Marble run)
-                         switch.css (theme button, on in every theme), motion.css (small motion details)
-js/                      theme.js, script.js, home.js, extras.js, neo.js, cmdk.js, github-status.js, project.js
-                         switch.js (theme button), look.js (switches themes), motion.js (small motion details)
-                         deep.js, deep-pages.js (Bottomless)
-                         board.js, board-pages.js (Circuit board)
-                         marble.js, marble-pages.js (Marble run)
+css/                     styles for all four themes and the theme button
+js/                      scripts for all four themes and the theme button
 assets/                  favicon, touch icon, avatar, og.jpg
 assets/fonts/            fonts for the extra themes (Tinos, Cousine, Silk, Jost)
 assets/icons/            social and brand SVGs
-assets/pixel/            pixel-art set, made by scripts/pixel_art.py (not on the site right now)
 assets/og/               link-preview images for the project pages
 assets/projects/         project photos, renders and thumbnails
-CNAME, robots.txt, sitemap.xml, .github/
+assets/pixel/            pixel-art set, made by scripts/pixel_art.py (not on the site right now)
+scripts/pixel_art.py     makes the pixel-art set
+.github/workflows/       snake.yml, draws the contribution snake above every day
+CNAME, robots.txt, sitemap.xml, LICENSE
 ```
