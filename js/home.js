@@ -13,7 +13,7 @@ var motion = window.motion || (function () {
   // ---------- typing line ----------
   var typed = $("typed");
   if (typed && !reduce) {
-    var words = ["websites", "custom PCBs", "pixel art", "games in Godot", "physics toys", "landing pages"], w = 0, i = words[0].length, del = true;
+    var words = ["websites", "custom PCBs", "games in Godot", "physics toys", "landing pages"], w = 0, i = words[0].length, del = true;
     var tick = function () {
       var word = words[w];
       if (del) { i--; if (i <= 0) { del = false; w = (w + 1) % words.length; } }
