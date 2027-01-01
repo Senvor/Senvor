@@ -63,8 +63,6 @@ assets/fonts/            fonts for the extra themes (Tinos, Cousine, Silk, Jost)
 assets/icons/            social and brand SVGs
 assets/og/               link-preview images for the project pages
 assets/projects/         project photos, renders and thumbnails
-assets/pixel/            pixel-art set, made by scripts/pixel_art.py (not on the site right now)
-scripts/pixel_art.py     makes the pixel-art set
 .github/workflows/       snake.yml, draws the contribution snake above every day
 CNAME, robots.txt, sitemap.xml, LICENSE
 ```

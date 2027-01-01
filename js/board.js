@@ -19,14 +19,13 @@ let clock = 0;
 const PART = { home: '', work: '#work', about: '#about', contact: '#connect' };   // the same addresses as in the normal look
 const ALSO = { top: 'home', work: 'work', about: 'about', connect: 'contact', contact: 'contact', still: 'contact', skills: 'about', building: 'about', activity: 'about', bloodline: 'evogen' };
 const pages = new Map(); let projects = [];
-const paths = !window.claude;            // real addresses, or #names where the page is shown inside something else
 function keyOf(href) {                   // which page an address belongs to; null when it leads away from the site
   let u; try { u = new URL(href, HOME); } catch { return null; } if (!u.href.startsWith(HOME)) return null;
   const path = u.href.slice(HOME.length).replace(/[?#][\s\S]*$/, '').replace(/index\.html$/, ''), name = u.hash.slice(1), m = /^projects\/([\w-]+)\/$/.exec(path);
   return m ? m[1] : path ? null : ALSO[name] || (projects.includes(name) ? name : 'home');
 }
 const fileOf = key => (key in PART ? '' : `projects/${key}/`) + 'index.html';
-const addressOf = key => paths ? HOME + (PART[key] ?? `projects/${key}/`) : key in PART ? PART[key] || '#top' : '#' + key;
+const addressOf = key => HOME + (PART[key] ?? `projects/${key}/`);
 const nextOf = key => { const all = ['home', 'work', ...projects, 'about', 'contact'], i = all.indexOf(key); return i < 0 ? 'work' : all[(i + 1) % all.length]; };   // one long way around the whole board
 const lastOf = key => { const all = ['home', 'work', ...projects, 'about', 'contact'], i = all.indexOf(key); return i < 0 ? 'home' : all[(i + all.length - 1) % all.length]; };
 async function load(key) {
@@ -537,7 +536,7 @@ const plainly = () => still.matches || slow > 1 || !ready;
 function settle(key, scroll = 0) {       // stand on a page
   const p = now = pages.get(key); at = key; ride = null; pull = 0; pan.v = 0; box.classList.remove('riding'); $('hud').hidden = true; for (const q of pages.values()) q.el.classList.toggle('now', q === p); p.el.scrollTop = scroll; document.title = p.title; if (been.at(-2) === key) been.pop(); else if (been.at(-1) !== key) been.push(key);
   for (const a of bar.querySelectorAll('nav a')) { const k = keyOf(a.href); if (k === key) a.setAttribute('aria-current', 'page'); else if (k === 'work' && !(key in PART)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-  if (keyOf(location.href) !== key) try { if (paths) history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(key)); else location.hash = addressOf(key); } catch {}
+  if (keyOf(location.href) !== key) try { history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(key)); } catch {}
   if (ready) boardOf(p); else if (dead) plain(p); if (landings++ && keys) p.el.focus({ preventScroll: true }); wake(); setTimeout(() => { if (!ride) rest(); }, 1600);
   setTimeout(() => { if (now === p && !ride) for (const k of [nextOf(key), lastOf(key)]) load(k).catch(() => {}); }, 700);
 }
@@ -735,7 +734,7 @@ window.board = {
   },
   lights: () => lighting ??= (gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' })) ? light() : Promise.resolve(),
   hide() { open = false; box.classList.remove('bare'); if (arc) { drop(arc.scene); arc = null; } if (ride) { const R = ride; ride = null; drop(R.extra); drop(R.street); } audio?.ctx.suspend(); box.hidden = true; root.style.removeProperty('background'); },
-  key: () => at || ride && ride.to, address: key => HOME + (PART[key] ?? `projects/${key}/`) + (paths || key in PART ? '' : 'index.html'),
+  key: () => at || ride && ride.to, address: key => HOME + (PART[key] ?? `projects/${key}/`),
   // for trying things out in the console
   reborn() { born = clock; }, pages, step, mouse, touch: touchLines, go, plot, start, wear, load, get ride() { return ride; }, get scene() { return now?.board?.scene; }, get ready() { return ready > 0; }, get page() { return at; }, get info() { return { wide, slow, at, ride: ride && [ride.from, ride.to, round(ride.t * 100) / 100, ride.way], clock }; }, spark, hush(v = true) { silent = v; if (!v) { asleep = true; wake(); } }, T: [T1, T2]
 };

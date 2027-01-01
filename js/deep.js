@@ -91,14 +91,13 @@ let BOLD, PLAIN;
 const PART = { home: '', work: '#work', about: '#about', contact: '#connect' };   // the same addresses as in the normal look
 const ALSO = { top: 'home', work: 'work', about: 'about', connect: 'contact', contact: 'contact', still: 'contact', skills: 'about', building: 'about', activity: 'about', bloodline: 'evogen' };
 const pages = new Map(), asked = new Map(), texts = new Map(); let projects = [];
-const paths = !window.claude;            // real addresses, or #names where the page is shown inside something else
 function keyOf(href) {                   // which page an address belongs to; null when it leads away from the site
   let u; try { u = new URL(href, HOME); } catch { return null; } if (!u.href.startsWith(HOME)) return null;
   const path = u.href.slice(HOME.length).replace(/[?#][\s\S]*$/, '').replace(/index\.html$/, ''), name = u.hash.slice(1), m = /^projects\/([\w-]+)\/$/.exec(path);
   return m ? m[1] : path ? null : ALSO[name] || (projects.includes(name) ? name : 'home');
 }
 const fileOf = key => (key in PART ? '' : `projects/${key}/`) + 'index.html';
-const addressOf = key => paths ? HOME + (PART[key] ?? `projects/${key}/`) : key in PART ? PART[key] || '#top' : '#' + key;
+const addressOf = key => HOME + (PART[key] ?? `projects/${key}/`);
 const nextOf = key => { const all = ['home', 'work', ...projects, 'about', 'contact'], i = all.indexOf(key); return i < 0 ? 'work' : all[(i + 1) % all.length]; };   // one long way through the whole site
 const aboveOf = key => ({ home: 'contact', work: 'home', about: 'work', contact: 'about' })[key] || 'work';
 function get(path) {
@@ -393,7 +392,7 @@ function settle(n) {
   if (sh) p.el.scrollTop = sh.top; sheets.delete(n); spots.delete(n);
   box.classList.remove('falling', 'pick', 'quiet'); $('label').hidden = true; stage = -1; buttons();
   for (const a of bar.querySelectorAll('nav a')) { const k = keyOf(a.href); if (k === p.key) a.setAttribute('aria-current', 'page'); else if (k === 'work' && !(p.key in PART)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-  document.title = p.title; if (keyOf(location.href) !== p.key) try { if (paths) history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(p.key)); else location.hash = addressOf(p.key); } catch {}
+  document.title = p.title; if (keyOf(location.href) !== p.key) try { history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(p.key)); } catch {}
   if (n > deepest) { deepest = n; if (p.key === 'home') homecoming(); } for (const x of p.el.querySelectorAll('[data-size]')) x.textContent = n > 0 ? `You are ${n === 1 ? 'one page' : n + ' pages'} deep. ${scale()}` : '';
   clearTimeout(resting); resting = setTimeout(() => { if (at !== null) audio?.ctx.suspend(); }, 1500);
   visit(p.el).then(changed => { if (changed) { if (open) fit(p); fresh(p.el); } }); if (landings++ && keys) p.el.focus({ preventScroll: true }); drop.state = 'away'; drop.t = -.15; names.at = -1;
@@ -820,7 +819,7 @@ window.deep = {
   },
   lights: () => lighting ??= (gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' })) ? light() : Promise.resolve(),   // everything the graphics card needs; safe to call early
   hide() { open = false; hushSound(); box.hidden = true; root.style.removeProperty('background'); $('mine')?.blur(); },
-  key: () => at === null ? keyAt(way > 0 ? base + 1 : base) : keyAt(at), address: key => HOME + (PART[key] ?? `projects/${key}/`) + (paths || key in PART ? '' : 'index.html'),
+  key: () => at === null ? keyAt(way > 0 ? base + 1 : base) : keyAt(at), address: key => HOME + (PART[key] ?? `projects/${key}/`),
   // for trying things out in the console
   get depth() { return depth; }, get lap() { return LAP; }, get page() { return at === null ? null : keyAt(at); }, get ready() { return ready > 1; }, get water() { return ready > 0; }, get info() { return { at, wide, slow, base, auto, ride: !!ride, stage, shot, drop: drop.state, z: depth - base * LAP, spot: spots.get(base), route: [...route] }; },
   stops: () => stopAt.map(f => f()), travel, leave, push, toggle, step, hush(v = true) { silent = v; if (!v) { asleep = true; wake(); } }, sharp(v) { wide = v; sizeLight(); },

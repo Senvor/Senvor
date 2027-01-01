@@ -62,7 +62,7 @@
   // Which page of the new look belongs to the part of the normal page on screen, and the other way round.
   var PARTS = { top: 'home', about: 'about', work: 'work', bloodline: 'work', building: 'about', skills: 'about', activity: 'about', connect: 'contact', still: 'contact' };
   function partOf(path) { var m = /projects\/([\w-]+)\//.exec(path); return m && m[1]; }
-  function partAsked() { var name = location.hash.slice(1); return partOf(here) || (asked ? 'home' : PARTS[name] || window.claude && name || 'home'); }   // by the address
+  function partAsked() { var name = location.hash.slice(1); return partOf(here) || (asked ? 'home' : PARTS[name] || 'home'); }   // by the address
   function partNow() {                   // by what is on screen
     if (partOf(here)) return partOf(here); var best = 'home'; if (scrollY < innerHeight * .4) return best;
     document.querySelectorAll('main section[id]').forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .5 && PARTS[s.id]) best = PARTS[s.id]; }); return best;

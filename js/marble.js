@@ -19,14 +19,13 @@ let clock = 0;
 const PART = { home: '', work: '#work', about: '#about', contact: '#connect' };   // the same addresses as in the normal look
 const ALSO = { top: 'home', work: 'work', about: 'about', connect: 'contact', contact: 'contact', still: 'contact', skills: 'about', building: 'about', activity: 'about', bloodline: 'evogen' };
 const pages = new Map(); let projects = [];
-const paths = !window.claude;            // real addresses, or #names where the page is shown inside something else
 function keyOf(href) {                   // which page an address belongs to; null when it leads away from the site
   let u; try { u = new URL(href, HOME); } catch { return null; } if (!u.href.startsWith(HOME)) return null;
   const path = u.href.slice(HOME.length).replace(/[?#][\s\S]*$/, '').replace(/index\.html$/, ''), name = u.hash.slice(1), m = /^projects\/([\w-]+)\/$/.exec(path);
   return m ? m[1] : path ? null : ALSO[name] || (projects.includes(name) ? name : 'home');
 }
 const fileOf = key => (key in PART ? '' : `projects/${key}/`) + 'index.html';
-const addressOf = key => paths ? HOME + (PART[key] ?? `projects/${key}/`) : key in PART ? PART[key] || '#top' : '#' + key;
+const addressOf = key => HOME + (PART[key] ?? `projects/${key}/`);
 const around = () => ['home', 'work', ...projects, 'about', 'contact'];   // one long way down the whole run
 const nextOf = key => { const all = around(), i = all.indexOf(key); return i < 0 ? 'work' : all[(i + 1) % all.length]; }, lastOf = key => { const all = around(), i = all.indexOf(key); return i < 0 ? 'home' : all[(i + all.length - 1) % all.length]; };
 async function load(key) {
@@ -545,7 +544,7 @@ const plainly = () => still.matches || slow > 1 || !ready || !!flat;
 function settle(key, scroll = 0) {       // stand on a page
   const p = now = pages.get(key); at = key; ride = null; pull = 0; pan.v = 0; pan.to = null; M.n = 0; held.i = -1; hand = null; hot = null; box.classList.remove('riding'); $('hud').hidden = true; for (const q of pages.values()) q.el.classList.toggle('now', q === p); p.el.scrollTop = scroll; document.title = p.title; if (been.at(-2) === key) been.pop(); else if (been.at(-1) !== key) been.push(key);
   for (const a of bar.querySelectorAll('nav a')) { const k = keyOf(a.href); if (k === key) a.setAttribute('aria-current', 'page'); else if (k === 'work' && !(key in PART)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-  if (keyOf(location.href) !== key) try { if (paths) history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(key)); else location.hash = addressOf(key); } catch {}
+  if (keyOf(location.href) !== key) try { history[landings ? 'pushState' : 'replaceState'](null, '', addressOf(key)); } catch {}
   const told = p.el.querySelector('#told'); if (told) told.textContent = says(told); wallOf(p); for (const f of p.plan.feeds) f.next = undefined; for (const b of p.plan.stay) b.gone = false; stale = true; if (landings++ && keys) p.el.focus({ preventScroll: true }); touched = clock; wake();
   setTimeout(() => { if (now === p && !ride) for (const k of [nextOf(key), lastOf(key)]) load(k).catch(() => {}); }, 700); if (ready && wide < SOFT) sharp(SOFT);   // the ride is over
 }
@@ -693,7 +692,7 @@ window.marble = {
   async begin() { pouring = false; hear(); try { await this.lights(); } catch (e) { console.error(e); } if (!open) return; if (!ready) flatten(); reset(); born = clock; touched = clock; wake(); },
   lights: () => lighting ??= (gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' })) ? light() : Promise.resolve(),
   hide() { open = false; ride = null; audio?.ctx.suspend(); box.hidden = true; dressRoot(false); },
-  key: () => at || ride && ride.to, address: key => HOME + (PART[key] ?? `projects/${key}/`) + (paths || key in PART ? '' : 'index.html'),
+  key: () => at || ride && ride.to, address: key => HOME + (PART[key] ?? `projects/${key}/`),
   // for trying things out in the console
   M, put, pages, frame, step, go, camera, heroAt, plot, sharp, load, lay, wake, wear, mouse, get able() { return !!prog.solid; }, flatten, get flat() { return !!flat; }, calm(dt) { clock += dt; feed(now.plan); physics(dt, now.plan); if (now.plan.bins) slots_(now.plan, dt); }, ride_: (to, way) => start(way < 0 ? plot(to, at, linkTo(pages.get(to), at), -1) : plot(at, to, linkTo(now, to))), get now() { return now; }, get ride() { return ride; }, get ready() { return ready > 0; }, get page() { return at; }, get info() { return { wide, slow, at, asleep, n: M.n, clock }; }, hush(v = true) { silent = v; if (!v) { asleep = true; wake(); } }, reborn() { born = clock; }, dirty() { stale = true; }, feel: (x, y) => { const o = [0, 0]; return [now.plan.field.feel(x, y, o), ...o]; }
 };
